@@ -28,7 +28,7 @@ from pvfs.dinov3_backbone import SAT_MEAN, SAT_STD, prepare_dinov3_source, resol
 from pvfs.fast_bank import build_pairwise_topk_cache, compute_dino_affinity_weights, to_tokens_norm
 from pvfs.io import read_json, write_json
 from pvfs.modules import PBDCConfig, ThreeModulePipeline, get_b0_32_config, get_clean_core_config, refine_mask_pbdc
-from pvfs.pv663_eval import resolve_pv663_dirs
+from pvfs.pv663_eval import load_pv663_pair, resolve_pv663_dirs
 
 _FW_RGB: dict[str, np.ndarray] = {}
 _FW_CFG: PBDCConfig | None = None
@@ -98,10 +98,9 @@ def run_efficiency_benchmark(
     mask_by_id: dict[str, np.ndarray] = {}
     for rid in used_ids:
         row = rec_by_id[rid]
-        rgb = Image.open(img_dir / row["image_file"]).convert("RGB").resize((512, 512), Image.Resampling.BILINEAR)
-        msk = Image.open(msk_dir / row["mask_file"]).convert("L").resize((512, 512), Image.Resampling.NEAREST)
-        rgb_by_id[rid] = np.asarray(rgb, dtype=np.uint8)
-        mask_by_id[rid] = (np.asarray(msk, dtype=np.uint8) > 0).astype(np.uint8)
+        _, rgb_512, msk_512 = load_pv663_pair(img_dir, msk_dir, row)
+        rgb_by_id[rid] = rgb_512
+        mask_by_id[rid] = msk_512
 
     # =========================================================================
     # 1. DINOv3-SAT Backbone Encoding (Single-Scale 512 vs Multi-Scale 512+1024)
