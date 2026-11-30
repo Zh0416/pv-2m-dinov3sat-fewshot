@@ -1,0 +1,20 @@
+=== EFFICIENCY & PER-MODULE OVERHEAD BENCHMARK (PV663, 512x512, K=5) ===
+Hardware: GPU=Tesla T4 | CPUs=4 | Benchmarked Images=50
+
+--- TABLE A: Per-Module Stepwise Inference Cost (Ours v3.1-PBDC-Pure) ---
+  Backbone DINOv3-SAT (512px single-scale, A0)    :   66.65 ms/img | Peak VRAM=1254 MB
+  Backbone DINOv3-SAT (512+1024 multi-scale, M1+) :  418.73 ms/img | Peak VRAM=1393 MB
+  A0  (32x32 Matching + Calib)                    :    2.11 ms/img
+  A1  (+ M1 Multi-Scale + Mid + Zero-Leak Calib)  :    3.48 ms/img (delta = +1.37 ms)
+  A2  (+ M2 Gated Self-Rescue)                    :    9.12 ms/img (delta = +5.65 ms)
+  A3  (+ M3A Equal-Weight DINO Affinity, 2 steps) :   27.15 ms/img (delta = +18.03 ms, graph=17.86 ms)
+  A4  (+ M3B Pure PBDC, CPU 4-core / 1-core)      :  238.90 / 483.24 ms/img (extra GPU VRAM = 0 MB)
+  I5  (8-Sector Topology Fallback delta, 1-core)  :   +4.72 ms/img (extra GPU VRAM = 0 MB)
+
+--- TABLE B: Full End-to-End Comparison (Including Backbone Encoding, K=5) ---
+  UNet_ResNet50_FT          : Params= 32.5M | Train= 25.3s/ep | E2E Infer=  19.0 ms/img | VRAM= 5661 MB
+  SegFormer_MiTB2_FT        : Params= 24.7M | Train= 20.7s/ep | E2E Infer=  35.2 ms/img | VRAM= 7291 MB
+  DINOv3SAT_ConvHead_FT     : Params=304.0M | Train=  3.9s/ep | E2E Infer= 422.6 ms/img (enc=418.7 + dec=3.8) | VRAM= 1393 MB
+  PerSAM_F_SAM_ViTL         : Params=312.3M | Adapt=  0.7s/ep | E2E Infer=1147.7 ms/img (enc=1133.2 + dec=14.4) | VRAM= 6724 MB
+  Matcher_DINOv3SAT_SAM_ViTL: Params=615.5M | Adapt=  0.0s/ep | E2E Infer=1527.1 ms/img (enc=1468.5 + dec=58.6) | VRAM~= 8117 MB
+  Ours_v31_PBDC_Pure        : Params=303.2M | Adapt=  0.0s/ep | E2E Infer= 684.8 ms/img (enc=418.7 + M1-3A=27.2 + PBDC_4c=238.9) | VRAM= 1393 MB

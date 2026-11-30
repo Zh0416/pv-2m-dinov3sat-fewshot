@@ -1,0 +1,82 @@
+{
+  "hardware": {
+    "gpu": "Tesla T4",
+    "cpus": 4,
+    "n_bench_imgs": 50,
+    "k_shots": 5
+  },
+  "backbone": {
+    "dinov3_params_m": 303.156224,
+    "dinov3_single_32_ms": 66.64981391999959,
+    "dinov3_single_32_vram_mb": 1253.95458984375,
+    "dinov3_multiscale_ms": 418.7321234399997,
+    "dinov3_multiscale_vram_mb": 1392.98388671875,
+    "dinov3_64_only_ms": 335.23886756000024,
+    "sam_params_m": 312.342832,
+    "sam_enc_ms": 1133.2476817999998,
+    "sam_enc_vram_mb": 6723.90673828125
+  },
+  "stepwise_ours_ms": {
+    "A0_match_calib_ms": 2.110145239999838,
+    "A1_plus_M1_ms": 3.4769958839999617,
+    "A2_plus_M2_SR_ms": 9.122653952000064,
+    "A3_plus_M3A_Aff_ms": 27.151326868000524,
+    "aff_graph_only_ms": 17.863658480000595,
+    "M1_delta_ms": 1.3668506440001238,
+    "M2_delta_ms": 5.6456580680001025,
+    "M3A_delta_ms": 18.02867291600046,
+    "M3B_PBDC_1core_ms": 483.24020312000016,
+    "M3B_PBDC_4core_ms": 238.90445669999966,
+    "I5_SectorFB_delta_1core_ms": 4.721084359999907,
+    "A3_post_vram_mb": 2173.73974609375
+  },
+  "e2e_comparison": {
+    "UNet_ResNet50_FT": {
+      "params_m": 32.521105,
+      "train_s": 25.274300901000004,
+      "infer_ms": 19.030648819998532,
+      "peak_vram_mb": 5661.21484375
+    },
+    "SegFormer_MiTB2_FT": {
+      "params_m": 24.722369,
+      "train_s": 20.73162210099997,
+      "infer_ms": 35.18663657999923,
+      "peak_vram_mb": 7291.25830078125
+    },
+    "DINOv3SAT_ConvHead_FT": {
+      "params_m": 303.976321,
+      "train_s": 3.8521794360000285,
+      "enc_ms": 418.7321234399997,
+      "dec_ms": 3.8293498799998815,
+      "total_e2e_ms": 422.5614733199996,
+      "peak_vram_mb": 1392.98388671875
+    },
+    "PerSAM_F_SAM_ViTL": {
+      "params_m": 312.342832,
+      "train_s": 0.7484954169999583,
+      "enc_ms": 1133.2476817999998,
+      "dec_ms": 14.444058700000824,
+      "total_e2e_ms": 1147.6917405000006,
+      "peak_vram_mb": 6723.90673828125
+    },
+    "Matcher_DINOv3SAT_SAM_ViTL": {
+      "params_m": 615.499056,
+      "train_s": 0.006379170999991857,
+      "enc_ms": 1468.48654936,
+      "dec_ms": 58.639924199999314,
+      "total_e2e_ms": 1527.1264735599993,
+      "peak_vram_mb": 8116.890625
+    },
+    "Ours_v31_PBDC_Pure": {
+      "params_m": 303.156224,
+      "train_s": 0.0,
+      "enc_ms": 418.7321234399997,
+      "dec_m1_m3a_ms": 27.151326868000524,
+      "pbdc_4core_ms": 238.90445669999966,
+      "pbdc_1core_ms": 483.24020312000016,
+      "total_e2e_4core_ms": 684.7879070079999,
+      "total_e2e_1core_ms": 929.1236534280004,
+      "peak_vram_mb": 1392.98388671875
+    }
+  }
+}
