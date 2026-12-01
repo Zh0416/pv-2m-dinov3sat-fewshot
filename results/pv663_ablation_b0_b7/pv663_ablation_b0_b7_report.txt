@@ -1,0 +1,87 @@
+=== PV663 (0.8m) COMPLETE INTERNAL ABLATION REPORT (B0~B7, v3.1-PBDC-Pure) ===
+Hardware: GPU=Tesla T4 | CPUs=4 | Split: 29 sup / 116 qry (510 imgs)
+Episodes/K: 5 | K-shot settings: 1, 3, 5 | Total Elapsed: 174.7 min
+
+--- K=1-shot (116 geo sites, 510 query imgs x 5 eps) ---
+  B0_Baseline_32            : Dice=0.6139 IoU=0.4933 BF1@1=0.0937 BF1@2=0.1480 Rec=0.9444 Prec=0.5093 Sm<5R=0.9364 | Lat=  2.09 ms/img
+  B1_MultiScale_Mid_B0Calib : Dice=0.6789 IoU=0.5693 BF1@1=0.1604 BF1@2=0.2437 Rec=0.9620 Prec=0.5806 Sm<5R=0.9516 | Lat=  3.66 ms/img
+  B2_Full_M1                : Dice=0.7988 IoU=0.7124 BF1@1=0.2717 BF1@2=0.4043 Rec=0.9236 Prec=0.7493 Sm<5R=0.9049 | Lat=  3.99 ms/img
+  B3_Plus_M2_SR             : Dice=0.8065 IoU=0.7250 BF1@1=0.2903 BF1@2=0.4319 Rec=0.9325 Prec=0.7579 Sm<5R=0.9203 | Lat=  9.51 ms/img
+  B4_Plus_M3A_Aff           : Dice=0.8121 IoU=0.7332 BF1@1=0.3021 BF1@2=0.4481 Rec=0.9343 Prec=0.7647 Sm<5R=0.9205 | Lat= 26.56 ms/img
+  B5_Full_wo_M2             : Dice=0.8091 IoU=0.7271 BF1@1=0.3192 BF1@2=0.4519 Rec=0.9316 Prec=0.7590 Sm<5R=0.9111 | Lat=302.80 ms/img
+  B6_Full_wo_M3A            : Dice=0.8084 IoU=0.7279 BF1@1=0.3209 BF1@2=0.4560 Rec=0.9380 Prec=0.7571 Sm<5R=0.9243 | Lat=298.58 ms/img
+  B7_Full_v31_PBDC          : Dice=0.8137 IoU=0.7356 BF1@1=0.3337 BF1@2=0.4715 Rec=0.9395 Prec=0.7638 Sm<5R=0.9239 | Lat=306.40 ms/img
+
+--- K=3-shot (116 geo sites, 510 query imgs x 5 eps) ---
+  B0_Baseline_32            : Dice=0.7990 IoU=0.7060 BF1@1=0.2024 BF1@2=0.3162 Rec=0.8167 Prec=0.8240 Sm<5R=0.7827 | Lat=  2.09 ms/img
+  B1_MultiScale_Mid_B0Calib : Dice=0.8358 IoU=0.7622 BF1@1=0.3239 BF1@2=0.4801 Rec=0.8696 Prec=0.8418 Sm<5R=0.8380 | Lat=  3.66 ms/img
+  B2_Full_M1                : Dice=0.8572 IoU=0.7911 BF1@1=0.3838 BF1@2=0.5586 Rec=0.8912 Prec=0.8564 Sm<5R=0.8626 | Lat=  3.99 ms/img
+  B3_Plus_M2_SR             : Dice=0.8629 IoU=0.7998 BF1@1=0.4045 BF1@2=0.5844 Rec=0.9091 Prec=0.8521 Sm<5R=0.8865 | Lat=  9.51 ms/img
+  B4_Plus_M3A_Aff           : Dice=0.8651 IoU=0.8034 BF1@1=0.4115 BF1@2=0.5929 Rec=0.9124 Prec=0.8532 Sm<5R=0.8892 | Lat= 26.56 ms/img
+  B5_Full_wo_M2             : Dice=0.8644 IoU=0.8023 BF1@1=0.4393 BF1@2=0.6097 Rec=0.9085 Prec=0.8542 Sm<5R=0.8793 | Lat=302.80 ms/img
+  B6_Full_wo_M3A            : Dice=0.8662 IoU=0.8048 BF1@1=0.4454 BF1@2=0.6164 Rec=0.9189 Prec=0.8499 Sm<5R=0.8950 | Lat=298.58 ms/img
+  B7_Full_v31_PBDC          : Dice=0.8678 IoU=0.8076 BF1@1=0.4492 BF1@2=0.6216 Rec=0.9213 Prec=0.8505 Sm<5R=0.8969 | Lat=306.40 ms/img
+
+--- K=5-shot (116 geo sites, 510 query imgs x 5 eps) ---
+  B0_Baseline_32            : Dice=0.7964 IoU=0.7008 BF1@1=0.2096 BF1@2=0.3263 Rec=0.7691 Prec=0.8667 Sm<5R=0.7560 | Lat=  2.09 ms/img
+  B1_MultiScale_Mid_B0Calib : Dice=0.8403 IoU=0.7670 BF1@1=0.3309 BF1@2=0.4944 Rec=0.8247 Prec=0.8948 Sm<5R=0.8058 | Lat=  3.66 ms/img
+  B2_Full_M1                : Dice=0.8589 IoU=0.7906 BF1@1=0.3796 BF1@2=0.5549 Rec=0.8921 Prec=0.8562 Sm<5R=0.8748 | Lat=  3.99 ms/img
+  B3_Plus_M2_SR             : Dice=0.8649 IoU=0.7995 BF1@1=0.3970 BF1@2=0.5780 Rec=0.9087 Prec=0.8529 Sm<5R=0.8964 | Lat=  9.51 ms/img
+  B4_Plus_M3A_Aff           : Dice=0.8675 IoU=0.8036 BF1@1=0.4043 BF1@2=0.5876 Rec=0.9122 Prec=0.8539 Sm<5R=0.8986 | Lat= 26.56 ms/img
+  B5_Full_wo_M2             : Dice=0.8667 IoU=0.8025 BF1@1=0.4383 BF1@2=0.6105 Rec=0.9113 Prec=0.8533 Sm<5R=0.8907 | Lat=302.80 ms/img
+  B6_Full_wo_M3A            : Dice=0.8683 IoU=0.8048 BF1@1=0.4403 BF1@2=0.6140 Rec=0.9202 Prec=0.8498 Sm<5R=0.9048 | Lat=298.58 ms/img
+  B7_Full_v31_PBDC          : Dice=0.8705 IoU=0.8083 BF1@1=0.4463 BF1@2=0.6208 Rec=0.9232 Prec=0.8505 Sm<5R=0.9068 | Lat=306.40 ms/img
+
+--- Paired Site Bootstrap Deltas (116 Geographic Sites, Stepwise + Leave-One-Out) ---
+[B1_vs_B0_PureFeatures]
+  K=1: dDice=+0.0650 CI[0.0597, 0.0706] (116/116) | dBF1@1=+0.0667 CI[0.0606, 0.0727] | dBF1@2=+0.0957 CI[0.0877, 0.1035] | dSm<5R=+0.0152
+  K=3: dDice=+0.0368 CI[0.0307, 0.0427] (109/116) | dBF1@1=+0.1215 CI[0.1104, 0.1326] | dBF1@2=+0.1639 CI[0.1502, 0.1777] | dSm<5R=+0.0553
+  K=5: dDice=+0.0439 CI[0.0364, 0.0514] (108/116) | dBF1@1=+0.1213 CI[0.1077, 0.1346] | dBF1@2=+0.1681 CI[0.1517, 0.1839] | dSm<5R=+0.0499
+[B2_vs_B1_ZeroLeakCalib]
+  K=1: dDice=+0.1199 CI[0.1092, 0.1309] (113/116) | dBF1@1=+0.1113 CI[0.1027, 0.1197] | dBF1@2=+0.1607 CI[0.1492, 0.1716] | dSm<5R=-0.0468
+  K=3: dDice=+0.0214 CI[0.0157, 0.0277] (100/116) | dBF1@1=+0.0599 CI[0.0531, 0.0665] | dBF1@2=+0.0784 CI[0.0705, 0.0862] | dSm<5R=+0.0247
+  K=5: dDice=+0.0186 CI[0.0075, 0.0299] (79/116) | dBF1@1=+0.0487 CI[0.0375, 0.0592] | dBF1@2=+0.0605 CI[0.0458, 0.0746] | dSm<5R=+0.0690
+[B2_vs_B0_FullM1]
+  K=1: dDice=+0.1850 CI[0.1713, 0.1991] (116/116) | dBF1@1=+0.1780 CI[0.1674, 0.1885] | dBF1@2=+0.2563 CI[0.2422, 0.2701] | dSm<5R=-0.0316
+  K=3: dDice=+0.0582 CI[0.0525, 0.0645] (115/116) | dBF1@1=+0.1814 CI[0.1673, 0.1949] | dBF1@2=+0.2424 CI[0.2257, 0.2583] | dSm<5R=+0.0800
+  K=5: dDice=+0.0626 CI[0.0516, 0.0735] (109/116) | dBF1@1=+0.1700 CI[0.1562, 0.1833] | dBF1@2=+0.2286 CI[0.2115, 0.2448] | dSm<5R=+0.1189
+[B3_vs_B2_StepM2]
+  K=1: dDice=+0.0077 CI[0.0061, 0.0093] (102/116) | dBF1@1=+0.0186 CI[0.0155, 0.0219] | dBF1@2=+0.0275 CI[0.0234, 0.0322] | dSm<5R=+0.0155
+  K=3: dDice=+0.0057 CI[0.0038, 0.0078] (87/116) | dBF1@1=+0.0207 CI[0.0152, 0.0264] | dBF1@2=+0.0258 CI[0.019, 0.0331] | dSm<5R=+0.0239
+  K=5: dDice=+0.0060 CI[0.0037, 0.0087] (92/116) | dBF1@1=+0.0174 CI[0.0118, 0.0236] | dBF1@2=+0.0232 CI[0.016, 0.0312] | dSm<5R=+0.0216
+[B4_vs_B3_StepM3A]
+  K=1: dDice=+0.0056 CI[0.0048, 0.0065] (111/116) | dBF1@1=+0.0118 CI[0.0102, 0.0134] | dBF1@2=+0.0162 CI[0.0141, 0.0183] | dSm<5R=+0.0001
+  K=3: dDice=+0.0022 CI[0.0016, 0.0028] (96/116) | dBF1@1=+0.0070 CI[0.0049, 0.009] | dBF1@2=+0.0085 CI[0.006, 0.0111] | dSm<5R=+0.0027
+  K=5: dDice=+0.0026 CI[0.0019, 0.0033] (97/116) | dBF1@1=+0.0073 CI[0.0054, 0.0092] | dBF1@2=+0.0096 CI[0.0073, 0.012] | dSm<5R=+0.0022
+[B7_vs_B4_StepM3B_PBDC]
+  K=1: dDice=+0.0016 CI[0.0007, 0.0024] (74/116) | dBF1@1=+0.0316 CI[0.0248, 0.0385] | dBF1@2=+0.0234 CI[0.0167, 0.03] | dSm<5R=+0.0035
+  K=3: dDice=+0.0027 CI[0.0016, 0.0039] (76/116) | dBF1@1=+0.0378 CI[0.0277, 0.0477] | dBF1@2=+0.0287 CI[0.0193, 0.0379] | dSm<5R=+0.0077
+  K=5: dDice=+0.0030 CI[0.0017, 0.0044] (74/116) | dBF1@1=+0.0419 CI[0.0317, 0.0518] | dBF1@2=+0.0332 CI[0.023, 0.0432] | dSm<5R=+0.0082
+[B7_vs_B5_LOO_M2]
+  K=1: dDice=+0.0046 CI[0.0029, 0.0062] (91/116) | dBF1@1=+0.0145 CI[0.0109, 0.0181] | dBF1@2=+0.0196 CI[0.0155, 0.0237] | dSm<5R=+0.0128
+  K=3: dDice=+0.0034 CI[0.0017, 0.0054] (80/116) | dBF1@1=+0.0099 CI[0.0053, 0.015] | dBF1@2=+0.0119 CI[0.0066, 0.0178] | dSm<5R=+0.0176
+  K=5: dDice=+0.0038 CI[0.0016, 0.0063] (84/116) | dBF1@1=+0.0080 CI[0.0032, 0.0134] | dBF1@2=+0.0103 CI[0.0051, 0.0164] | dSm<5R=+0.0161
+[B7_vs_B6_LOO_M3A]
+  K=1: dDice=+0.0053 CI[0.0045, 0.0062] (110/116) | dBF1@1=+0.0127 CI[0.0108, 0.0147] | dBF1@2=+0.0155 CI[0.0132, 0.0179] | dSm<5R=-0.0004
+  K=3: dDice=+0.0016 CI[0.0009, 0.0023] (87/116) | dBF1@1=+0.0038 CI[0.0019, 0.0058] | dBF1@2=+0.0053 CI[0.0028, 0.0079] | dSm<5R=+0.0019
+  K=5: dDice=+0.0022 CI[0.0015, 0.0031] (84/116) | dBF1@1=+0.0060 CI[0.0037, 0.0083] | dBF1@2=+0.0068 CI[0.0042, 0.0096] | dSm<5R=+0.0021
+[B7_vs_B0_Total]
+  K=1: dDice=+0.1998 CI[0.1855, 0.2144] (116/116) | dBF1@1=+0.2400 CI[0.227, 0.2524] | dBF1@2=+0.3235 CI[0.3077, 0.3385] | dSm<5R=-0.0125
+  K=3: dDice=+0.0688 CI[0.061, 0.0773] (113/116) | dBF1@1=+0.2469 CI[0.2296, 0.263] | dBF1@2=+0.3054 CI[0.2853, 0.3243] | dSm<5R=+0.1142
+  K=5: dDice=+0.0742 CI[0.0606, 0.0884] (110/116) | dBF1@1=+0.2367 CI[0.2178, 0.2542] | dBF1@2=+0.2945 CI[0.2702, 0.3172] | dSm<5R=+0.1509
+
+--- Regression Consistency Verification vs Prior Verified A0~A4 ---
+  [PASS] K=1 B0_Baseline_32     dice       : got=0.6139 expected=0.6139 diff=-0.00002
+  [PASS] K=1 B2_Full_M1         iou        : got=0.7124 expected=0.7124 diff=+0.00005
+  [PASS] K=1 B4_Plus_M3A_Aff    dice       : got=0.8121 expected=0.8121 diff=+0.00002
+  [PASS] K=1 B7_Full_v31_PBDC   iou        : got=0.7356 expected=0.7356 diff=-0.00000
+  [PASS] K=1 B7_Full_v31_PBDC   bf1_1px    : got=0.3337 expected=0.3337 diff=-0.00002
+  [PASS] K=3 B0_Baseline_32     dice       : got=0.7990 expected=0.7990 diff=+0.00000
+  [PASS] K=3 B7_Full_v31_PBDC   dice       : got=0.8678 expected=0.8678 diff=+0.00001
+  [PASS] K=3 B7_Full_v31_PBDC   boundary_f1: got=0.6216 expected=0.6217 diff=-0.00006
+  [PASS] K=5 B0_Baseline_32     dice       : got=0.7964 expected=0.7964 diff=-0.00005
+  [PASS] K=5 B2_Full_M1         dice       : got=0.8589 expected=0.8589 diff=+0.00003
+  [PASS] K=5 B3_Plus_M2_SR      dice       : got=0.8649 expected=0.8649 diff=+0.00005
+  [PASS] K=5 B4_Plus_M3A_Aff    dice       : got=0.8675 expected=0.8675 diff=+0.00001
+  [PASS] K=5 B7_Full_v31_PBDC   dice       : got=0.8705 expected=0.8705 diff=+0.00002
+  [PASS] K=5 B7_Full_v31_PBDC   boundary_f1: got=0.6208 expected=0.6208 diff=+0.00001
