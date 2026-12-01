@@ -1,0 +1,56 @@
+=== SOLAR PLANTS BRAZIL (South America Cross-Continent) EXTERNAL MODEL COMPARISON (7 Models) ===
+Split: 38 geo sites (10 sup / 28 qry, 151 query imgs) | cluster=1.0 km | min_dist=1.02 km | res~=10.00 m/px
+Episodes/K: 5 | Total Elapsed: 31.4 min
+
+--- K=1 (28 geo sites, 151 query imgs x 5 eps) ---
+  A0_B0_32_Ref                : Dice=0.3511 IoU=0.2833 BF1@1=0.0691 BF1@2=0.1070 Rec=0.5905 Prec=0.3488 Sm<5R=0.5426
+  PerSAM_F_SAM_ViTL           : Dice=0.1209 IoU=0.0956 BF1@1=0.0315 BF1@2=0.0511 Rec=0.2136 Prec=0.1564 Sm<5R=0.1621
+  UNet_ResNet50_FT            : Dice=0.0545 IoU=0.0408 BF1@1=0.0151 BF1@2=0.0222 Rec=0.0862 Prec=0.1349 Sm<5R=0.0692
+  SegFormer_MiTB2_FT          : Dice=0.0944 IoU=0.0695 BF1@1=0.0317 BF1@2=0.0476 Rec=0.1428 Prec=0.1904 Sm<5R=0.1366
+  DINOv3SAT_ConvHead_FT       : Dice=0.2592 IoU=0.1986 BF1@1=0.0718 BF1@2=0.1142 Rec=0.2545 Prec=0.4708 Sm<5R=0.2090
+  Matcher_DINOv3SAT_SAM_ViTL  : Dice=0.4709 IoU=0.3898 BF1@1=0.2163 BF1@2=0.3143 Rec=0.5689 Prec=0.5193 Sm<5R=0.6243
+  Ours_v31_PBDC_Pure          : Dice=0.3727 IoU=0.3137 BF1@1=0.1275 BF1@2=0.1865 Rec=0.5593 Prec=0.3634 Sm<5R=0.4929
+
+--- K=3 (28 geo sites, 151 query imgs x 5 eps) ---
+  A0_B0_32_Ref                : Dice=0.4455 IoU=0.3653 BF1@1=0.0762 BF1@2=0.1193 Rec=0.7650 Prec=0.4036 Sm<5R=0.7065
+  PerSAM_F_SAM_ViTL           : Dice=0.0844 IoU=0.0687 BF1@1=0.0137 BF1@2=0.0218 Rec=0.1217 Prec=0.1051 Sm<5R=0.0641
+  UNet_ResNet50_FT            : Dice=0.3904 IoU=0.3196 BF1@1=0.1506 BF1@2=0.2175 Rec=0.5134 Prec=0.4427 Sm<5R=0.4291
+  SegFormer_MiTB2_FT          : Dice=0.3681 IoU=0.2877 BF1@1=0.1022 BF1@2=0.1564 Rec=0.4365 Prec=0.4531 Sm<5R=0.3897
+  DINOv3SAT_ConvHead_FT       : Dice=0.4766 IoU=0.3900 BF1@1=0.1508 BF1@2=0.2329 Rec=0.4598 Prec=0.6272 Sm<5R=0.3930
+  Matcher_DINOv3SAT_SAM_ViTL  : Dice=0.5514 IoU=0.4792 BF1@1=0.2210 BF1@2=0.3235 Rec=0.6646 Prec=0.5259 Sm<5R=0.6557
+  Ours_v31_PBDC_Pure          : Dice=0.5270 IoU=0.4502 BF1@1=0.2095 BF1@2=0.3014 Rec=0.7562 Prec=0.5172 Sm<5R=0.6958
+
+--- K=5 (28 geo sites, 151 query imgs x 5 eps) ---
+  A0_B0_32_Ref                : Dice=0.4740 IoU=0.3875 BF1@1=0.1111 BF1@2=0.1716 Rec=0.5957 Prec=0.4990 Sm<5R=0.4935
+  PerSAM_F_SAM_ViTL           : Dice=0.0802 IoU=0.0593 BF1@1=0.0152 BF1@2=0.0298 Rec=0.1065 Prec=0.1168 Sm<5R=0.1254
+  UNet_ResNet50_FT            : Dice=0.4325 IoU=0.3474 BF1@1=0.1525 BF1@2=0.2321 Rec=0.4919 Prec=0.5255 Sm<5R=0.4095
+  SegFormer_MiTB2_FT          : Dice=0.4471 IoU=0.3476 BF1@1=0.1561 BF1@2=0.2318 Rec=0.5187 Prec=0.5375 Sm<5R=0.4895
+  DINOv3SAT_ConvHead_FT       : Dice=0.5304 IoU=0.4357 BF1@1=0.1954 BF1@2=0.2956 Rec=0.5116 Prec=0.6877 Sm<5R=0.4429
+  Matcher_DINOv3SAT_SAM_ViTL  : Dice=0.5255 IoU=0.4534 BF1@1=0.2080 BF1@2=0.3000 Rec=0.6018 Prec=0.5243 Sm<5R=0.5750
+  Ours_v31_PBDC_Pure          : Dice=0.5869 IoU=0.4997 BF1@1=0.2420 BF1@2=0.3512 Rec=0.7977 Prec=0.5596 Sm<5R=0.7394
+
+--- Paired Site Bootstrap Deltas (28 Geo Sites, Ours vs External / Baseline) ---
+[Ours_vs_A0_B0_32_Ref]
+  K=1: dDice=+0.0216 CI[-0.0023, 0.0445] (20/28) | dBF1@2=+0.0795 CI[0.047, 0.1129] | dSm<5R=-0.0497
+  K=3: dDice=+0.0815 CI[0.0497, 0.1155] (23/28) | dBF1@2=+0.1822 CI[0.1373, 0.2267] | dSm<5R=-0.0106
+  K=5: dDice=+0.1129 CI[0.0717, 0.1586] (25/28) | dBF1@2=+0.1796 CI[0.1235, 0.2342] | dSm<5R=+0.2459
+[Ours_vs_PerSAM_F_SAM_ViTL]
+  K=1: dDice=+0.2518 CI[0.1797, 0.325] (26/28) | dBF1@2=+0.1354 CI[0.0888, 0.1802] | dSm<5R=+0.3308
+  K=3: dDice=+0.4426 CI[0.3475, 0.5378] (28/28) | dBF1@2=+0.2796 CI[0.2224, 0.3353] | dSm<5R=+0.6317
+  K=5: dDice=+0.5068 CI[0.3945, 0.6178] (27/28) | dBF1@2=+0.3214 CI[0.2524, 0.3896] | dSm<5R=+0.6140
+[Ours_vs_UNet_ResNet50_FT]
+  K=1: dDice=+0.3182 CI[0.2455, 0.3923] (28/28) | dBF1@2=+0.1643 CI[0.1243, 0.2031] | dSm<5R=+0.4237
+  K=3: dDice=+0.1366 CI[0.0699, 0.2088] (25/28) | dBF1@2=+0.0839 CI[0.0341, 0.14] | dSm<5R=+0.2667
+  K=5: dDice=+0.1545 CI[0.0631, 0.255] (21/28) | dBF1@2=+0.1191 CI[0.0482, 0.1987] | dSm<5R=+0.3299
+[Ours_vs_SegFormer_MiTB2_FT]
+  K=1: dDice=+0.2783 CI[0.2021, 0.3554] (27/28) | dBF1@2=+0.1389 CI[0.0926, 0.1824] | dSm<5R=+0.3563
+  K=3: dDice=+0.1589 CI[0.069, 0.2544] (22/28) | dBF1@2=+0.1451 CI[0.0854, 0.2057] | dSm<5R=+0.3061
+  K=5: dDice=+0.1398 CI[0.0564, 0.2219] (22/28) | dBF1@2=+0.1194 CI[0.0531, 0.1879] | dSm<5R=+0.2499
+[Ours_vs_DINOv3SAT_ConvHead_FT]
+  K=1: dDice=+0.1135 CI[0.0509, 0.172] (22/28) | dBF1@2=+0.0723 CI[0.0127, 0.1254] | dSm<5R=+0.2839
+  K=3: dDice=+0.0504 CI[-0.0002, 0.0973] (21/28) | dBF1@2=+0.0685 CI[0.0022, 0.1294] | dSm<5R=+0.3029
+  K=5: dDice=+0.0566 CI[-0.0185, 0.1259] (20/28) | dBF1@2=+0.0556 CI[-0.0263, 0.1324] | dSm<5R=+0.2965
+[Ours_vs_Matcher_DINOv3SAT_SAM_ViTL]
+  K=1: dDice=-0.0982 CI[-0.1668, -0.0291] (10/28) | dBF1@2=-0.1278 CI[-0.2063, -0.0478] | dSm<5R=-0.1314
+  K=3: dDice=-0.0244 CI[-0.0774, 0.0259] (16/28) | dBF1@2=-0.0220 CI[-0.1008, 0.0539] | dSm<5R=+0.0401
+  K=5: dDice=+0.0614 CI[0.0122, 0.1113] (21/28) | dBF1@2=+0.0512 CI[-0.0178, 0.1151] | dSm<5R=+0.1644

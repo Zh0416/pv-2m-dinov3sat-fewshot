@@ -1,0 +1,2558 @@
+{
+  "schema": "brazil-pv-ext-all7-lock-v1",
+  "cluster_km": 1.0,
+  "median_res_m": 10.0,
+  "min_dist_km": 1.024513030792828,
+  "total_images": 233,
+  "skipped_empty_masks": 39,
+  "total_sites": 38,
+  "support_sites": 10,
+  "support_images": 82,
+  "query_sites": 28,
+  "query_images": 151,
+  "episodes_per_k": 5,
+  "records": [
+    {
+      "id": "BR_test_1",
+      "orig_split": "test",
+      "lat": -15.841556127127333,
+      "lon": -43.321023141167785,
+      "positive": true,
+      "target_fraction": 0.012939453125,
+      "site": "BR_SITE_018",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_10",
+      "orig_split": "test",
+      "lat": -15.833282211090943,
+      "lon": -43.33000652684053,
+      "positive": true,
+      "target_fraction": 0.018463134765625,
+      "site": "BR_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_1016",
+      "orig_split": "test",
+      "lat": -17.525386940869375,
+      "lon": -44.61552276356307,
+      "positive": true,
+      "target_fraction": 0.0560302734375,
+      "site": "BR_SITE_019",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_test_1017",
+      "orig_split": "test",
+      "lat": -17.51865911280591,
+      "lon": -44.634297632888774,
+      "positive": true,
+      "target_fraction": 0.03204345703125,
+      "site": "BR_SITE_007",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_1018",
+      "orig_split": "test",
+      "lat": -17.533417085772598,
+      "lon": -44.62288926999119,
+      "positive": true,
+      "target_fraction": 0.3407135009765625,
+      "site": "BR_SITE_007",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_1019",
+      "orig_split": "test",
+      "lat": -17.53487791309911,
+      "lon": -44.63118902753776,
+      "positive": true,
+      "target_fraction": 0.38427734375,
+      "site": "BR_SITE_007",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_1020",
+      "orig_split": "test",
+      "lat": -17.522655057260927,
+      "lon": -44.630638185822605,
+      "positive": true,
+      "target_fraction": 0.09674072265625,
+      "site": "BR_SITE_007",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_1021",
+      "orig_split": "test",
+      "lat": -17.539342409897266,
+      "lon": -44.61730097140243,
+      "positive": true,
+      "target_fraction": 0.30389404296875,
+      "site": "BR_SITE_007",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_1022",
+      "orig_split": "test",
+      "lat": -17.51542018782616,
+      "lon": -44.63378863847716,
+      "positive": true,
+      "target_fraction": 0.0027008056640625,
+      "site": "BR_SITE_007",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_1023",
+      "orig_split": "test",
+      "lat": -17.523427585546223,
+      "lon": -44.61463380276301,
+      "positive": true,
+      "target_fraction": 0.030914306640625,
+      "site": "BR_SITE_019",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_test_1024",
+      "orig_split": "test",
+      "lat": -17.516500176632768,
+      "lon": -44.640437215981535,
+      "positive": true,
+      "target_fraction": 0.0014495849609375,
+      "site": "BR_SITE_007",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_1025",
+      "orig_split": "test",
+      "lat": -17.531418778922642,
+      "lon": -44.63414145787158,
+      "positive": true,
+      "target_fraction": 0.2762603759765625,
+      "site": "BR_SITE_007",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_1026",
+      "orig_split": "test",
+      "lat": -17.517114311476597,
+      "lon": -44.624585083047776,
+      "positive": true,
+      "target_fraction": 0.017608642578125,
+      "site": "BR_SITE_007",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_1027",
+      "orig_split": "test",
+      "lat": -17.536413293904133,
+      "lon": -44.64226122331804,
+      "positive": true,
+      "target_fraction": 0.155914306640625,
+      "site": "BR_SITE_032",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_test_1029",
+      "orig_split": "test",
+      "lat": -17.527980286325,
+      "lon": -44.63248710905741,
+      "positive": true,
+      "target_fraction": 0.1959991455078125,
+      "site": "BR_SITE_007",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_1030",
+      "orig_split": "test",
+      "lat": -17.515831372304973,
+      "lon": -44.63016702467985,
+      "positive": true,
+      "target_fraction": 0.00543212890625,
+      "site": "BR_SITE_007",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_1031",
+      "orig_split": "test",
+      "lat": -17.51694406657701,
+      "lon": -44.62199529533477,
+      "positive": true,
+      "target_fraction": 0.0169219970703125,
+      "site": "BR_SITE_007",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_1032",
+      "orig_split": "test",
+      "lat": -17.536176956276506,
+      "lon": -44.625427393085616,
+      "positive": true,
+      "target_fraction": 0.4331512451171875,
+      "site": "BR_SITE_007",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_12",
+      "orig_split": "test",
+      "lat": -15.830036340957495,
+      "lon": -43.34358014025419,
+      "positive": true,
+      "target_fraction": 0.0032806396484375,
+      "site": "BR_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_13",
+      "orig_split": "test",
+      "lat": -15.84414987912314,
+      "lon": -43.337839610201236,
+      "positive": true,
+      "target_fraction": 0.019256591796875,
+      "site": "BR_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_14",
+      "orig_split": "test",
+      "lat": -15.83199907305312,
+      "lon": -43.335539824864625,
+      "positive": true,
+      "target_fraction": 0.0155181884765625,
+      "site": "BR_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_15",
+      "orig_split": "test",
+      "lat": -15.833111939266677,
+      "lon": -43.32743931260291,
+      "positive": true,
+      "target_fraction": 0.0189056396484375,
+      "site": "BR_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_16",
+      "orig_split": "test",
+      "lat": -15.852347824207168,
+      "lon": -43.33084137396776,
+      "positive": true,
+      "target_fraction": 0.0162353515625,
+      "site": "BR_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_17",
+      "orig_split": "test",
+      "lat": -15.852061641965323,
+      "lon": -43.3453719162555,
+      "positive": true,
+      "target_fraction": 0.002471923828125,
+      "site": "BR_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_18",
+      "orig_split": "test",
+      "lat": -15.83304506667176,
+      "lon": -43.33453770667181,
+      "positive": true,
+      "target_fraction": 0.0190582275390625,
+      "site": "BR_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_19",
+      "orig_split": "test",
+      "lat": -15.851187784746728,
+      "lon": -43.33219705913942,
+      "positive": true,
+      "target_fraction": 0.0186309814453125,
+      "site": "BR_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_2",
+      "orig_split": "test",
+      "lat": -15.834827254519215,
+      "lon": -43.33963441300442,
+      "positive": true,
+      "target_fraction": 0.0179901123046875,
+      "site": "BR_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_3",
+      "orig_split": "test",
+      "lat": -15.849587523563784,
+      "lon": -43.32832539054283,
+      "positive": true,
+      "target_fraction": 0.0177154541015625,
+      "site": "BR_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_4",
+      "orig_split": "test",
+      "lat": -15.851048579694416,
+      "lon": -43.33655279872524,
+      "positive": true,
+      "target_fraction": 0.018218994140625,
+      "site": "BR_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_5",
+      "orig_split": "test",
+      "lat": -15.838823820584247,
+      "lon": -43.33600683595456,
+      "positive": true,
+      "target_fraction": 0.0177001953125,
+      "site": "BR_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_7",
+      "orig_split": "test",
+      "lat": -15.83158782513118,
+      "lon": -43.33912987557143,
+      "positive": true,
+      "target_fraction": 0.012359619140625,
+      "site": "BR_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_8",
+      "orig_split": "test",
+      "lat": -15.839596466577111,
+      "lon": -43.32014194095868,
+      "positive": true,
+      "target_fraction": 0.0074615478515625,
+      "site": "BR_SITE_018",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_test_9",
+      "orig_split": "test",
+      "lat": -15.832667983168408,
+      "lon": -43.345720497707504,
+      "positive": true,
+      "target_fraction": 0.0054779052734375,
+      "site": "BR_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_1001",
+      "orig_split": "train",
+      "lat": -22.223152210902285,
+      "lon": -48.708141691959895,
+      "positive": true,
+      "target_fraction": 0.0009918212890625,
+      "site": "BR_SITE_033",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1002",
+      "orig_split": "train",
+      "lat": -22.216427775131656,
+      "lon": -48.727478184946534,
+      "positive": true,
+      "target_fraction": 0.00128173828125,
+      "site": "BR_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1003",
+      "orig_split": "train",
+      "lat": -22.231178273582145,
+      "lon": -48.71572877523253,
+      "positive": true,
+      "target_fraction": 0.00128173828125,
+      "site": "BR_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1004",
+      "orig_split": "train",
+      "lat": -22.232638350477107,
+      "lon": -48.724276899001836,
+      "positive": true,
+      "target_fraction": 0.00128173828125,
+      "site": "BR_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1005",
+      "orig_split": "train",
+      "lat": -22.22042169637151,
+      "lon": -48.723709325594186,
+      "positive": true,
+      "target_fraction": 0.00128173828125,
+      "site": "BR_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1006",
+      "orig_split": "train",
+      "lat": -22.237100597861968,
+      "lon": -48.70997339085462,
+      "positive": true,
+      "target_fraction": 0.0019073486328125,
+      "site": "BR_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1007",
+      "orig_split": "train",
+      "lat": -22.213190493962603,
+      "lon": -48.72695389473523,
+      "positive": true,
+      "target_fraction": 0.0013275146484375,
+      "site": "BR_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_101",
+      "orig_split": "train",
+      "lat": -22.16872895653092,
+      "lon": -42.82818049473455,
+      "positive": true,
+      "target_fraction": 0.00054931640625,
+      "site": "BR_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_1010",
+      "orig_split": "train",
+      "lat": -22.229180967939172,
+      "lon": -48.727317597986726,
+      "positive": true,
+      "target_fraction": 0.00128173828125,
+      "site": "BR_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1011",
+      "orig_split": "train",
+      "lat": -22.214883768391473,
+      "lon": -48.717474995168295,
+      "positive": true,
+      "target_fraction": 0.00128173828125,
+      "site": "BR_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1014",
+      "orig_split": "train",
+      "lat": -22.225744221671654,
+      "lon": -48.72561367920986,
+      "positive": true,
+      "target_fraction": 0.00128173828125,
+      "site": "BR_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1015",
+      "orig_split": "train",
+      "lat": -22.213601473873304,
+      "lon": -48.72322392735674,
+      "positive": true,
+      "target_fraction": 0.00128173828125,
+      "site": "BR_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1016",
+      "orig_split": "train",
+      "lat": -22.214713612756785,
+      "lon": -48.714807715163595,
+      "positive": true,
+      "target_fraction": 0.00128173828125,
+      "site": "BR_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1017",
+      "orig_split": "train",
+      "lat": -22.233936741063268,
+      "lon": -48.71834289775154,
+      "positive": true,
+      "target_fraction": 0.00244140625,
+      "site": "BR_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1019",
+      "orig_split": "train",
+      "lat": -22.214646775346196,
+      "lon": -48.72218277835159,
+      "positive": true,
+      "target_fraction": 0.00128173828125,
+      "site": "BR_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_102",
+      "orig_split": "train",
+      "lat": -22.156586102471785,
+      "lon": -42.82579171839914,
+      "positive": true,
+      "target_fraction": 0.00054931640625,
+      "site": "BR_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_1020",
+      "orig_split": "train",
+      "lat": -22.232777468881643,
+      "lon": -48.71975139145715,
+      "positive": true,
+      "target_fraction": 0.0012054443359375,
+      "site": "BR_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1021",
+      "orig_split": "train",
+      "lat": -16.313947691027792,
+      "lon": -43.66277593168549,
+      "positive": true,
+      "target_fraction": 0.08642578125,
+      "site": "BR_SITE_020",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1022",
+      "orig_split": "train",
+      "lat": -16.307219101719795,
+      "lon": -43.68143119504764,
+      "positive": true,
+      "target_fraction": 0.0383148193359375,
+      "site": "BR_SITE_015",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_1023",
+      "orig_split": "train",
+      "lat": -16.321978748171183,
+      "lon": -43.67009546018039,
+      "positive": true,
+      "target_fraction": 0.0257110595703125,
+      "site": "BR_SITE_016",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1024",
+      "orig_split": "train",
+      "lat": -16.323439742306515,
+      "lon": -43.67834232331727,
+      "positive": true,
+      "target_fraction": 0.0090484619140625,
+      "site": "BR_SITE_016",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1025",
+      "orig_split": "train",
+      "lat": -16.31121549922925,
+      "lon": -43.677795048203464,
+      "positive": true,
+      "target_fraction": 0.0840606689453125,
+      "site": "BR_SITE_015",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_1026",
+      "orig_split": "train",
+      "lat": -16.327904744066764,
+      "lon": -43.66454274389656,
+      "positive": true,
+      "target_fraction": 0.001800537109375,
+      "site": "BR_SITE_016",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1027",
+      "orig_split": "train",
+      "lat": -16.303979809089846,
+      "lon": -43.68092545902121,
+      "positive": true,
+      "target_fraction": 0.0546722412109375,
+      "site": "BR_SITE_015",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_1028",
+      "orig_split": "train",
+      "lat": -16.3119881132297,
+      "lon": -43.66189264457431,
+      "positive": true,
+      "target_fraction": 0.10504150390625,
+      "site": "BR_SITE_020",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_103",
+      "orig_split": "train",
+      "lat": -22.157698273201625,
+      "lon": -42.81737889201057,
+      "positive": true,
+      "target_fraction": 0.00054931640625,
+      "site": "BR_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_1030",
+      "orig_split": "train",
+      "lat": -16.319980215916353,
+      "lon": -43.68127595619831,
+      "positive": true,
+      "target_fraction": 0.0076751708984375,
+      "site": "BR_SITE_016",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1031",
+      "orig_split": "train",
+      "lat": -16.305674123884412,
+      "lon": -43.67178054257995,
+      "positive": true,
+      "target_fraction": 0.1999053955078125,
+      "site": "BR_SITE_015",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_1033",
+      "orig_split": "train",
+      "lat": -15.72471636037026,
+      "lon": -45.94516470954196,
+      "positive": true,
+      "target_fraction": 0.473480224609375,
+      "site": "BR_SITE_034",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_1034",
+      "orig_split": "train",
+      "lat": -15.717987443584487,
+      "lon": -45.96376531302894,
+      "positive": true,
+      "target_fraction": 0.0285491943359375,
+      "site": "BR_SITE_017",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1035",
+      "orig_split": "train",
+      "lat": -15.732747844955295,
+      "lon": -45.95246276678149,
+      "positive": true,
+      "target_fraction": 0.5831756591796875,
+      "site": "BR_SITE_035",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1036",
+      "orig_split": "train",
+      "lat": -15.721984044802511,
+      "lon": -45.96013981378056,
+      "positive": true,
+      "target_fraction": 0.178802490234375,
+      "site": "BR_SITE_017",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1037",
+      "orig_split": "train",
+      "lat": -15.714747981566694,
+      "lon": -45.96326106684275,
+      "positive": true,
+      "target_fraction": 0.000274658203125,
+      "site": "BR_SITE_017",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1038",
+      "orig_split": "train",
+      "lat": -17.407805898865803,
+      "lon": -44.915053785064195,
+      "positive": true,
+      "target_fraction": 0.464813232421875,
+      "site": "BR_SITE_021",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1039",
+      "orig_split": "train",
+      "lat": -17.401077998590395,
+      "lon": -44.93381660988027,
+      "positive": true,
+      "target_fraction": 0.040283203125,
+      "site": "BR_SITE_010",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_104",
+      "orig_split": "train",
+      "lat": -22.176921570389425,
+      "lon": -42.82091263005463,
+      "positive": true,
+      "target_fraction": 0.00054931640625,
+      "site": "BR_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_1040",
+      "orig_split": "train",
+      "lat": -17.415836135555637,
+      "lon": -44.92241556077629,
+      "positive": true,
+      "target_fraction": 0.2984771728515625,
+      "site": "BR_SITE_010",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1041",
+      "orig_split": "train",
+      "lat": -17.417296980888608,
+      "lon": -44.93070999178704,
+      "positive": true,
+      "target_fraction": 0.1076202392578125,
+      "site": "BR_SITE_010",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1042",
+      "orig_split": "train",
+      "lat": -17.4050739873438,
+      "lon": -44.930159509192066,
+      "positive": true,
+      "target_fraction": 0.12451171875,
+      "site": "BR_SITE_010",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1043",
+      "orig_split": "train",
+      "lat": -17.421761525334343,
+      "lon": -44.91683084539612,
+      "positive": true,
+      "target_fraction": 0.262359619140625,
+      "site": "BR_SITE_010",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1044",
+      "orig_split": "train",
+      "lat": -17.3978390370508,
+      "lon": -44.93330794358205,
+      "positive": true,
+      "target_fraction": 0.03009033203125,
+      "site": "BR_SITE_010",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1045",
+      "orig_split": "train",
+      "lat": -17.405846521317358,
+      "lon": -44.914165395605934,
+      "positive": true,
+      "target_fraction": 0.424896240234375,
+      "site": "BR_SITE_021",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1046",
+      "orig_split": "train",
+      "lat": -17.39891903926593,
+      "lon": -44.93995225427091,
+      "positive": true,
+      "target_fraction": 0.003326416015625,
+      "site": "BR_SITE_010",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1047",
+      "orig_split": "train",
+      "lat": -17.41383780832526,
+      "lon": -44.93366052917922,
+      "positive": true,
+      "target_fraction": 0.0772247314453125,
+      "site": "BR_SITE_010",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1048",
+      "orig_split": "train",
+      "lat": -17.399533178043775,
+      "lon": -44.924110293185905,
+      "positive": true,
+      "target_fraction": 0.1347503662109375,
+      "site": "BR_SITE_010",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1050",
+      "orig_split": "train",
+      "lat": -17.396287777077937,
+      "lon": -44.93779444744556,
+      "positive": true,
+      "target_fraction": 0.011016845703125,
+      "site": "BR_SITE_010",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1051",
+      "orig_split": "train",
+      "lat": -17.41039927670654,
+      "lon": -44.932007243531736,
+      "positive": true,
+      "target_fraction": 0.1072845458984375,
+      "site": "BR_SITE_010",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_1052",
+      "orig_split": "train",
+      "lat": -17.398250225477934,
+      "lon": -44.92968865354284,
+      "positive": true,
+      "target_fraction": 0.0405731201171875,
+      "site": "BR_SITE_010",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_106",
+      "orig_split": "train",
+      "lat": -22.15763141628402,
+      "lon": -42.824750987215126,
+      "positive": true,
+      "target_fraction": 0.00054931640625,
+      "site": "BR_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_107",
+      "orig_split": "train",
+      "lat": -22.175762283867144,
+      "lon": -42.82232055823772,
+      "positive": true,
+      "target_fraction": 0.00054931640625,
+      "site": "BR_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_108",
+      "orig_split": "train",
+      "lat": -5.034094284166519,
+      "lon": -42.422688929973134,
+      "positive": true,
+      "target_fraction": 0.009033203125,
+      "site": "BR_SITE_022",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_109",
+      "orig_split": "train",
+      "lat": -5.0273611855457645,
+      "lon": -42.440666942707495,
+      "positive": true,
+      "target_fraction": 0.0067291259765625,
+      "site": "BR_SITE_013",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_110",
+      "orig_split": "train",
+      "lat": -5.04213074267463,
+      "lon": -42.429742334816076,
+      "positive": true,
+      "target_fraction": 0.0090179443359375,
+      "site": "BR_SITE_014",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_111",
+      "orig_split": "train",
+      "lat": -5.043592723940305,
+      "lon": -42.437689642227376,
+      "positive": true,
+      "target_fraction": 0.007110595703125,
+      "site": "BR_SITE_014",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_112",
+      "orig_split": "train",
+      "lat": -5.048060716987832,
+      "lon": -42.42439105449259,
+      "positive": true,
+      "target_fraction": 0.007293701171875,
+      "site": "BR_SITE_014",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_113",
+      "orig_split": "train",
+      "lat": -5.0241197158630015,
+      "lon": -42.440179694712484,
+      "positive": true,
+      "target_fraction": 0.006072998046875,
+      "site": "BR_SITE_013",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_114",
+      "orig_split": "train",
+      "lat": -5.032133389025818,
+      "lon": -42.42183779450547,
+      "positive": true,
+      "target_fraction": 0.0079193115234375,
+      "site": "BR_SITE_022",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_115",
+      "orig_split": "train",
+      "lat": -5.025200558125059,
+      "lon": -42.44654594346129,
+      "positive": true,
+      "target_fraction": 0.004669189453125,
+      "site": "BR_SITE_013",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_116",
+      "orig_split": "train",
+      "lat": -5.040130874768016,
+      "lon": -42.44051686398441,
+      "positive": true,
+      "target_fraction": 0.0033721923828125,
+      "site": "BR_SITE_014",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_117",
+      "orig_split": "train",
+      "lat": -5.0258151632853565,
+      "lon": -42.43136683041351,
+      "positive": true,
+      "target_fraction": 0.0055999755859375,
+      "site": "BR_SITE_013",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_118",
+      "orig_split": "train",
+      "lat": -5.045129319399152,
+      "lon": -42.448291673284785,
+      "positive": true,
+      "target_fraction": 0.0016326904296875,
+      "site": "BR_SITE_036",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_119",
+      "orig_split": "train",
+      "lat": -5.022567257364589,
+      "lon": -42.444478534564354,
+      "positive": true,
+      "target_fraction": 0.0042877197265625,
+      "site": "BR_SITE_013",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_120",
+      "orig_split": "train",
+      "lat": -5.036689679831213,
+      "lon": -42.43893289913669,
+      "positive": true,
+      "target_fraction": 0.005706787109375,
+      "site": "BR_SITE_014",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_121",
+      "orig_split": "train",
+      "lat": -5.024531220579382,
+      "lon": -42.43671182919893,
+      "positive": true,
+      "target_fraction": 0.0059051513671875,
+      "site": "BR_SITE_013",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_122",
+      "orig_split": "train",
+      "lat": -6.012764451727433,
+      "lon": -40.25968182182479,
+      "positive": true,
+      "target_fraction": 0.0016021728515625,
+      "site": "BR_SITE_023",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_123",
+      "orig_split": "train",
+      "lat": -6.006031539361276,
+      "lon": -40.277689347756215,
+      "positive": true,
+      "target_fraction": 0.001495361328125,
+      "site": "BR_SITE_009",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_124",
+      "orig_split": "train",
+      "lat": -6.020800666251418,
+      "lon": -40.2667468459091,
+      "positive": true,
+      "target_fraction": 0.0016021728515625,
+      "site": "BR_SITE_009",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_125",
+      "orig_split": "train",
+      "lat": -6.022262598061118,
+      "lon": -40.27470721654044,
+      "positive": true,
+      "target_fraction": 0.0016021728515625,
+      "site": "BR_SITE_009",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_126",
+      "orig_split": "train",
+      "lat": -6.010030503909304,
+      "lon": -40.27417936258064,
+      "positive": true,
+      "target_fraction": 0.0016021728515625,
+      "site": "BR_SITE_009",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_128",
+      "orig_split": "train",
+      "lat": -6.002790166299826,
+      "lon": -40.277201286996615,
+      "positive": true,
+      "target_fraction": 0.0016021728515625,
+      "site": "BR_SITE_009",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_129",
+      "orig_split": "train",
+      "lat": -6.01080361545746,
+      "lon": -40.258829280532304,
+      "positive": true,
+      "target_fraction": 0.0005950927734375,
+      "site": "BR_SITE_023",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_131",
+      "orig_split": "train",
+      "lat": -6.018800849527845,
+      "lon": -40.27753907050082,
+      "positive": true,
+      "target_fraction": 0.0016021728515625,
+      "site": "BR_SITE_009",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_132",
+      "orig_split": "train",
+      "lat": -6.004485570078073,
+      "lon": -40.268373949220916,
+      "positive": true,
+      "target_fraction": 0.0016021728515625,
+      "site": "BR_SITE_009",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_135",
+      "orig_split": "train",
+      "lat": -6.015359757973952,
+      "lon": -40.275952490191955,
+      "positive": true,
+      "target_fraction": 0.0016021728515625,
+      "site": "BR_SITE_009",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_136",
+      "orig_split": "train",
+      "lat": -6.003201661433414,
+      "lon": -40.27372772520247,
+      "positive": true,
+      "target_fraction": 0.0016021728515625,
+      "site": "BR_SITE_009",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_137",
+      "orig_split": "train",
+      "lat": -6.004315196408902,
+      "lon": -40.2658900500691,
+      "positive": true,
+      "target_fraction": 0.0016021728515625,
+      "site": "BR_SITE_009",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_138",
+      "orig_split": "train",
+      "lat": -6.02356262282258,
+      "lon": -40.26918109377963,
+      "positive": true,
+      "target_fraction": 0.0016021728515625,
+      "site": "BR_SITE_009",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_140",
+      "orig_split": "train",
+      "lat": -6.004248282798402,
+      "lon": -40.27275809362786,
+      "positive": true,
+      "target_fraction": 0.0016021728515625,
+      "site": "BR_SITE_009",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_141",
+      "orig_split": "train",
+      "lat": -6.022401887157502,
+      "lon": -40.27049282225641,
+      "positive": true,
+      "target_fraction": 0.0016021728515625,
+      "site": "BR_SITE_009",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_142",
+      "orig_split": "train",
+      "lat": -15.436125212534403,
+      "lon": -42.90034159748794,
+      "positive": true,
+      "target_fraction": 0.002166748046875,
+      "site": "BR_SITE_024",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_143",
+      "orig_split": "train",
+      "lat": -15.429396101683768,
+      "lon": -42.918916279262106,
+      "positive": true,
+      "target_fraction": 0.0037078857421875,
+      "site": "BR_SITE_005",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_144",
+      "orig_split": "train",
+      "lat": -15.444156892407312,
+      "lon": -42.90762947477761,
+      "positive": true,
+      "target_fraction": 0.0037078857421875,
+      "site": "BR_SITE_005",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_145",
+      "orig_split": "train",
+      "lat": -15.445617999885915,
+      "lon": -42.91584070119693,
+      "positive": true,
+      "target_fraction": 0.0037078857421875,
+      "site": "BR_SITE_005",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_146",
+      "orig_split": "train",
+      "lat": -15.433392809019786,
+      "lon": -42.915295830126766,
+      "positive": true,
+      "target_fraction": 0.0037078857421875,
+      "site": "BR_SITE_005",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_148",
+      "orig_split": "train",
+      "lat": -15.42615655789574,
+      "lon": -42.91841273880503,
+      "positive": true,
+      "target_fraction": 0.002166748046875,
+      "site": "BR_SITE_005",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_149",
+      "orig_split": "train",
+      "lat": -15.434165482797813,
+      "lon": -42.899462133093465,
+      "positive": true,
+      "target_fraction": 0.0005645751953125,
+      "site": "BR_SITE_024",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_150",
+      "orig_split": "train",
+      "lat": -15.42723675387698,
+      "lon": -42.92499039856342,
+      "positive": true,
+      "target_fraction": 0.00128173828125,
+      "site": "BR_SITE_005",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_151",
+      "orig_split": "train",
+      "lat": -15.442158205291904,
+      "lon": -42.91876166997375,
+      "positive": true,
+      "target_fraction": 0.0037078857421875,
+      "site": "BR_SITE_005",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_152",
+      "orig_split": "train",
+      "lat": -15.427851003987094,
+      "lon": -42.909307329091845,
+      "positive": true,
+      "target_fraction": 0.0037078857421875,
+      "site": "BR_SITE_005",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_155",
+      "orig_split": "train",
+      "lat": -15.438719055615614,
+      "lon": -42.91712499227424,
+      "positive": true,
+      "target_fraction": 0.0037078857421875,
+      "site": "BR_SITE_005",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_156",
+      "orig_split": "train",
+      "lat": -15.42656782045552,
+      "lon": -42.914829747504015,
+      "positive": true,
+      "target_fraction": 0.0030670166015625,
+      "site": "BR_SITE_005",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_157",
+      "orig_split": "train",
+      "lat": -15.427680726229255,
+      "lon": -42.90674516365921,
+      "positive": true,
+      "target_fraction": 0.0037078857421875,
+      "site": "BR_SITE_005",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_158",
+      "orig_split": "train",
+      "lat": -15.446917290464729,
+      "lon": -42.910140506322676,
+      "positive": true,
+      "target_fraction": 0.0037078857421875,
+      "site": "BR_SITE_005",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_160",
+      "orig_split": "train",
+      "lat": -15.427613851049859,
+      "lon": -42.91382959848349,
+      "positive": true,
+      "target_fraction": 0.0037078857421875,
+      "site": "BR_SITE_005",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_161",
+      "orig_split": "train",
+      "lat": -15.445757209990267,
+      "lon": -42.911493527184035,
+      "positive": true,
+      "target_fraction": 0.0037078857421875,
+      "site": "BR_SITE_005",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_162",
+      "orig_split": "train",
+      "lat": -26.458162158045845,
+      "lon": -49.128828809407466,
+      "positive": true,
+      "target_fraction": 0.0015106201171875,
+      "site": "BR_SITE_025",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_163",
+      "orig_split": "train",
+      "lat": -26.451441263850306,
+      "lon": -49.14881930358642,
+      "positive": true,
+      "target_fraction": 0.0007171630859375,
+      "site": "BR_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_164",
+      "orig_split": "train",
+      "lat": -26.466183876708314,
+      "lon": -49.136672729236935,
+      "positive": true,
+      "target_fraction": 0.0007171630859375,
+      "site": "BR_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_165",
+      "orig_split": "train",
+      "lat": -26.46764313599736,
+      "lon": -49.14551006233903,
+      "positive": true,
+      "target_fraction": 0.0007171630859375,
+      "site": "BR_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_166",
+      "orig_split": "train",
+      "lat": -26.45543305216505,
+      "lon": -49.144923030100884,
+      "positive": true,
+      "target_fraction": 0.0007171630859375,
+      "site": "BR_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_168",
+      "orig_split": "train",
+      "lat": -26.448205725182632,
+      "lon": -49.1482772085441,
+      "positive": true,
+      "target_fraction": 0.00067138671875,
+      "site": "BR_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_169",
+      "orig_split": "train",
+      "lat": -26.456204854141447,
+      "lon": -49.12788219441676,
+      "positive": true,
+      "target_fraction": 0.00079345703125,
+      "site": "BR_SITE_025",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_171",
+      "orig_split": "train",
+      "lat": -26.464187600660736,
+      "lon": -49.14865355348826,
+      "positive": true,
+      "target_fraction": 0.0007171630859375,
+      "site": "BR_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_172",
+      "orig_split": "train",
+      "lat": -26.44989812536672,
+      "lon": -49.138477678637486,
+      "positive": true,
+      "target_fraction": 0.0007171630859375,
+      "site": "BR_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_174",
+      "orig_split": "train",
+      "lat": -26.44665607980919,
+      "lon": -49.153057271051736,
+      "positive": true,
+      "target_fraction": 4.57763671875e-05,
+      "site": "BR_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_175",
+      "orig_split": "train",
+      "lat": -26.46075270861106,
+      "lon": -49.14689191942911,
+      "positive": true,
+      "target_fraction": 0.0007171630859375,
+      "site": "BR_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_176",
+      "orig_split": "train",
+      "lat": -26.44861649834956,
+      "lon": -49.14442106704536,
+      "positive": true,
+      "target_fraction": 0.0007171630859375,
+      "site": "BR_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_177",
+      "orig_split": "train",
+      "lat": -26.4497280713827,
+      "lon": -49.13572016238293,
+      "positive": true,
+      "target_fraction": 0.0007171630859375,
+      "site": "BR_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_178",
+      "orig_split": "train",
+      "lat": -26.468940851176754,
+      "lon": -49.13937534442294,
+      "positive": true,
+      "target_fraction": 0.0007171630859375,
+      "site": "BR_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_180",
+      "orig_split": "train",
+      "lat": -26.44966124179244,
+      "lon": -49.1433447186027,
+      "positive": true,
+      "target_fraction": 0.0007171630859375,
+      "site": "BR_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_181",
+      "orig_split": "train",
+      "lat": -26.46778219687912,
+      "lon": -49.14083146222225,
+      "positive": true,
+      "target_fraction": 0.0007171630859375,
+      "site": "BR_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_182",
+      "orig_split": "train",
+      "lat": -9.070097920656224,
+      "lon": -38.134782106690274,
+      "positive": true,
+      "target_fraction": 0.0140380859375,
+      "site": "BR_SITE_026",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_183",
+      "orig_split": "train",
+      "lat": -9.063365856225854,
+      "lon": -38.152916425355784,
+      "positive": true,
+      "target_fraction": 0.0218963623046875,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_184",
+      "orig_split": "train",
+      "lat": -9.078133102648868,
+      "lon": -38.141896984812604,
+      "positive": true,
+      "target_fraction": 0.0218505859375,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_185",
+      "orig_split": "train",
+      "lat": -9.079594841828833,
+      "lon": -38.14991345029813,
+      "positive": true,
+      "target_fraction": 0.0218353271484375,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_186",
+      "orig_split": "train",
+      "lat": -9.067364311995094,
+      "lon": -38.14938175334063,
+      "positive": true,
+      "target_fraction": 0.021331787109375,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_188",
+      "orig_split": "train",
+      "lat": -9.060124897946483,
+      "lon": -38.15242489331624,
+      "positive": true,
+      "target_fraction": 0.015594482421875,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_189",
+      "orig_split": "train",
+      "lat": -9.068137335698594,
+      "lon": -38.13392353940614,
+      "positive": true,
+      "target_fraction": 0.00958251953125,
+      "site": "BR_SITE_026",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_190",
+      "orig_split": "train",
+      "lat": -9.061205560519689,
+      "lon": -38.158846540373276,
+      "positive": true,
+      "target_fraction": 0.0062713623046875,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_191",
+      "orig_split": "train",
+      "lat": -9.076133533864883,
+      "lon": -38.15276521919448,
+      "positive": true,
+      "target_fraction": 0.02130126953125,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_192",
+      "orig_split": "train",
+      "lat": -9.061820091276132,
+      "lon": -38.1435353850932,
+      "positive": true,
+      "target_fraction": 0.0218505859375,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_194",
+      "orig_split": "train",
+      "lat": -9.0585726776845,
+      "lon": -38.15676110929512,
+      "positive": true,
+      "target_fraction": 0.003173828125,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_195",
+      "orig_split": "train",
+      "lat": -9.072692883412,
+      "lon": -38.1511674266162,
+      "positive": true,
+      "target_fraction": 0.02191162109375,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_196",
+      "orig_split": "train",
+      "lat": -9.060536342954183,
+      "lon": -38.14892686482256,
+      "positive": true,
+      "target_fraction": 0.01861572265625,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_197",
+      "orig_split": "train",
+      "lat": -9.061649741168765,
+      "lon": -38.14103398539823,
+      "positive": true,
+      "target_fraction": 0.0218963623046875,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_198",
+      "orig_split": "train",
+      "lat": -9.08089470434496,
+      "lon": -38.14434840978083,
+      "positive": true,
+      "target_fraction": 0.017822265625,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_199",
+      "orig_split": "train",
+      "lat": -9.080608375177142,
+      "lon": -38.1585064664959,
+      "positive": true,
+      "target_fraction": 0.004180908203125,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_200",
+      "orig_split": "train",
+      "lat": -9.061582831195903,
+      "lon": -38.14795041293084,
+      "positive": true,
+      "target_fraction": 0.0218048095703125,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_201",
+      "orig_split": "train",
+      "lat": -9.079734116142749,
+      "lon": -38.14566936745348,
+      "positive": true,
+      "target_fraction": 0.021820068359375,
+      "site": "BR_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_21",
+      "orig_split": "train",
+      "lat": -15.753010340888949,
+      "lon": -47.72373732216535,
+      "positive": true,
+      "target_fraction": 0.004486083984375,
+      "site": "BR_SITE_027",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_22",
+      "orig_split": "train",
+      "lat": -15.746281457146136,
+      "lon": -47.742340489077506,
+      "positive": true,
+      "target_fraction": 0.0081939697265625,
+      "site": "BR_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_23",
+      "orig_split": "train",
+      "lat": -15.761041809310012,
+      "lon": -47.73103638508033,
+      "positive": true,
+      "target_fraction": 0.008880615234375,
+      "site": "BR_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_24",
+      "orig_split": "train",
+      "lat": -15.762502892257155,
+      "lon": -47.739260207672814,
+      "positive": true,
+      "target_fraction": 0.0078582763671875,
+      "site": "BR_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_25",
+      "orig_split": "train",
+      "lat": -15.750278044596051,
+      "lon": -47.73871449015778,
+      "positive": true,
+      "target_fraction": 0.0069427490234375,
+      "site": "BR_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_27",
+      "orig_split": "train",
+      "lat": -15.743042003570228,
+      "lon": -47.741836173432986,
+      "positive": true,
+      "target_fraction": 0.007476806640625,
+      "site": "BR_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_28",
+      "orig_split": "train",
+      "lat": -15.751050664563962,
+      "lon": -47.72285650708153,
+      "positive": true,
+      "target_fraction": 0.004638671875,
+      "site": "BR_SITE_027",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_29",
+      "orig_split": "train",
+      "lat": -15.744122182447999,
+      "lon": -47.748423923362154,
+      "positive": true,
+      "target_fraction": 0.0042877197265625,
+      "site": "BR_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_30",
+      "orig_split": "train",
+      "lat": -15.759043201019473,
+      "lon": -47.74218565378797,
+      "positive": true,
+      "target_fraction": 0.0065460205078125,
+      "site": "BR_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_31",
+      "orig_split": "train",
+      "lat": -15.74473638351035,
+      "lon": -47.73271679874766,
+      "positive": true,
+      "target_fraction": 0.009368896484375,
+      "site": "BR_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_32",
+      "orig_split": "train",
+      "lat": -15.764038546742412,
+      "lon": -47.750231106185645,
+      "positive": true,
+      "target_fraction": 0.003326416015625,
+      "site": "BR_SITE_037",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_33",
+      "orig_split": "train",
+      "lat": -15.74149051714414,
+      "lon": -47.74628450006178,
+      "positive": true,
+      "target_fraction": 0.0015106201171875,
+      "site": "BR_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_34",
+      "orig_split": "train",
+      "lat": -15.755604144890345,
+      "lon": -47.740546462642214,
+      "positive": true,
+      "target_fraction": 0.006591796875,
+      "site": "BR_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_35",
+      "orig_split": "train",
+      "lat": -15.743453247294696,
+      "lon": -47.73824768667312,
+      "positive": true,
+      "target_fraction": 0.0081024169921875,
+      "site": "BR_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_36",
+      "orig_split": "train",
+      "lat": -15.526063016621984,
+      "lon": -47.70982616106012,
+      "positive": true,
+      "target_fraction": 0.0014495849609375,
+      "site": "BR_SITE_028",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_37",
+      "orig_split": "train",
+      "lat": -15.519334001176555,
+      "lon": -47.72840884400113,
+      "positive": true,
+      "target_fraction": 0.0017852783203125,
+      "site": "BR_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_38",
+      "orig_split": "train",
+      "lat": -15.534094644495099,
+      "lon": -47.71711717766826,
+      "positive": true,
+      "target_fraction": 0.0019073486328125,
+      "site": "BR_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_39",
+      "orig_split": "train",
+      "lat": -15.535555756977667,
+      "lon": -47.725331941133305,
+      "positive": true,
+      "target_fraction": 0.0019073486328125,
+      "site": "BR_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_40",
+      "orig_split": "train",
+      "lat": -15.523330667418413,
+      "lon": -47.72478683533396,
+      "positive": true,
+      "target_fraction": 0.0019073486328125,
+      "site": "BR_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_42",
+      "orig_split": "train",
+      "lat": -15.516094483472106,
+      "lon": -47.72790508664046,
+      "positive": true,
+      "target_fraction": 0.0018310546875,
+      "site": "BR_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_43",
+      "orig_split": "train",
+      "lat": -15.524103301459414,
+      "lon": -47.70894631782794,
+      "positive": true,
+      "target_fraction": 0.000152587890625,
+      "site": "BR_SITE_028",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_44",
+      "orig_split": "train",
+      "lat": -15.517174684223557,
+      "lon": -47.73448557977283,
+      "positive": true,
+      "target_fraction": 0.000244140625,
+      "site": "BR_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_45",
+      "orig_split": "train",
+      "lat": -15.532095997517455,
+      "lon": -47.728254168129155,
+      "positive": true,
+      "target_fraction": 0.0019073486328125,
+      "site": "BR_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_46",
+      "orig_split": "train",
+      "lat": -15.517788896237647,
+      "lon": -47.71879575470781,
+      "positive": true,
+      "target_fraction": 0.0019073486328125,
+      "site": "BR_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_49",
+      "orig_split": "train",
+      "lat": -15.528656873224765,
+      "lon": -47.726616785412624,
+      "positive": true,
+      "target_fraction": 0.0019073486328125,
+      "site": "BR_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_50",
+      "orig_split": "train",
+      "lat": -15.516505735058729,
+      "lon": -47.72432055194044,
+      "positive": true,
+      "target_fraction": 0.0019073486328125,
+      "site": "BR_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_51",
+      "orig_split": "train",
+      "lat": -15.517618614523872,
+      "lon": -47.71623248560468,
+      "positive": true,
+      "target_fraction": 0.0019073486328125,
+      "site": "BR_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_52",
+      "orig_split": "train",
+      "lat": -15.536855024691327,
+      "lon": -47.719629290864916,
+      "positive": true,
+      "target_fraction": 0.0019073486328125,
+      "site": "BR_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_53",
+      "orig_split": "train",
+      "lat": -15.536568864756006,
+      "lon": -47.73413750536329,
+      "positive": true,
+      "target_fraction": 0.0001220703125,
+      "site": "BR_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_54",
+      "orig_split": "train",
+      "lat": -15.517551754788062,
+      "lon": -47.7233199720986,
+      "positive": true,
+      "target_fraction": 0.0019073486328125,
+      "site": "BR_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_55",
+      "orig_split": "train",
+      "lat": -15.535694956782669,
+      "lon": -47.72098289454582,
+      "positive": true,
+      "target_fraction": 0.0019073486328125,
+      "site": "BR_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_88",
+      "orig_split": "train",
+      "lat": -22.16613696651561,
+      "lon": -42.810715541941676,
+      "positive": true,
+      "target_fraction": 0.0004730224609375,
+      "site": "BR_SITE_029",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_89",
+      "orig_split": "train",
+      "lat": -22.15941241898735,
+      "lon": -42.83004426067962,
+      "positive": true,
+      "target_fraction": 0.00054931640625,
+      "site": "BR_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_90",
+      "orig_split": "train",
+      "lat": -22.17416308406353,
+      "lon": -42.81829956271275,
+      "positive": true,
+      "target_fraction": 0.00054931640625,
+      "site": "BR_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_91",
+      "orig_split": "train",
+      "lat": -22.175623152584183,
+      "lon": -42.826844244673026,
+      "positive": true,
+      "target_fraction": 0.00054931640625,
+      "site": "BR_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_92",
+      "orig_split": "train",
+      "lat": -22.16340638684303,
+      "lon": -42.826276913558054,
+      "positive": true,
+      "target_fraction": 0.00054931640625,
+      "site": "BR_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_94",
+      "orig_split": "train",
+      "lat": -22.156175109204426,
+      "lon": -42.82952018513491,
+      "positive": true,
+      "target_fraction": 0.00054931640625,
+      "site": "BR_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_95",
+      "orig_split": "train",
+      "lat": -22.164178590456416,
+      "lon": -42.809800313258044,
+      "positive": true,
+      "target_fraction": 0.000152587890625,
+      "site": "BR_SITE_029",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_train_97",
+      "orig_split": "train",
+      "lat": -22.172165730249233,
+      "lon": -42.82988372387365,
+      "positive": true,
+      "target_fraction": 0.00054931640625,
+      "site": "BR_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_train_98",
+      "orig_split": "train",
+      "lat": -22.157868423579735,
+      "lon": -42.82004509838836,
+      "positive": true,
+      "target_fraction": 0.00054931640625,
+      "site": "BR_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "BR_val_1",
+      "orig_split": "val",
+      "lat": -8.208699746665285,
+      "lon": -42.54962802585884,
+      "positive": true,
+      "target_fraction": 0.3763885498046875,
+      "site": "BR_SITE_030",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_10",
+      "orig_split": "val",
+      "lat": -8.214735647573171,
+      "lon": -42.56757031974581,
+      "positive": true,
+      "target_fraction": 0.07427978515625,
+      "site": "BR_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1001",
+      "orig_split": "val",
+      "lat": -15.8848926199645,
+      "lon": -47.71404583152646,
+      "positive": true,
+      "target_fraction": 0.0048828125,
+      "site": "BR_SITE_031",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1002",
+      "orig_split": "val",
+      "lat": -15.878163813383988,
+      "lon": -47.732661056449075,
+      "positive": true,
+      "target_fraction": 0.0125579833984375,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1003",
+      "orig_split": "val",
+      "lat": -15.89292399469753,
+      "lon": -47.72134963091645,
+      "positive": true,
+      "target_fraction": 0.0125579833984375,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1004",
+      "orig_split": "val",
+      "lat": -15.894385060229013,
+      "lon": -47.7295787862049,
+      "positive": true,
+      "target_fraction": 0.0125579833984375,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1005",
+      "orig_split": "val",
+      "lat": -15.882160354603627,
+      "lon": -47.729032708635906,
+      "positive": true,
+      "target_fraction": 0.0125579833984375,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1007",
+      "orig_split": "val",
+      "lat": -15.874924397465794,
+      "lon": -47.7321564121774,
+      "positive": true,
+      "target_fraction": 0.0108795166015625,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1008",
+      "orig_split": "val",
+      "lat": -15.882932966450806,
+      "lon": -47.71316444436306,
+      "positive": true,
+      "target_fraction": 0.0040283203125,
+      "site": "BR_SITE_031",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1009",
+      "orig_split": "val",
+      "lat": -15.876004563441278,
+      "lon": -47.73874843385278,
+      "positive": true,
+      "target_fraction": 0.0076751708984375,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1010",
+      "orig_split": "val",
+      "lat": -15.890925409021964,
+      "lon": -47.732506127280615,
+      "positive": true,
+      "target_fraction": 0.0125579833984375,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1011",
+      "orig_split": "val",
+      "lat": -15.876618758214416,
+      "lon": -47.72303112577114,
+      "positive": true,
+      "target_fraction": 0.0125579833984375,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1012",
+      "orig_split": "val",
+      "lat": -15.895920696284254,
+      "lon": -47.740556798530235,
+      "positive": true,
+      "target_fraction": 0.0024261474609375,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1014",
+      "orig_split": "val",
+      "lat": -15.887486392930118,
+      "lon": -47.73086587160402,
+      "positive": true,
+      "target_fraction": 0.0125579833984375,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1015",
+      "orig_split": "val",
+      "lat": -15.875335636606295,
+      "lon": -47.72856559901676,
+      "positive": true,
+      "target_fraction": 0.0126495361328125,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1016",
+      "orig_split": "val",
+      "lat": -15.876448482181695,
+      "lon": -47.720463366354124,
+      "positive": true,
+      "target_fraction": 0.0125579833984375,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1017",
+      "orig_split": "val",
+      "lat": -15.895684287891392,
+      "lon": -47.72386614840025,
+      "positive": true,
+      "target_fraction": 0.0125579833984375,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1018",
+      "orig_split": "val",
+      "lat": -15.895398135046076,
+      "lon": -47.73839977654451,
+      "positive": true,
+      "target_fraction": 0.0076751708984375,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1019",
+      "orig_split": "val",
+      "lat": -15.876381623621185,
+      "lon": -47.727563267905495,
+      "positive": true,
+      "target_fraction": 0.0125579833984375,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_1020",
+      "orig_split": "val",
+      "lat": -15.894524256231295,
+      "lon": -47.72522212158434,
+      "positive": true,
+      "target_fraction": 0.0125579833984375,
+      "site": "BR_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_11",
+      "orig_split": "val",
+      "lat": -8.200421585023108,
+      "lon": -42.55836147919116,
+      "positive": true,
+      "target_fraction": 0.3851165771484375,
+      "site": "BR_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_13",
+      "orig_split": "val",
+      "lat": -8.197174059340103,
+      "lon": -42.57155721298257,
+      "positive": true,
+      "target_fraction": 0.11602783203125,
+      "site": "BR_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_14",
+      "orig_split": "val",
+      "lat": -8.211294849255147,
+      "lon": -42.565976165120496,
+      "positive": true,
+      "target_fraction": 0.1500244140625,
+      "site": "BR_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_15",
+      "orig_split": "val",
+      "lat": -8.199137792694447,
+      "lon": -42.5637407331438,
+      "positive": true,
+      "target_fraction": 0.3081817626953125,
+      "site": "BR_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_2",
+      "orig_split": "val",
+      "lat": -8.20196743256253,
+      "lon": -42.567721232284114,
+      "positive": true,
+      "target_fraction": 0.179473876953125,
+      "site": "BR_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_3",
+      "orig_split": "val",
+      "lat": -8.216735280283734,
+      "lon": -42.55672673257096,
+      "positive": true,
+      "target_fraction": 0.164093017578125,
+      "site": "BR_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_4",
+      "orig_split": "val",
+      "lat": -8.218197095969575,
+      "lon": -42.56472500679129,
+      "positive": true,
+      "target_fraction": 0.0607452392578125,
+      "site": "BR_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_5",
+      "orig_split": "val",
+      "lat": -8.205966050119383,
+      "lon": -42.56419456331558,
+      "positive": true,
+      "target_fraction": 0.2562408447265625,
+      "site": "BR_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_7",
+      "orig_split": "val",
+      "lat": -8.198726336883237,
+      "lon": -42.5672308278407,
+      "positive": true,
+      "target_fraction": 0.2327117919921875,
+      "site": "BR_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_8",
+      "orig_split": "val",
+      "lat": -8.206739077546144,
+      "lon": -42.548771413846126,
+      "positive": true,
+      "target_fraction": 0.37603759765625,
+      "site": "BR_SITE_030",
+      "partition": "query_set"
+    },
+    {
+      "id": "BR_val_9",
+      "orig_split": "val",
+      "lat": -8.199807056941818,
+      "lon": -42.57363790300627,
+      "positive": true,
+      "target_fraction": 0.030792236328125,
+      "site": "BR_SITE_012",
+      "partition": "query_set"
+    }
+  ],
+  "episodes": [
+    {
+      "k": 1,
+      "episode": 0,
+      "support_ids": [
+        "BR_train_1033"
+      ],
+      "support_sites": [
+        "BR_SITE_034"
+      ]
+    },
+    {
+      "k": 1,
+      "episode": 1,
+      "support_ids": [
+        "BR_train_122"
+      ],
+      "support_sites": [
+        "BR_SITE_023"
+      ]
+    },
+    {
+      "k": 1,
+      "episode": 2,
+      "support_ids": [
+        "BR_test_3"
+      ],
+      "support_sites": [
+        "BR_SITE_002"
+      ]
+    },
+    {
+      "k": 1,
+      "episode": 3,
+      "support_ids": [
+        "BR_test_1"
+      ],
+      "support_sites": [
+        "BR_SITE_018"
+      ]
+    },
+    {
+      "k": 1,
+      "episode": 4,
+      "support_ids": [
+        "BR_train_111"
+      ],
+      "support_sites": [
+        "BR_SITE_014"
+      ]
+    },
+    {
+      "k": 3,
+      "episode": 0,
+      "support_ids": [
+        "BR_train_1025",
+        "BR_train_151",
+        "BR_train_89"
+      ],
+      "support_sites": [
+        "BR_SITE_015",
+        "BR_SITE_005",
+        "BR_SITE_008"
+      ]
+    },
+    {
+      "k": 3,
+      "episode": 1,
+      "support_ids": [
+        "BR_test_1020",
+        "BR_train_1025",
+        "BR_train_1033"
+      ],
+      "support_sites": [
+        "BR_SITE_007",
+        "BR_SITE_015",
+        "BR_SITE_034"
+      ]
+    },
+    {
+      "k": 3,
+      "episode": 2,
+      "support_ids": [
+        "BR_test_1",
+        "BR_test_1020",
+        "BR_train_1025"
+      ],
+      "support_sites": [
+        "BR_SITE_018",
+        "BR_SITE_007",
+        "BR_SITE_015"
+      ]
+    },
+    {
+      "k": 3,
+      "episode": 3,
+      "support_ids": [
+        "BR_test_1",
+        "BR_test_1020",
+        "BR_train_122"
+      ],
+      "support_sites": [
+        "BR_SITE_018",
+        "BR_SITE_007",
+        "BR_SITE_023"
+      ]
+    },
+    {
+      "k": 3,
+      "episode": 4,
+      "support_ids": [
+        "BR_test_3",
+        "BR_train_151",
+        "BR_train_89"
+      ],
+      "support_sites": [
+        "BR_SITE_002",
+        "BR_SITE_005",
+        "BR_SITE_008"
+      ]
+    },
+    {
+      "k": 5,
+      "episode": 0,
+      "support_ids": [
+        "BR_test_1020",
+        "BR_train_1033",
+        "BR_train_111",
+        "BR_train_122",
+        "BR_train_132"
+      ],
+      "support_sites": [
+        "BR_SITE_007",
+        "BR_SITE_034",
+        "BR_SITE_014",
+        "BR_SITE_023",
+        "BR_SITE_009"
+      ]
+    },
+    {
+      "k": 5,
+      "episode": 1,
+      "support_ids": [
+        "BR_test_3",
+        "BR_train_1025",
+        "BR_train_111",
+        "BR_train_122",
+        "BR_train_89"
+      ],
+      "support_sites": [
+        "BR_SITE_002",
+        "BR_SITE_015",
+        "BR_SITE_014",
+        "BR_SITE_023",
+        "BR_SITE_008"
+      ]
+    },
+    {
+      "k": 5,
+      "episode": 2,
+      "support_ids": [
+        "BR_test_1020",
+        "BR_test_3",
+        "BR_train_111",
+        "BR_train_122",
+        "BR_train_132"
+      ],
+      "support_sites": [
+        "BR_SITE_007",
+        "BR_SITE_002",
+        "BR_SITE_014",
+        "BR_SITE_023",
+        "BR_SITE_009"
+      ]
+    },
+    {
+      "k": 5,
+      "episode": 3,
+      "support_ids": [
+        "BR_test_3",
+        "BR_train_1033",
+        "BR_train_132",
+        "BR_train_151",
+        "BR_train_89"
+      ],
+      "support_sites": [
+        "BR_SITE_002",
+        "BR_SITE_034",
+        "BR_SITE_009",
+        "BR_SITE_005",
+        "BR_SITE_008"
+      ]
+    },
+    {
+      "k": 5,
+      "episode": 4,
+      "support_ids": [
+        "BR_test_1",
+        "BR_test_3",
+        "BR_train_111",
+        "BR_train_122",
+        "BR_train_132"
+      ],
+      "support_sites": [
+        "BR_SITE_018",
+        "BR_SITE_002",
+        "BR_SITE_014",
+        "BR_SITE_023",
+        "BR_SITE_009"
+      ]
+    }
+  ]
+}
