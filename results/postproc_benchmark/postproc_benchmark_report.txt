@@ -1,0 +1,74 @@
+=== DUAL-RESOLUTION POST-PROCESSING BASELINE COMPARISON (Same Upstream P_res, K=5) ===
+Total Elapsed: 39.3 min
+
+--- Hyperparameters ---
+  Baseline_NoRef      : {'threshold': 0.5, 'upsample': 'bilinear_512'}
+  Morphological_Ops   : {'kernel_shape': 'MORPH_ELLIPSE', 'ksize': 5, 'ops': 'Closing->Opening', 'iterations': 1}
+  PAMR_Affinity_Only  : {'window': '5x5', 'steps': 2, 'eta': 0.5, 'tau': 0.1, 'threshold': 0.5}
+  DenseCRF            : {'n_iters': 5, 'sxy_gauss': 3.0, 'compat_gauss': 3.0, 'sxy_bilat': 50.0, 'srgb_bilat': 13.0, 'compat_bilat': 10.0, 'backend': 'meanfield_gaussian_bilateral_cv2'}
+  GrabCut             : {'gmm_components': 5, 'iter_count': 5, 'init_mode': 'GC_INIT_WITH_MASK', 'fg_sure_thr': 0.85, 'bg_sure_thr': 0.15, 'pr_fg_thr': 0.5}
+  Ours_Full_PBDC      : {'affinity_steps': 2, 'affinity_eta': 0.5, 'affinity_tau': 0.1, 'pbdc_max_shift_r': 6, 'pbdc_taps_px': '1.0 & 3.0', 'pbdc_w_reg_veto': 0.25, 'pbdc_w_sem': 0.85, 'pbdc_w_slope': 0.04, 'pbdc_w_disp': 0.02}
+
+================ PV663 (0.8m, 510 pos imgs) ================
+  Baseline (No Refinement) : IoU=83.29±18.92 | F1=89.14±17.19 | BIoU@2=25.26±11.07 | BIoU@3=33.18 | HD95=48.37±107.94 | BF1@2=59.68% |   0.4 ms/img
+  Morphological Ops        : IoU=83.34±18.95 | F1=89.16±17.24 | BIoU@2=25.25±11.18 | BIoU@3=33.01 | HD95=46.04±104.92 | BF1@2=59.06% |   0.6 ms/img
+  PAMR (Affinity Only)     : IoU=83.57±19.09 | F1=89.26±17.51 | BIoU@2=25.70±11.22 | BIoU@3=33.73 | HD95=44.01±104.60 | BF1@2=60.66% |  19.2 ms/img
+  DenseCRF                 : IoU=77.03±22.45 | F1=84.32±21.67 | BIoU@2=19.28±10.47 | BIoU@3=23.60 | HD95=63.03±111.40 | BF1@2=36.59% |  55.8 ms/img
+  GrabCut                  : IoU=81.22±20.10 | F1=87.58±18.85 | BIoU@2=23.29±11.27 | BIoU@3=29.57 | HD95=46.70±100.67 | BF1@2=51.17% | 631.4 ms/img
+  Ours (Full PBDC)         : IoU=84.27±19.08 | F1=89.68±17.49 | BIoU@2=28.04±10.97 | BIoU@3=36.57 | HD95=44.06±104.73 | BF1@2=65.04% | 594.5 ms/img
+--- Wilcoxon Signed-Rank p-values (Ours vs Baseline) ---
+  Ours vs Baseline (No Refinement): p(IoU)=4.37e-30 | p(F1)=6.60e-29 | p(BIoU@2)=6.22e-36 | p(BIoU@3)=8.85e-36 | p(HD95)=3.37e-02
+  Ours vs Morphological Ops       : p(IoU)=2.53e-29 | p(F1)=1.67e-28 | p(BIoU@2)=1.02e-36 | p(BIoU@3)=4.01e-39 | p(HD95)=2.40e-07
+  Ours vs PAMR (Affinity Only)    : p(IoU)=1.35e-24 | p(F1)=1.49e-24 | p(BIoU@2)=1.53e-31 | p(BIoU@3)=2.20e-32 | p(HD95)=4.75e-01
+  Ours vs DenseCRF                : p(IoU)=9.48e-70 | p(F1)=1.83e-68 | p(BIoU@2)=6.86e-74 | p(BIoU@3)=4.86e-78 | p(HD95)=8.38e-45
+  Ours vs GrabCut                 : p(IoU)=2.81e-39 | p(F1)=5.53e-38 | p(BIoU@2)=1.46e-37 | p(BIoU@3)=2.48e-43 | p(HD95)=4.29e-26
+
+--- IEEE LaTeX Table ---
+\begin{table}[t]
+\centering
+\caption{Post-processing baseline comparison on PV663 (0.8m) (Mean $\pm$ Std across positive query images, $K=5$). Best in \textbf{bold}, second-best \underline{underlined}.}
+\begin{tabular}{lccccc}
+\toprule
+Method & IoU (\%) $\uparrow$ & F1 (\%) $\uparrow$ & BIoU@2 (\%) $\uparrow$ & HD95 (px) $\downarrow$ & Runtime (ms) \\
+\midrule
+Baseline (No Refinement) & 83.29 $\pm$ 18.92 & 89.14 $\pm$ 17.19 & 25.26 $\pm$ 11.07 & 48.37 $\pm$ 107.94 & 0.4 \\
+Morphological Ops & 83.34 $\pm$ 18.95 & 89.16 $\pm$ 17.24 & 25.25 $\pm$ 11.18 & 46.04 $\pm$ 104.92 & 0.6 \\
+PAMR (Affinity Only) & \underline{83.57 $\pm$ 19.09} & \underline{89.26 $\pm$ 17.51} & \underline{25.70 $\pm$ 11.22} & \textbf{44.01 $\pm$ 104.60} & 19.2 \\
+DenseCRF & 77.03 $\pm$ 22.45 & 84.32 $\pm$ 21.67 & 19.28 $\pm$ 10.47 & 63.03 $\pm$ 111.40 & 55.8 \\
+GrabCut & 81.22 $\pm$ 20.10 & 87.58 $\pm$ 18.85 & 23.29 $\pm$ 11.27 & 46.70 $\pm$ 100.67 & 631.4 \\
+Ours (Full PBDC) & \textbf{84.27 $\pm$ 19.08} & \textbf{89.68 $\pm$ 17.49} & \textbf{28.04 $\pm$ 10.97} & \underline{44.06 $\pm$ 104.73} & 594.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+================ PV-100scence (2.0m, 63 pos + 16 neg imgs) ================
+  Baseline (No Refinement) : IoU=77.11±19.61 | F1=85.20±17.20 | BIoU@2=19.30±8.63 | BIoU@3=27.09 | HD95=60.33±101.68 | BF1@2=56.44% |   0.3 ms/img NegFP=5.83%
+  Morphological Ops        : IoU=77.15±19.60 | F1=85.23±17.20 | BIoU@2=19.30±8.53 | BIoU@3=26.84 | HD95=60.07±99.43 | BF1@2=55.75% |   0.6 ms/img NegFP=5.85%
+  PAMR (Affinity Only)     : IoU=77.54±19.65 | F1=85.48±17.21 | BIoU@2=19.62±8.36 | BIoU@3=27.50 | HD95=53.74±93.56 | BF1@2=57.19% |  18.3 ms/img NegFP=5.87%
+  DenseCRF                 : IoU=68.53±24.81 | F1=77.81±24.25 | BIoU@2=13.79±9.50 | BIoU@3=17.40 | HD95=74.03±98.09 | BF1@2=31.64% |  56.1 ms/img NegFP=5.74%
+  GrabCut                  : IoU=74.58±22.15 | F1=83.04±19.18 | BIoU@2=21.36±11.84 | BIoU@3=27.70 | HD95=53.82±90.84 | BF1@2=51.74% | 673.9 ms/img NegFP=7.54%
+  Ours (Full PBDC)         : IoU=78.28±19.55 | F1=85.96±17.15 | BIoU@2=22.28±9.74 | BIoU@3=30.40 | HD95=53.72±93.56 | BF1@2=60.51% | 866.4 ms/img NegFP=5.93%
+--- Wilcoxon Signed-Rank p-values (Ours vs Baseline) ---
+  Ours vs Baseline (No Refinement): p(IoU)=1.42e-05 | p(F1)=8.32e-06 | p(BIoU@2)=1.40e-07 | p(BIoU@3)=3.04e-07 | p(HD95)=1.14e-01
+  Ours vs Morphological Ops       : p(IoU)=1.34e-05 | p(F1)=1.11e-05 | p(BIoU@2)=1.30e-07 | p(BIoU@3)=9.30e-08 | p(HD95)=3.87e-05
+  Ours vs PAMR (Affinity Only)    : p(IoU)=2.43e-04 | p(F1)=2.50e-04 | p(BIoU@2)=8.55e-07 | p(BIoU@3)=1.83e-06 | p(HD95)=2.29e-01
+  Ours vs DenseCRF                : p(IoU)=1.43e-09 | p(F1)=3.05e-09 | p(BIoU@2)=1.61e-10 | p(BIoU@3)=3.94e-11 | p(HD95)=6.96e-05
+  Ours vs GrabCut                 : p(IoU)=7.43e-03 | p(F1)=4.12e-03 | p(BIoU@2)=2.42e-01 | p(BIoU@3)=3.68e-02 | p(HD95)=7.10e-03
+
+--- IEEE LaTeX Table ---
+\begin{table}[t]
+\centering
+\caption{Post-processing baseline comparison on PV-100scence (2.0m) (Mean $\pm$ Std across positive query images, $K=5$). Best in \textbf{bold}, second-best \underline{underlined}.}
+\begin{tabular}{lccccc}
+\toprule
+Method & IoU (\%) $\uparrow$ & F1 (\%) $\uparrow$ & BIoU@2 (\%) $\uparrow$ & HD95 (px) $\downarrow$ & Runtime (ms) \\
+\midrule
+Baseline (No Refinement) & 77.11 $\pm$ 19.61 & 85.20 $\pm$ 17.20 & 19.30 $\pm$ 8.63 & 60.33 $\pm$ 101.68 & 0.3 \\
+Morphological Ops & 77.15 $\pm$ 19.60 & 85.23 $\pm$ 17.20 & 19.30 $\pm$ 8.53 & 60.07 $\pm$ 99.43 & 0.6 \\
+PAMR (Affinity Only) & \underline{77.54 $\pm$ 19.65} & \underline{85.48 $\pm$ 17.21} & 19.62 $\pm$ 8.36 & \underline{53.74 $\pm$ 93.56} & 18.3 \\
+DenseCRF & 68.53 $\pm$ 24.81 & 77.81 $\pm$ 24.25 & 13.79 $\pm$ 9.50 & 74.03 $\pm$ 98.09 & 56.1 \\
+GrabCut & 74.58 $\pm$ 22.15 & 83.04 $\pm$ 19.18 & \underline{21.36 $\pm$ 11.84} & 53.82 $\pm$ 90.84 & 673.9 \\
+Ours (Full PBDC) & \textbf{78.28 $\pm$ 19.55} & \textbf{85.96 $\pm$ 17.15} & \textbf{22.28 $\pm$ 9.74} & \textbf{53.72 $\pm$ 93.56} & 866.4 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Post-processing baseline comparison on PV-100scence (2.0m) (Mean $\pm$ Std across positive query images, $K=5$). Best in \textbf{bold}, second-best \underline{underlined}.}
+\begin{tabular}{lccccc}
+\toprule
+Method & IoU (\%) $\uparrow$ & F1 (\%) $\uparrow$ & BIoU@2 (\%) $\uparrow$ & HD95 (px) $\downarrow$ & Runtime (ms) \\
+\midrule
+Baseline (No Refinement) & 77.11 $\pm$ 19.61 & 85.20 $\pm$ 17.20 & 19.30 $\pm$ 8.63 & 60.33 $\pm$ 101.68 & 0.3 \\
+Morphological Ops & 77.15 $\pm$ 19.60 & 85.23 $\pm$ 17.20 & 19.30 $\pm$ 8.53 & 60.07 $\pm$ 99.43 & 0.6 \\
+PAMR (Affinity Only) & \underline{77.54 $\pm$ 19.65} & \underline{85.48 $\pm$ 17.21} & 19.62 $\pm$ 8.36 & \underline{53.74 $\pm$ 93.56} & 18.3 \\
+DenseCRF & 68.53 $\pm$ 24.81 & 77.81 $\pm$ 24.25 & 13.79 $\pm$ 9.50 & 74.03 $\pm$ 98.09 & 56.1 \\
+GrabCut & 74.58 $\pm$ 22.15 & 83.04 $\pm$ 19.18 & \underline{21.36 $\pm$ 11.84} & 53.82 $\pm$ 90.84 & 673.9 \\
+Ours (Full PBDC) & \textbf{78.28 $\pm$ 19.55} & \textbf{85.96 $\pm$ 17.15} & \textbf{22.28 $\pm$ 9.74} & \textbf{53.72 $\pm$ 93.56} & 866.4 \\
+\bottomrule
+\end{tabular}
+\end{table}

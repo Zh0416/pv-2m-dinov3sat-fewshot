@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Post-processing baseline comparison on PV663 (0.8m) (Mean $\pm$ Std across positive query images, $K=5$). Best in \textbf{bold}, second-best \underline{underlined}.}
+\begin{tabular}{lccccc}
+\toprule
+Method & IoU (\%) $\uparrow$ & F1 (\%) $\uparrow$ & BIoU@2 (\%) $\uparrow$ & HD95 (px) $\downarrow$ & Runtime (ms) \\
+\midrule
+Baseline (No Refinement) & 83.29 $\pm$ 18.92 & 89.14 $\pm$ 17.19 & 25.26 $\pm$ 11.07 & 48.37 $\pm$ 107.94 & 0.4 \\
+Morphological Ops & 83.34 $\pm$ 18.95 & 89.16 $\pm$ 17.24 & 25.25 $\pm$ 11.18 & 46.04 $\pm$ 104.92 & 0.6 \\
+PAMR (Affinity Only) & \underline{83.57 $\pm$ 19.09} & \underline{89.26 $\pm$ 17.51} & \underline{25.70 $\pm$ 11.22} & \textbf{44.01 $\pm$ 104.60} & 19.2 \\
+DenseCRF & 77.03 $\pm$ 22.45 & 84.32 $\pm$ 21.67 & 19.28 $\pm$ 10.47 & 63.03 $\pm$ 111.40 & 55.8 \\
+GrabCut & 81.22 $\pm$ 20.10 & 87.58 $\pm$ 18.85 & 23.29 $\pm$ 11.27 & 46.70 $\pm$ 100.67 & 631.4 \\
+Ours (Full PBDC) & \textbf{84.27 $\pm$ 19.08} & \textbf{89.68 $\pm$ 17.49} & \textbf{28.04 $\pm$ 10.97} & \underline{44.06 $\pm$ 104.73} & 594.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
