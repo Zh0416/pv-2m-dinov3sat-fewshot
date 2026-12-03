@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
+import importlib.util
 import multiprocessing
 import os
 from pathlib import Path
@@ -44,41 +45,50 @@ from tgrs_unified_suite.core.metrics_unified import (
 from tgrs_unified_suite.core.pbdc_ablation import (
     PBDCUnifiedConfig,
     extract_normal_profile_demo,
+    refine_mask_pbdc_multi_specs,
     refine_mask_pbdc_unified,
 )
 from tgrs_unified_suite.core.postproc_baselines import (
     probe_pydensecrf,
+    refine_bilateral_filter_batch_torch,
     refine_densecrf_or_bilateral,
     refine_grabcut,
     refine_guided_filter,
     refine_morphology,
 )
 
-# Read-only RGB map for fork workers; all configs/episode scalars are passed EXPLICITLY in task tuples!
+# Worker-local state initialized ONCE in clean `spawn` child processes (zero Linux fork deadlocks!)
 _FW_RGB_BY_ID: dict[str, np.ndarray] = {}
+
+
+def _init_step2_worker(rgb_by_id: dict[str, np.ndarray]) -> None:
+    os.environ["OMP_NUM_THREADS"] = "1"
+    os.environ["MKL_NUM_THREADS"] = "1"
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
+    torch.set_num_threads(1)
+    if importlib.util.find_spec("cv2") is not None:
+        import cv2
+
+        cv2.setNumThreads(0)
+    global _FW_RGB_BY_ID
+    _FW_RGB_BY_ID = rgb_by_id
 
 
 def _pbdc_batch_worker(
     args: tuple[str, np.ndarray, np.ndarray, list[tuple[str, PBDCUnifiedConfig]], int],
 ) -> tuple[str, dict[str, np.ndarray], dict[str, float]]:
     qid, m0, p0_f16, specs, k_shots = args
-    p0 = p0_f16.astype(np.float32)
-    rgb = _FW_RGB_BY_ID[qid]
-    masks_out: dict[str, np.ndarray] = {}
-    times_ms: dict[str, float] = {}
-    for name, cfg in specs:
-        t0 = time.perf_counter()
-        out = refine_mask_pbdc_unified(m0, rgb, p0, k_shots=k_shots, cfg=cfg)
-        times_ms[name] = (time.perf_counter() - t0) * 1000.0
-        masks_out[name] = out["mask"]
+    masks_out, times_ms = refine_mask_pbdc_multi_specs(
+        m0, _FW_RGB_BY_ID[qid], p0_f16.astype(np.float32), k_shots=k_shots, specs=specs
+    )
     return qid, masks_out, times_ms
 
 
-def _postproc_worker(
-    args: tuple[str, np.ndarray, np.ndarray, int, bool, float | None, DeformableBoundaryConfig],
+def _postproc_cpu_worker(
+    args: tuple[str, np.ndarray, np.ndarray, int, bool, float | None, DeformableBoundaryConfig, bool],
 ) -> tuple[str, dict[str, np.ndarray], dict[str, float]]:
-    """Run Table 3 same-input post-processing baselines on both P_res and P_coarse (explicit args)."""
-    qid, pres_f16, pcoarse_f16, k_shots, allow_out, p_floor, deform_cfg = args
+    """Run CPU-only Table 3 baselines (Morphology, GuidedFilter, GrabCut, PBDC_On_Pres, LegacyDeformGrad)."""
+    qid, pres_f16, pcoarse_f16, k_shots, allow_out, p_floor, deform_cfg, run_crf_cpu = args
     p_res = pres_f16.astype(np.float32)
     p_coarse = pcoarse_f16.astype(np.float32)
     m_res = p_res >= 0.50
@@ -97,11 +107,6 @@ def _postproc_worker(
     t_ms["P2_GuidedFilter"] = (time.perf_counter() - t0) * 1000.0
 
     t0 = time.perf_counter()
-    m_crf, _ = refine_densecrf_or_bilateral(p_res, rgb)
-    masks["P3_CRF_or_Bilateral"] = m_crf
-    t_ms["P3_CRF_or_Bilateral"] = (time.perf_counter() - t0) * 1000.0
-
-    t0 = time.perf_counter()
     masks["P4_GrabCut"] = refine_grabcut(p_res, rgb)
     t_ms["P4_GrabCut"] = (time.perf_counter() - t0) * 1000.0
 
@@ -116,11 +121,6 @@ def _postproc_worker(
     t_ms["P8_M3A_GuidedFilter"] = (time.perf_counter() - t0) * 1000.0
 
     t0 = time.perf_counter()
-    m_crf2, _ = refine_densecrf_or_bilateral(p_coarse, rgb)
-    masks["P9_M3A_CRF_or_Bilateral"] = m_crf2
-    t_ms["P9_M3A_CRF_or_Bilateral"] = (time.perf_counter() - t0) * 1000.0
-
-    t0 = time.perf_counter()
     masks["P10_M3A_LegacyDeformGrad"] = refine_mask_deformable_grad(
         m_coarse,
         rgb,
@@ -131,6 +131,14 @@ def _postproc_worker(
         cfg=deform_cfg,
     )["mask"]
     t_ms["P10_M3A_LegacyDeformGrad"] = (time.perf_counter() - t0) * 1000.0
+
+    if run_crf_cpu:
+        t0 = time.perf_counter()
+        masks["P3_CRF_or_Bilateral"], _ = refine_densecrf_or_bilateral(p_res, rgb)
+        t_ms["P3_CRF_or_Bilateral"] = (time.perf_counter() - t0) * 1000.0
+        t0 = time.perf_counter()
+        masks["P9_M3A_CRF_or_Bilateral"], _ = refine_densecrf_or_bilateral(p_coarse, rgb)
+        t_ms["P9_M3A_CRF_or_Bilateral"] = (time.perf_counter() - t0) * 1000.0
 
     return qid, masks, t_ms
 
@@ -304,7 +312,7 @@ def run_step2_pv08_ablation(
         sp = build_tier_split_lock(tier, root, episodes_per_k=episodes_per_k, k_values=(1, 3, 5))
     write_json(output_dir / f"{tier.lower()}_split_lock.json", sp)
 
-    _, crf_label = probe_pydensecrf()
+    has_crf, crf_label = probe_pydensecrf()
     ep_by_k: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for ep in sp["episodes"]:
         k_i = int(ep["k"])
@@ -318,7 +326,6 @@ def run_step2_pv08_ablation(
     all_ids = [r["id"] for r in used_recs]
     query_ids = [r["id"] for r in query_recs_raw]
 
-    # 1. Extract unified 4-layer features (+ single-layer keys for I0 in same forward pass!)
     rgb_512_by_id, mask_512_by_id, backbone_timing = extract_dinov3_4layer_to_dir(
         used_recs,
         subset_root=sub_root,
@@ -329,6 +336,7 @@ def run_step2_pv08_ablation(
     )
     query_records = [{**r, "mask": mask_512_by_id[r["id"]]} for r in query_recs_raw]
 
+    print("[Step 2] Building 4-layer & single-layer streaming pairwise caches...", flush=True)
     caches_4l = {
         k: build_pairwise_topk_cache_streaming(
             feat_cache_dir, k, mask_512_by_id, all_ids, unique_sup_ids, grid_hw=ghw, core_purity=0.85, top_m=3, device=run_device
@@ -372,10 +380,6 @@ def run_step2_pv08_ablation(
     full_only_spec = [("Full", PBDCUnifiedConfig(enabled=True))]
     deform_cfg = DeformableBoundaryConfig.from_json(deform_config_json, mode="deformable_grad")
 
-    use_fork = (workers > 1) and (sys.platform != "win32") and ("fork" in multiprocessing.get_all_start_methods())
-    global _FW_RGB_BY_ID
-    _FW_RGB_BY_ID = rgb_512_by_id
-
     all_methods = (
         [k for k in pipelines if k not in ("I1_wo_M1_MidFusion", "I2_wo_M2_SR_Gating")]
         + [p[0] for p in pbdc_specs]
@@ -398,166 +402,173 @@ def run_step2_pv08_ablation(
     pp_time_acc: dict[str, list[float]] = defaultdict(list)
     fig_assets_saved = False
 
-    for k in (1, 3, 5):
-        t_k = time.perf_counter()
-        eps = ep_by_k[k]
-        ep_evals: dict[str, list[dict[str, Any]]] = {m: [] for m in all_methods}
+    # Create ONE persistent `spawn` worker pool across the entire script (zero fork deadlocks!)
+    q_rgb_only = {qid: rgb_512_by_id[qid] for qid in query_ids}
+    _init_step2_worker(q_rgb_only)
+    pool: ProcessPoolExecutor | None = None
+    if workers > 1:
+        print(f"[Step 2] Starting persistent spawn worker pool (workers={workers})...", flush=True)
+        pool = ProcessPoolExecutor(
+            max_workers=workers,
+            mp_context=multiprocessing.get_context("spawn"),
+            initializer=_init_step2_worker,
+            initargs=(q_rgb_only,),
+        )
 
-        for ep_i, ep in enumerate(eps, 1):
-            sup_ids = ep["support_ids"]
-            p_res_map: dict[str, np.ndarray] = {}
-            p_s6: dict[str, np.ndarray] = {}
-            m_s6: dict[str, np.ndarray] = {}
-            p_i1: dict[str, np.ndarray] = {}
-            m_i1: dict[str, np.ndarray] = {}
-            p_i2: dict[str, np.ndarray] = {}
-            m_i2: dict[str, np.ndarray] = {}
-            vis_stage_masks: dict[str, dict[str, np.ndarray]] = {}
+    try:
+        for k in (1, 3, 5):
+            t_k = time.perf_counter()
+            eps = ep_by_k[k]
+            ep_evals: dict[str, list[dict[str, Any]]] = {m: [] for m in all_methods}
 
-            for pname, pipe in pipelines.items():
-                if run_device == "cuda":
-                    torch.cuda.synchronize()
-                tp0 = time.perf_counter()
-                out = pipe.run_episode(caches_4l, tokens_4l, mask_512_by_id, aff_map_4l, sup_ids, query_ids)
-                if run_device == "cuda":
-                    torch.cuda.synchronize()
-                mod_time_acc[pname].append((time.perf_counter() - tp0) * 1000.0 / max(1, len(query_ids)))
+            for ep_i, ep in enumerate(eps, 1):
+                t_ep = time.perf_counter()
+                sup_ids = ep["support_ids"]
+                p_res_map: dict[str, np.ndarray] = {}
+                p_s6: dict[str, np.ndarray] = {}
+                m_s6: dict[str, np.ndarray] = {}
+                p_i1: dict[str, np.ndarray] = {}
+                m_i1: dict[str, np.ndarray] = {}
+                p_i2: dict[str, np.ndarray] = {}
+                m_i2: dict[str, np.ndarray] = {}
+                vis_stage_masks: dict[str, dict[str, np.ndarray]] = {}
 
-                p_out, _ = out.to_legacy_outputs()
-                m_out = out.coarse_masks_512()
-                if pname not in ("I1_wo_M1_MidFusion", "I2_wo_M2_SR_Gating"):
-                    ep_evals[pname].append(evaluate_episode_unified(query_records, m_out, p_out))
-                if pname == "S5_M2_GIIR":
-                    p_res_map = p_out
-                elif pname == "S6_M3A_Aff":
-                    p_s6, m_s6 = p_out, m_out
-                elif pname == "I1_wo_M1_MidFusion":
-                    p_i1, m_i1 = p_out, m_out
-                elif pname == "I2_wo_M2_SR_Gating":
-                    p_i2, m_i2 = p_out, m_out
-                if k == 5 and ep_i == 1 and pname in ("S0_B0_32_Base", "S4_SupportCalib_M1", "S5_M2_GIIR", "S6_M3A_Aff"):
-                    vis_stage_masks[pname] = m_out
+                for pname, pipe in pipelines.items():
+                    if run_device == "cuda":
+                        torch.cuda.synchronize()
+                    tp0 = time.perf_counter()
+                    out = pipe.run_episode(caches_4l, tokens_4l, mask_512_by_id, aff_map_4l, sup_ids, query_ids)
+                    if run_device == "cuda":
+                        torch.cuda.synchronize()
+                    mod_time_acc[pname].append((time.perf_counter() - tp0) * 1000.0 / max(1, len(query_ids)))
 
-            out_s1 = pipelines["S6_M3A_Aff"].run_episode(caches_s1, tokens_s1, mask_512_by_id, aff_map_s1, sup_ids, query_ids)
-            p_s1, _ = out_s1.to_legacy_outputs()
-            m_s1 = out_s1.coarse_masks_512()
+                    p_out, _ = out.to_legacy_outputs()
+                    m_out = out.coarse_masks_512()
+                    if pname not in ("I1_wo_M1_MidFusion", "I2_wo_M2_SR_Gating"):
+                        ep_evals[pname].append(evaluate_episode_unified(query_records, m_out, p_out))
+                    if pname == "S5_M2_GIIR":
+                        p_res_map = p_out
+                    elif pname == "S6_M3A_Aff":
+                        p_s6, m_s6 = p_out, m_out
+                    elif pname == "I1_wo_M1_MidFusion":
+                        p_i1, m_i1 = p_out, m_out
+                    elif pname == "I2_wo_M2_SR_Gating":
+                        p_i2, m_i2 = p_out, m_out
+                    if k == 5 and ep_i == 1 and pname in ("S0_B0_32_Base", "S4_SupportCalib_M1", "S5_M2_GIIR", "S6_M3A_Aff"):
+                        vis_stage_masks[pname] = m_out
 
-            loo_probs = None
-            if k >= 2:
-                loo_probs = {}
-                for sid in sup_ids:
-                    rem = [s for s in sup_ids if s != sid]
-                    o_l = pipelines["S6_M3A_Aff"].run_episode(caches_4l, tokens_4l, mask_512_by_id, aff_map_4l, rem, [sid])
-                    loo_probs[sid] = o_l.boundary_by_id[sid].p_coarse
-            allow_out, p_floor = calibrate_deform_p_floor_loo(sup_ids, mask_512_by_id, loo_probs)
+                out_s1 = pipelines["S6_M3A_Aff"].run_episode(caches_s1, tokens_s1, mask_512_by_id, aff_map_s1, sup_ids, query_ids)
+                p_s1, _ = out_s1.to_legacy_outputs()
+                m_s1 = out_s1.coarse_masks_512()
 
-            tasks_s6 = [(qid, m_s6[qid], p_s6[qid].astype(np.float16), pbdc_specs, k) for qid in query_ids]
-            pbdc_masks: dict[str, dict[str, np.ndarray]] = {n: {} for n, _ in pbdc_specs}
-            if use_fork:
-                ctx = multiprocessing.get_context("fork")
-                with ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as ex:
-                    for qid, md, td in ex.map(_pbdc_batch_worker, tasks_s6, chunksize=8):
-                        for rname, m_arr in md.items():
-                            pbdc_masks[rname][qid] = m_arr
-                            pp_time_acc[rname].append(td[rname])
-            else:
-                for task in tasks_s6:
-                    qid, md, td = _pbdc_batch_worker(task)
+                loo_probs = None
+                if k >= 2:
+                    loo_probs = {}
+                    for sid in sup_ids:
+                        rem = [s for s in sup_ids if s != sid]
+                        o_l = pipelines["S6_M3A_Aff"].run_episode(caches_4l, tokens_4l, mask_512_by_id, aff_map_4l, rem, [sid])
+                        loo_probs[sid] = o_l.boundary_by_id[sid].p_coarse
+                allow_out, p_floor = calibrate_deform_p_floor_loo(sup_ids, mask_512_by_id, loo_probs)
+
+                # Shared-geometry 7x PBDC pass (S7 + I3a..I5)
+                tasks_s6 = [(qid, m_s6[qid], p_s6[qid].astype(np.float16), pbdc_specs, k) for qid in query_ids]
+                pbdc_masks: dict[str, dict[str, np.ndarray]] = {n: {} for n, _ in pbdc_specs}
+                it_s6 = pool.map(_pbdc_batch_worker, tasks_s6, chunksize=8) if pool is not None else map(_pbdc_batch_worker, tasks_s6)
+                for qid, md, td in it_s6:
                     for rname, m_arr in md.items():
                         pbdc_masks[rname][qid] = m_arr
                         pp_time_acc[rname].append(td[rname])
+                for rname, _ in pbdc_specs:
+                    ep_evals[rname].append(evaluate_episode_unified(query_records, pbdc_masks[rname], p_s6))
 
-            for rname, _ in pbdc_specs:
-                ep_evals[rname].append(evaluate_episode_unified(query_records, pbdc_masks[rname], p_s6))
+                # LOO upstream variants + PBDC (I0, I1, I2)
+                for loo_name, m_up, p_up in (
+                    ("I0_wo_MultiLayer_Avg", m_s1, p_s1),
+                    ("I1_wo_M1_MidFusion", m_i1, p_i1),
+                    ("I2_wo_M2_SR_Gating", m_i2, p_i2),
+                ):
+                    t_loo = [(qid, m_up[qid], p_up[qid].astype(np.float16), full_only_spec, k) for qid in query_ids]
+                    it_loo = pool.map(_pbdc_batch_worker, t_loo, chunksize=8) if pool is not None else map(_pbdc_batch_worker, t_loo)
+                    m_loo_ref = {qid: md["Full"] for qid, md, _ in it_loo}
+                    ep_evals[loo_name].append(evaluate_episode_unified(query_records, m_loo_ref, p_up))
 
-            for loo_name, m_up, p_up in (
-                ("I0_wo_MultiLayer_Avg", m_s1, p_s1),
-                ("I1_wo_M1_MidFusion", m_i1, p_i1),
-                ("I2_wo_M2_SR_Gating", m_i2, p_i2),
-            ):
-                t_loo = [(qid, m_up[qid], p_up[qid].astype(np.float16), full_only_spec, k) for qid in query_ids]
-                m_loo_ref: dict[str, np.ndarray] = {}
-                if use_fork:
-                    ctx = multiprocessing.get_context("fork")
-                    with ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as ex:
-                        for qid, md, _ in ex.map(_pbdc_batch_worker, t_loo, chunksize=8):
-                            m_loo_ref[qid] = md["Full"]
-                else:
-                    for task in t_loo:
-                        qid, md, _ = _pbdc_batch_worker(task)
-                        m_loo_ref[qid] = md["Full"]
-                ep_evals[loo_name].append(evaluate_episode_unified(query_records, m_loo_ref, p_up))
+                # Table 3 post-processing: GPU batch Bilateral Filter (~0.5s) + CPU worker pool for Morph/Guided/GrabCut/Deform
+                pp_masks: dict[str, dict[str, np.ndarray]] = defaultdict(dict)
+                if not has_crf:
+                    m_p3, ms_p3 = refine_bilateral_filter_batch_torch(p_res_map, q_rgb_only, query_ids, device=run_device)
+                    m_p9, ms_p9 = refine_bilateral_filter_batch_torch(p_s6, q_rgb_only, query_ids, device=run_device)
+                    pp_masks["P3_CRF_or_Bilateral"] = m_p3
+                    pp_masks["P9_M3A_CRF_or_Bilateral"] = m_p9
+                    pp_time_acc["P3_CRF_or_Bilateral"].append(ms_p3)
+                    pp_time_acc["P9_M3A_CRF_or_Bilateral"].append(ms_p9)
 
-            tasks_pp = [
-                (qid, p_res_map[qid].astype(np.float16), p_s6[qid].astype(np.float16), k, allow_out, p_floor, deform_cfg)
-                for qid in query_ids
-            ]
-            pp_names = [
-                "P1_Morphology",
-                "P2_GuidedFilter",
-                "P3_CRF_or_Bilateral",
-                "P4_GrabCut",
-                "P6_PBDC_On_Pres",
-                "P8_M3A_GuidedFilter",
-                "P9_M3A_CRF_or_Bilateral",
-                "P10_M3A_LegacyDeformGrad",
-            ]
-            pp_masks: dict[str, dict[str, np.ndarray]] = {n: {} for n in pp_names}
-            if use_fork:
-                ctx = multiprocessing.get_context("fork")
-                with ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as ex:
-                    for qid, md, td in ex.map(_postproc_worker, tasks_pp, chunksize=8):
-                        for pname in pp_names:
-                            pp_masks[pname][qid] = md[pname]
-                            pp_time_acc[pname].append(td[pname])
-            else:
-                for task in tasks_pp:
-                    qid, md, td = _postproc_worker(task)
-                    for pname in pp_names:
-                        pp_masks[pname][qid] = md[pname]
+                tasks_pp = [
+                    (qid, p_res_map[qid].astype(np.float16), p_s6[qid].astype(np.float16), k, allow_out, p_floor, deform_cfg, has_crf)
+                    for qid in query_ids
+                ]
+                it_pp = pool.map(_postproc_cpu_worker, tasks_pp, chunksize=8) if pool is not None else map(_postproc_cpu_worker, tasks_pp)
+                for qid, md, td in it_pp:
+                    for pname, m_arr in md.items():
+                        pp_masks[pname][qid] = m_arr
                         pp_time_acc[pname].append(td[pname])
 
-            for pname in pp_names:
-                p_ref = p_res_map if pname.startswith(("P1_", "P2_", "P3_", "P4_", "P6_")) else p_s6
-                ep_evals[pname].append(evaluate_episode_unified(query_records, pp_masks[pname], p_ref))
+                for pname in (
+                    "P1_Morphology",
+                    "P2_GuidedFilter",
+                    "P3_CRF_or_Bilateral",
+                    "P4_GrabCut",
+                    "P6_PBDC_On_Pres",
+                    "P8_M3A_GuidedFilter",
+                    "P9_M3A_CRF_or_Bilateral",
+                    "P10_M3A_LegacyDeformGrad",
+                ):
+                    p_ref = p_res_map if pname.startswith(("P1_", "P2_", "P3_", "P4_", "P6_")) else p_s6
+                    ep_evals[pname].append(evaluate_episode_unified(query_records, pp_masks[pname], p_ref))
 
-            if k == 5 and ep_i == 1 and not fig_assets_saved:
-                assets_dir = output_dir / "fig_assets"
-                assets_dir.mkdir(parents=True, exist_ok=True)
-                q_sorted = sorted(query_recs_raw, key=lambda r: (r["target_fraction"], r["id"]))
-                pick_ids = [
-                    q_sorted[int(i)]["id"]
-                    for i in np.linspace(len(q_sorted) // 5, len(q_sorted) - 1, min(4, len(q_sorted)), dtype=int)
-                ]
-                for idx_p, pid in enumerate(pick_ids):
-                    np.savez_compressed(
-                        assets_dir / f"pv08_case_{idx_p}_{pid}.npz",
-                        rgb=rgb_512_by_id[pid],
-                        gt=mask_512_by_id[pid].astype(np.uint8),
-                        p_res=p_res_map[pid].astype(np.float16),
-                        p_coarse=p_s6[pid].astype(np.float16),
-                        m_s0=vis_stage_masks["S0_B0_32_Base"][pid].astype(np.uint8),
-                        m_s4=vis_stage_masks["S4_SupportCalib_M1"][pid].astype(np.uint8),
-                        m_s5=vis_stage_masks["S5_M2_GIIR"][pid].astype(np.uint8),
-                        m_s6=vis_stage_masks["S6_M3A_Aff"][pid].astype(np.uint8),
-                        m_s7=pbdc_masks["S7_Full_CorePV"][pid].astype(np.uint8),
-                        m_morph=pp_masks["P1_Morphology"][pid].astype(np.uint8),
-                        m_guided=pp_masks["P2_GuidedFilter"][pid].astype(np.uint8),
-                        m_crf=pp_masks["P3_CRF_or_Bilateral"][pid].astype(np.uint8),
-                        m_grabcut=pp_masks["P4_GrabCut"][pid].astype(np.uint8),
-                        m_deform=pp_masks["P10_M3A_LegacyDeformGrad"][pid].astype(np.uint8),
-                    )
-                for pid in pick_ids:
-                    prof = extract_normal_profile_demo(m_s6[pid], rgb_512_by_id[pid], p_s6[pid])
-                    if prof is not None:
-                        write_json(assets_dir / "fig2_pv08_normal_profile.json", {"id": pid, **prof})
-                        break
-                fig_assets_saved = True
+                if k == 5 and ep_i == 1 and not fig_assets_saved:
+                    assets_dir = output_dir / "fig_assets"
+                    assets_dir.mkdir(parents=True, exist_ok=True)
+                    q_sorted = sorted(query_recs_raw, key=lambda r: (r["target_fraction"], r["id"]))
+                    pick_ids = [
+                        q_sorted[int(i)]["id"]
+                        for i in np.linspace(len(q_sorted) // 5, len(q_sorted) - 1, min(4, len(q_sorted)), dtype=int)
+                    ]
+                    for idx_p, pid in enumerate(pick_ids):
+                        np.savez_compressed(
+                            assets_dir / f"pv08_case_{idx_p}_{pid}.npz",
+                            rgb=rgb_512_by_id[pid],
+                            gt=mask_512_by_id[pid].astype(np.uint8),
+                            p_res=p_res_map[pid].astype(np.float16),
+                            p_coarse=p_s6[pid].astype(np.float16),
+                            m_s0=vis_stage_masks["S0_B0_32_Base"][pid].astype(np.uint8),
+                            m_s4=vis_stage_masks["S4_SupportCalib_M1"][pid].astype(np.uint8),
+                            m_s5=vis_stage_masks["S5_M2_GIIR"][pid].astype(np.uint8),
+                            m_s6=vis_stage_masks["S6_M3A_Aff"][pid].astype(np.uint8),
+                            m_s7=pbdc_masks["S7_Full_CorePV"][pid].astype(np.uint8),
+                            m_morph=pp_masks["P1_Morphology"][pid].astype(np.uint8),
+                            m_guided=pp_masks["P2_GuidedFilter"][pid].astype(np.uint8),
+                            m_crf=pp_masks["P3_CRF_or_Bilateral"][pid].astype(np.uint8),
+                            m_grabcut=pp_masks["P4_GrabCut"][pid].astype(np.uint8),
+                            m_deform=pp_masks["P10_M3A_LegacyDeformGrad"][pid].astype(np.uint8),
+                        )
+                    for pid in pick_ids:
+                        prof = extract_normal_profile_demo(m_s6[pid], rgb_512_by_id[pid], p_s6[pid])
+                        if prof is not None:
+                            write_json(assets_dir / "fig2_pv08_normal_profile.json", {"id": pid, **prof})
+                            break
+                    fig_assets_saved = True
 
-            print(f"[Step 2 {tier} K={k}] Ep {ep_i}/{len(eps)} done ({(time.perf_counter()-t_k)/60:.1f}m)", flush=True)
+                print(
+                    f"[Step 2 {tier} K={k}] Ep {ep_i}/{len(eps)} done in {(time.perf_counter()-t_ep)/60:.1f}m "
+                    f"(K elapsed={(time.perf_counter()-t_k)/60:.1f}m, total={(time.perf_counter()-t0)/60:.1f}m)",
+                    flush=True,
+                )
 
-        for mname in all_methods:
-            methods_res[mname][str(k)] = aggregate_episodes_unified(ep_evals[mname], expected_episodes=len(eps))
+            for mname in all_methods:
+                methods_res[mname][str(k)] = aggregate_episodes_unified(ep_evals[mname], expected_episodes=len(eps))
+    finally:
+        if pool is not None:
+            pool.shutdown(wait=True)
 
     comp_pairs = [
         ("S1_vs_S0_DualScale", "S1_DualScale_64", "S0_B0_32_Base"),

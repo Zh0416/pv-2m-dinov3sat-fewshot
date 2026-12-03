@@ -35,6 +35,7 @@ from tgrs_unified_suite.core.metrics_unified import (
 from tgrs_unified_suite.core.pbdc_ablation import (
     PBDCUnifiedConfig,
     extract_normal_profile_demo,
+    refine_mask_pbdc_multi_specs,
     refine_mask_pbdc_unified,
 )
 from tgrs_unified_suite.core.postproc_baselines import (
@@ -228,9 +229,12 @@ class TestTGRSUnifiedSuiteAcceptance(unittest.TestCase):
         unif = refine_mask_pbdc_unified(m0, rgb, prob, k_shots=5, cfg=PBDCUnifiedConfig(enabled=True))
         self.assertTrue(np.array_equal(prod["mask"], unif["mask"]))
 
-        for name, cfg in build_pbdc_ablation_specs():
+        specs = build_pbdc_ablation_specs()
+        multi_masks, _ = refine_mask_pbdc_multi_specs(m0, rgb, prob, k_shots=5, specs=specs)
+        for name, cfg in specs:
             out = refine_mask_pbdc_unified(m0, rgb, prob, k_shots=5, cfg=cfg)
             self.assertEqual(out["mask"].shape, (512, 512), msg=name)
+            self.assertTrue(np.array_equal(out["mask"], multi_masks[name]), msg=f"Multi-spec mismatch on {name}")
 
         layers = [torch.randn(1, 64, 8, 8) for _ in range(4)]
         out_l2 = _l2_mean_layers(layers)

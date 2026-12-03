@@ -36,6 +36,15 @@ from tgrs_unified_suite.core.pbdc_ablation import PBDCUnifiedConfig, refine_mask
 _FW_RGB_BY_ID: dict[str, np.ndarray] = {}
 
 
+def _init_sens_worker(rgb_by_id: dict[str, np.ndarray]) -> None:
+    os.environ["OMP_NUM_THREADS"] = "1"
+    os.environ["MKL_NUM_THREADS"] = "1"
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
+    torch.set_num_threads(1)
+    global _FW_RGB_BY_ID
+    _FW_RGB_BY_ID = rgb_by_id
+
+
 def _pbdc_sensitivity_worker(
     args: tuple[str, np.ndarray, np.ndarray, PBDCUnifiedConfig, int],
 ) -> tuple[str, np.ndarray]:
@@ -118,9 +127,16 @@ def run_step6_sensitivity(
         for k, ghw in (("deep_32", 32), ("deep_64", 64), ("mid_64", 64))
     }
 
-    use_fork = (workers > 1) and (sys.platform != "win32") and ("fork" in multiprocessing.get_all_start_methods())
-    global _FW_RGB_BY_ID
-    _FW_RGB_BY_ID = rgb_512_by_id
+    q_rgb_only = {qid: rgb_512_by_id[qid] for qid in query_ids}
+    _init_sens_worker(q_rgb_only)
+    pool: ProcessPoolExecutor | None = None
+    if workers > 1:
+        pool = ProcessPoolExecutor(
+            max_workers=workers,
+            mp_context=multiprocessing.get_context("spawn"),
+            initializer=_init_sens_worker,
+            initargs=(q_rgb_only,),
+        )
 
     def _eval_cfg(m_cfg: Any, p_cfg: PBDCUnifiedConfig, caches_use: dict[str, dict]) -> dict[str, float]:
         pipe = ThreeModulePipeline(m_cfg, refiner_cfg=None)
@@ -130,16 +146,8 @@ def run_step6_sensitivity(
             p_c, _ = out.to_legacy_outputs()
             m_c = out.coarse_masks_512()
             tasks = [(qid, m_c[qid], p_c[qid].astype(np.float16), p_cfg, k_shot) for qid in query_ids]
-            m_fin: dict[str, np.ndarray] = {}
-            if use_fork:
-                ctx = multiprocessing.get_context("fork")
-                with ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as ex:
-                    for qid, mf in ex.map(_pbdc_sensitivity_worker, tasks, chunksize=8):
-                        m_fin[qid] = mf
-            else:
-                for task in tasks:
-                    qid, mf = _pbdc_sensitivity_worker(task)
-                    m_fin[qid] = mf
+            it_res = pool.map(_pbdc_sensitivity_worker, tasks, chunksize=8) if pool is not None else map(_pbdc_sensitivity_worker, tasks)
+            m_fin = {qid: mf for qid, mf in it_res}
             ep_evals.append(evaluate_episode_unified(query_records, m_fin, p_c))
         return aggregate_episodes_unified(ep_evals, expected_episodes=len(eps))["macro"]
 
@@ -180,6 +188,9 @@ def run_step6_sensitivity(
                 f"BF1@1={macro['bf1_1px']:.4f} BF1@2={macro['boundary_f1']:.4f}",
                 flush=True,
             )
+
+    if pool is not None:
+        pool.shutdown(wait=True)
 
     summary = {
         "schema": "tgrs-unified-step6-sensitivity-v3",

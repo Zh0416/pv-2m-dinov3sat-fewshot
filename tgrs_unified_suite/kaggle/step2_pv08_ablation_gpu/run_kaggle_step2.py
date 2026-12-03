@@ -15,8 +15,6 @@ def main() -> None:
     else:
         subprocess.run(["git", "clone", "--depth", "1", "-b", "clean-core-v1", REPO_URL, str(REPO_DIR)], check=True)
 
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "git+https://github.com/lucasb-eyer/pydensecrf.git"], check=False)
-
     sys.path.insert(0, str(REPO_DIR))
     from tgrs_unified_suite.experiments.run_step2_pv08_ablation import run_step2_pv08_ablation
 

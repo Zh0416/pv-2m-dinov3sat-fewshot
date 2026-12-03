@@ -48,6 +48,15 @@ from tgrs_unified_suite.core.pbdc_ablation import (
 _FW_RGB_BY_ID: dict[str, np.ndarray] = {}
 
 
+def _init_ext_worker(rgb_by_id: dict[str, np.ndarray]) -> None:
+    os.environ["OMP_NUM_THREADS"] = "1"
+    os.environ["MKL_NUM_THREADS"] = "1"
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
+    torch.set_num_threads(1)
+    global _FW_RGB_BY_ID
+    _FW_RGB_BY_ID = rgb_by_id
+
+
 def _pbdc_worker(args: tuple[str, np.ndarray, np.ndarray, int, PBDCUnifiedConfig]) -> tuple[str, np.ndarray, float]:
     qid, m0, p0_f16, k_shots, pbdc_cfg = args
     t0 = time.perf_counter()
@@ -237,9 +246,16 @@ def run_external_tier(
             "DINOv3SAT_ConvHead_FT",
         ]
 
-    use_fork = (workers > 1) and (sys.platform != "win32") and ("fork" in multiprocessing.get_all_start_methods())
-    global _FW_RGB_BY_ID
-    _FW_RGB_BY_ID = rgb_512_by_id
+    q_rgb_only = {qid: rgb_512_by_id[qid] for qid in query_ids}
+    _init_ext_worker(q_rgb_only)
+    pool: ProcessPoolExecutor | None = None
+    if run_tf and workers > 1:
+        pool = ProcessPoolExecutor(
+            max_workers=workers,
+            mp_context=multiprocessing.get_context("spawn"),
+            initializer=_init_ext_worker,
+            initargs=(q_rgb_only,),
+        )
 
     methods_res: dict[str, dict[str, Any]] = defaultdict(dict)
     eff_acc: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
@@ -301,17 +317,9 @@ def run_external_tier(
                 eff_acc["CorePV_Full_S7"]["m1_m3a_ms"].append((time.perf_counter() - ti0) * 1000.0 / max(1, len(query_ids)))
 
                 tasks = [(qid, m_s6[qid], p_s6[qid].astype(np.float16), k, pbdc_full_cfg) for qid in query_ids]
-                m_ours: dict[str, np.ndarray] = {}
                 tpbdc0 = time.perf_counter()
-                if use_fork:
-                    ctx = multiprocessing.get_context("fork")
-                    with ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as ex:
-                        for qid, m_ref, _ in ex.map(_pbdc_worker, tasks, chunksize=8):
-                            m_ours[qid] = m_ref
-                else:
-                    for task in tasks:
-                        qid, m_ref, _ = _pbdc_worker(task)
-                        m_ours[qid] = m_ref
+                it_res = pool.map(_pbdc_worker, tasks, chunksize=8) if pool is not None else map(_pbdc_worker, tasks)
+                m_ours = {qid: m_ref for qid, m_ref, _ in it_res}
                 eff_acc["CorePV_Full_S7"]["pbdc_wall_ms"].append((time.perf_counter() - tpbdc0) * 1000.0 / max(1, len(query_ids)))
                 ep_evals["CorePV_Full_S7"].append(evaluate_episode_unified(query_records, m_ours, p_s6))
                 if k == 5 and ep_idx == 1:
@@ -392,6 +400,9 @@ def run_external_tier(
 
         for mname in method_order:
             methods_res[mname][str(k)] = aggregate_episodes_unified(ep_evals[mname], expected_episodes=len(eps))
+
+    if pool is not None:
+        pool.shutdown(wait=True)
 
     comparisons: dict[str, Any] = {}
     if "CorePV_Full_S7" in methods_res:
