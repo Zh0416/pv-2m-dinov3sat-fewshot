@@ -263,6 +263,7 @@ class TestTGRSUnifiedSuiteAcceptance(unittest.TestCase):
             meta_p = k_root / kd / "kernel-metadata.json"
             self.assertTrue(meta_p.is_file(), f"Missing {meta_p}")
             meta = json.loads(meta_p.read_text(encoding="utf-8"))
+            self.assertEqual(meta.get("machine_shape"), "NvidiaTeslaT4")
             self.assertTrue((k_root / kd / meta["code_file"]).is_file())
 
         with tempfile.TemporaryDirectory() as tmp:

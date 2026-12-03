@@ -15,5 +15,6 @@
   ],
   "model_sources": [],
   "kernel_sources": [],
-  "competition_sources": []
+  "competition_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
 }
