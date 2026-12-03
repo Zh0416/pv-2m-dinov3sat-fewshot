@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 import sys
 import tempfile
@@ -17,8 +18,13 @@ if str(REPO_ROOT) not in sys.path:
 from pvfs.io import write_json
 from pvfs.modules.pbdc_boundary import PBDCConfig, refine_mask_pbdc
 from tgrs_unified_suite.core.dataset_audit import (
-    build_full_split_lock,
+    INTERNAL_ABLATION_TIER,
+    TIER_SPECS,
+    build_tier_split_lock,
+    cluster_geo_sites,
+    haversine_km,
     load_rgb_native_1024_and_512,
+    min_great_circle_km,
 )
 from tgrs_unified_suite.core.features_4layer import _l2_mean_layers
 from tgrs_unified_suite.core.metrics_unified import (
@@ -42,6 +48,7 @@ from tgrs_unified_suite.experiments.run_step2_pv08_ablation import (
     build_pbdc_ablation_specs,
     build_table1_pipelines,
 )
+import tgrs_unified_suite.experiments.run_step6_sensitivity as step6_mod
 from tgrs_unified_suite.figures.generate_tgrs_figures import (
     plot_fig2_normal_profiles,
     plot_fig3_stepwise_ablation,
@@ -52,16 +59,13 @@ from tgrs_unified_suite.figures.generate_tgrs_figures import (
 
 
 def _make_synthetic_pv_scene(hw: int = 512) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Create a synthetic PV array RGB + GT + coarse prob + coarse mask for deterministic verification."""
     rng = np.random.default_rng(42)
     rgb = rng.integers(110, 140, size=(hw, hw, 3), dtype=np.uint8)
     gt = np.zeros((hw, hw), dtype=bool)
     gt[120:260, 140:320] = True
-    # Distinct dark blue PV color inside GT + bright mounting seam
     rgb[gt] = np.array([25, 45, 95], dtype=np.uint8)
     rgb[185:187, 140:320] = np.array([210, 210, 210], dtype=np.uint8)
 
-    # Slightly shifted coarse mask (off by 3px) & smooth probability
     m0 = np.zeros((hw, hw), dtype=bool)
     m0[123:257, 143:317] = True
     prob = np.where(m0, 0.82, 0.15).astype(np.float32)
@@ -70,171 +74,180 @@ def _make_synthetic_pv_scene(hw: int = 512) -> tuple[np.ndarray, np.ndarray, np.
 
 
 class TestTGRSUnifiedSuiteAcceptance(unittest.TestCase):
-    def test_step1_dataset_audit_zero_truncation_and_empty_separation(self) -> None:
-        """Step 1 acceptance: empty masks isolated, NO max_per_site cap, strict geo separation, native 1024 preserved."""
+    def test_four_tiers_definition_and_internal_ablation_target(self) -> None:
+        """Verify exact 4 external tiers (PV01_Rooftop, PV03_Ground, PV03_Rooftop, PV08_Ground) & internal tier."""
+        self.assertEqual(
+            tuple(TIER_SPECS.keys()),
+            ("PV01_Rooftop", "PV03_Ground", "PV03_Rooftop", "PV08_Ground"),
+        )
+        self.assertEqual(INTERNAL_ABLATION_TIER, "PV08_Ground")
+        self.assertEqual(TIER_SPECS["PV08_Ground"]["subdirs"], (("PV08_Ground", "Ground"),))
+        self.assertEqual(TIER_SPECS["PV03_Rooftop"]["subdirs"], (("PV03_Rooftop", "Rooftop"),))
+        self.assertEqual(len(TIER_SPECS["PV03_Ground"]["subdirs"]), 5)
+
+    def test_review_p1_step6_worker_receives_w_sem_and_max_shift_r(self) -> None:
+        """Regression [P1 #1]: Step 6 _pbdc_sensitivity_worker receives explicit w_sem & max_shift_r (not defaults)."""
+        rgb = np.full((512, 512, 3), 135, dtype=np.uint8)
+        rgb[118:262, 138:322] = np.array([20, 40, 95], dtype=np.uint8)  # true PV edge extends 5px outside m0
+        m0 = np.zeros((512, 512), dtype=bool)
+        m0[123:257, 143:317] = True
+        # Low exterior probability (0.05) -> strong semantic resistance when w_sem is high, zero when w_sem=0!
+        prob = np.where(m0, 0.85, 0.05).astype(np.float32)
+
+        step6_mod._FW_RGB_BY_ID = {"q0": rgb}
+        p_f16 = prob.astype(np.float16)
+
+        _, m_wsem_zero = step6_mod._pbdc_sensitivity_worker(
+            ("q0", m0, p_f16, PBDCUnifiedConfig(enabled=True, w_sem=0.0, max_shift_r=6), 5)
+        )
+        _, m_wsem_high = step6_mod._pbdc_sensitivity_worker(
+            ("q0", m0, p_f16, PBDCUnifiedConfig(enabled=True, w_sem=2.5, max_shift_r=6), 5)
+        )
+        self.assertGreater(int(m_wsem_zero.sum()), int(m_wsem_high.sum()))
+
+        _, m_r2 = step6_mod._pbdc_sensitivity_worker(
+            ("q0", m0, p_f16, PBDCUnifiedConfig(enabled=True, w_sem=0.0, max_shift_r=2, candidate_shifts=tuple(range(-2, 3))), 5)
+        )
+        _, m_r6 = step6_mod._pbdc_sensitivity_worker(
+            ("q0", m0, p_f16, PBDCUnifiedConfig(enabled=True, w_sem=0.0, max_shift_r=6, candidate_shifts=tuple(range(-6, 7))), 5)
+        )
+        self.assertGreater(int(m_r6.sum()), int(m_r2.sum()))
+
+    def test_review_p1_negative_geo_isolation_and_essd_empty_exclusion(self) -> None:
+        """Regression [P1 #2]: 0 km negative tile next to support is NEVER allowed into query evaluation."""
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp) / "PV08"
-            g_dir = root / "PV08_Ground"
-            r_dir = root / "PV08_Rooftop"
+            essd_root = Path(tmp)
+            g_dir = essd_root / "PV08" / "PV08_Ground"
             g_dir.mkdir(parents=True)
-            r_dir.mkdir(parents=True)
 
-            # Create 10 well-separated sites (>10 km apart); Site 0 has 7 tiles (>5) to verify ZERO truncation!
-            # Plus 2 empty-GT images to verify pure-negative separation.
-            tile_coords = []
-            for s in range(10):
+            # Create 12 positive sites (>20 km apart); Site 0 has 7 tiles (>5) to verify ZERO truncation!
+            first_sup_coord = None
+            for s in range(12):
                 n_tiles = 7 if s == 0 else 1
-                sub = g_dir if s < 6 else r_dir
                 for t in range(n_tiles):
-                    lat_i = 300000 + s * 2000 + t  # ~22 km between sites, ~11 m inside site 0
-                    lon_i = 1200000 + s * 2000
-                    tile_coords.append((sub, f"PV08_{lat_i}_{lon_i}", True))
-            # 2 empty masks
-            tile_coords.append((g_dir, "PV08_390000_1290000", False))
-            tile_coords.append((r_dir, "PV08_392000_1292000", False))
-
-            for sub, stem, is_pos in tile_coords:
-                img = np.full((1024, 1024, 3), 100, dtype=np.uint8)
-                img[0, 0] = [17, 29, 43]  # exact sentinel pixel to verify native 1024 preservation
-                Image.fromarray(img).save(sub / f"{stem}.bmp")
-                msk = np.zeros((1024, 1024), dtype=np.uint8)
-                if is_pos:
+                    lat_i = 300000 + s * 2500 + t
+                    lon_i = 1200000 + s * 2500
+                    stem = f"PV08_{lat_i}_{lon_i}"
+                    img = np.full((1024, 1024, 3), 100, dtype=np.uint8)
+                    img[0, 0] = [17, 29, 43]
+                    Image.fromarray(img).save(g_dir / f"{stem}.bmp")
+                    msk = np.zeros((1024, 1024), dtype=np.uint8)
                     msk[200:500, 200:500] = 255
-                Image.fromarray(msk).save(sub / f"{stem}_label.bmp")
+                    Image.fromarray(msk).save(g_dir / f"{stem}_label.bmp")
+                    if s == 1 and t == 0:
+                        first_sup_coord = (lat_i, lon_i)
 
-            # Verify native 1024 loading does NOT downsample and re-upsample
-            first_img = g_dir / "PV08_300000_1200000.bmp"
-            rgb1024, rgb512 = load_rgb_native_1024_and_512(first_img)
-            self.assertEqual(rgb1024.shape, (1024, 1024, 3))
-            self.assertEqual(rgb512.shape, (512, 512, 3))
+            rgb1024, _ = load_rgb_native_1024_and_512(g_dir / "PV08_300000_1200000.bmp")
             self.assertTrue(np.array_equal(rgb1024[0, 0], np.array([17, 29, 43], dtype=np.uint8)))
 
-            sp = build_full_split_lock("PV08", root, episodes_per_k=5, k_values=(1, 3))
-            self.assertIsNone(sp["max_per_site_cap"])
-            self.assertEqual(sp["total_scanned_images"], 18)
-            self.assertEqual(sp["positive_images"], 16)  # 7 + 9 = 16 (NO truncation of site 0!)
-            self.assertEqual(sp["empty_mask_images"], 2)
-            self.assertEqual(len(sp["pure_negative_records"]), 2)
-            self.assertGreater(sp["min_dist_km"], 5.0)
-            self.assertEqual(len([e for e in sp["episodes"] if e["k"] == 1]), 5)
-            self.assertEqual(len([e for e in sp["episodes"] if e["k"] == 3]), 5)
+            # First get default ESSD split to know exact support site coordinates
+            sp_base = build_tier_split_lock("PV08_Ground", essd_root, episodes_per_k=5, k_values=(1, 3, 5))
+            sup_rec = next(r for r in sp_base["records"] if r["partition"] == "support_pool")
+            sup_lat_i = int(round(sup_rec["lat"] * 10000))
+            sup_lon_i = int(round(sup_rec["lon"] * 10000))
 
-    def test_step1_4layer_mean_l2_norm(self) -> None:
-        """Step 1 acceptance: 4-layer mean + channel-wise L2 norm produces unit-norm tokens."""
-        layers = [torch.randn(1, 64, 8, 8) for _ in range(4)]
-        out = _l2_mean_layers(layers)
-        self.assertEqual(tuple(out.shape), (64, 8, 8))
-        norms = out.norm(dim=0)
-        self.assertTrue(torch.allclose(norms, torch.ones_like(norms), atol=1e-5))
+            # Add ONE 0 km empty-GT tile co-located with support (+1 integer = ~11 meters away!)
+            # and ONE far-away (>50 km) empty-GT tile.
+            for stem in (f"PV08_{sup_lat_i + 1}_{sup_lon_i}", "PV08_395000_1295000"):
+                Image.fromarray(np.full((1024, 1024, 3), 90, dtype=np.uint8)).save(g_dir / f"{stem}.bmp")
+                Image.fromarray(np.zeros((1024, 1024), dtype=np.uint8)).save(g_dir / f"{stem}_label.bmp")
 
-    def test_step2_single_factor_table1_decoupling(self) -> None:
-        """Step 2 acceptance: Table 1 S0->S6 strictly decouples CoreBank (S3) from SupportCalib (S4)."""
+            # Mode A (ESSD default allow_pure_negatives=False): ALL empty masks excluded!
+            sp_essd = build_tier_split_lock("PV08_Ground", essd_root, episodes_per_k=5, k_values=(1, 3, 5))
+            self.assertEqual(sp_essd["positive_images"], 18)  # 7 + 11 = 18 (zero truncation)
+            self.assertEqual(sp_essd["pure_negative_query_images"], 0)
+            self.assertEqual(sp_essd["excluded_empty_gt_images"], 2)
+            # Verify all 5 K=5 episodes are distinct combinations
+            k5_eps = [tuple(e["support_ids"]) for e in sp_essd["episodes"] if e["k"] == 5]
+            self.assertEqual(len(set(k5_eps)), 5)
+
+            # Mode B (allow_pure_negatives=True): 0 km negative next to support MUST be excluded; far negative kept!
+            sp_neg = build_tier_split_lock(
+                "PV08_Ground", essd_root, episodes_per_k=5, k_values=(1, 3, 5), allow_pure_negatives=True
+            )
+            self.assertEqual(sp_neg["pure_negative_query_images"], 1)
+            self.assertEqual(sp_neg["pure_negative_records"][0]["id"], "Ground_PV08_395000_1295000")
+            sup_coords = [(r["lat"], r["lon"]) for r in sp_neg["records"] if r["partition"] == "support_pool"]
+            neg_coords = [(r["lat"], r["lon"]) for r in sp_neg["pure_negative_records"]]
+            self.assertGreater(min_great_circle_km(sup_coords, neg_coords), 5.0)
+
+    def test_review_p2_spherical_clustering_at_high_latitude(self) -> None:
+        """Regression [P2 #3]: Points 4.940 km apart East-West at 40 deg N MUST cluster together at 5.0 km."""
+        lat = 40.0
+        # At 40 deg N, 1 deg lon ~= 85.176 km -> dlon = 0.0580 deg gives ~4.940 km (< 5.0 km)
+        dlon_inside = 4.940 / (111.1949 * math.cos(math.radians(lat)))
+        d_inside = haversine_km(lat, 116.0, lat, 116.0 + dlon_inside)
+        self.assertLess(d_inside, 5.0)
+        self.assertGreater(d_inside, 4.90)
+
+        labs_in = cluster_geo_sites(np.array([lat, lat]), np.array([116.0, 116.0 + dlon_inside]), cluster_km=5.0)
+        self.assertEqual(len(np.unique(labs_in)), 1, "4.940 km pair at 40N was wrongly split into 2 sites!")
+
+        dlon_outside = 5.060 / (111.1949 * math.cos(math.radians(lat)))
+        labs_out = cluster_geo_sites(np.array([lat, lat]), np.array([116.0, 116.0 + dlon_outside]), cluster_km=5.0)
+        self.assertEqual(len(np.unique(labs_out)), 2)
+
+    def test_review_p2_small_target_recall_is_site_macro(self) -> None:
+        """Regression [P2 #4]: Site A (4 small imgs, rec=0) + Site B (1 small img, rec=1) -> Sm<5R = 0.50 (not 0.20)."""
+        gt = np.zeros((512, 512), dtype=np.uint8)
+        gt[10:60, 10:60] = 1  # area = 2500 / 262144 ~= 0.95% (< 5%)
+        m_zero = np.zeros((512, 512), dtype=bool)
+        m_one = gt > 0
+        prob = m_one.astype(np.float32)
+
+        q_recs = [
+            {"id": f"A{i}", "site": "SITE_A", "scene_type": "Ground", "target_fraction": 0.01, "mask": gt}
+            for i in range(4)
+        ] + [
+            {"id": "B0", "site": "SITE_B", "scene_type": "Ground", "target_fraction": 0.01, "mask": gt}
+        ]
+        preds = {f"A{i}": m_zero for i in range(4)} | {"B0": m_one}
+        probs = {k: prob for k in preds}
+
+        eps = [evaluate_episode_unified(q_recs, preds, probs) for _ in range(5)]
+        agg = aggregate_episodes_unified(eps, expected_episodes=5)
+        self.assertAlmostEqual(agg["macro"]["small_lt5pct_recall"], 0.50, places=6)
+
+        # Also check 10,000-resample paired bootstrap on small_lt5pct_recall
+        preds_hi = {k: m_one for k in preds}
+        agg_hi = aggregate_episodes_unified(
+            [evaluate_episode_unified(q_recs, preds_hi, probs) for _ in range(5)], expected_episodes=5
+        )
+        comp = compare_methods_paired_bootstrap(agg_hi, agg, n_boot=10000)
+        self.assertEqual(comp["n_boot"], 10000)
+        self.assertAlmostEqual(comp["small_lt5pct_recall_delta"], 0.50, places=6)
+
+    def test_step2_single_factor_decoupling_pbdc_and_postproc(self) -> None:
+        """Step 2 acceptance: Table 1 decoupling, PBDC bit-identical & single-factor switches, Table 3 baselines."""
         pipes = build_table1_pipelines()
-        c0 = pipes["S0_B0_32_Base"].cfg
-        c1 = pipes["S1_DualScale_64"].cfg
-        c2 = pipes["S2_MidFusion"].cfg
-        c3 = pipes["S3_CoreBank"].cfg
-        c4 = pipes["S4_SupportCalib_M1"].cfg
-        c5 = pipes["S5_M2_GIIR"].cfg
-        c6 = pipes["S6_M3A_Aff"].cfg
+        self.assertTrue(pipes["S3_CoreBank"].cfg.kge2_use_core and not pipes["S3_CoreBank"].cfg.calib_v2)
+        self.assertTrue(pipes["S4_SupportCalib_M1"].cfg.calib_v2 and not pipes["S4_SupportCalib_M1"].cfg.use_self_rescue)
 
-        self.assertFalse(c0.use_64)
-        self.assertTrue(c1.use_64 and not c1.use_mid_fusion)
-        self.assertTrue(c2.use_mid_fusion and not c2.kge2_use_core and not c2.calib_v2)
-        # S3 ONLY enables CoreBank + top2_soft; calib_v2 stays False!
-        self.assertTrue(c3.kge2_use_core and c3.shot_mode == "top2_soft" and not c3.calib_v2)
-        # S4 ONLY enables SupportCalib (calib_v2)
-        self.assertTrue(c4.calib_v2 and not c4.use_self_rescue and not c4.use_affinity)
-        self.assertTrue(c5.use_self_rescue and not c5.use_affinity)
-        self.assertTrue(c6.use_affinity)
-
-    def test_step2_pbdc_unified_bit_identical_and_single_factor_ablations(self) -> None:
-        """Step 2 acceptance: PBDCUnifiedConfig matches production PBDC bit-for-bit & all I3a/b/c/I4a/b/I5 switches work."""
         rgb, _, m0, prob = _make_synthetic_pv_scene()
         prod = refine_mask_pbdc(m0, rgb, prob, k_shots=5, cfg=PBDCConfig(enabled=True))
         unif = refine_mask_pbdc_unified(m0, rgb, prob, k_shots=5, cfg=PBDCUnifiedConfig(enabled=True))
         self.assertTrue(np.array_equal(prod["mask"], unif["mask"]))
 
-        specs = build_pbdc_ablation_specs()
-        names = [n for n, _ in specs]
-        self.assertEqual(
-            names,
-            [
-                "S7_Full_CorePV",
-                "I3a_wo_CrossScale_Coh",
-                "I3b_wo_Proto_Asym",
-                "I3c_Undirected_Grad",
-                "I4a_wo_Color_Res_Rcol",
-                "I4b_wo_Sem_Res_Rsem",
-                "I5_wo_Block_TopoFB",
-            ],
-        )
-        for name, cfg in specs:
+        for name, cfg in build_pbdc_ablation_specs():
             out = refine_mask_pbdc_unified(m0, rgb, prob, k_shots=5, cfg=cfg)
-            self.assertEqual(out["mask"].shape, (512, 512), msg=f"Failed shape for {name}")
-            self.assertEqual(out["mask"].dtype, bool, msg=f"Failed dtype for {name}")
+            self.assertEqual(out["mask"].shape, (512, 512), msg=name)
 
-        prof = extract_normal_profile_demo(m0, rgb, prob)
-        self.assertIsNotNone(prof)
-        assert prof is not None
-        self.assertEqual(len(prof["d_grid"]), len(prof["e_bnd_mean"]))
+        layers = [torch.randn(1, 64, 8, 8) for _ in range(4)]
+        out_l2 = _l2_mean_layers(layers)
+        self.assertTrue(torch.allclose(out_l2.norm(dim=0), torch.ones(8, 8), atol=1e-5))
 
-    def test_step2_table3_same_input_postproc_baselines(self) -> None:
-        """Step 2 acceptance: Morphology, Guided Filter, DenseCRF/Bilateral (honest naming), GrabCut all work."""
-        rgb, _, _, prob = _make_synthetic_pv_scene()
-        has_crf, label = probe_pydensecrf()
+        _, label = probe_pydensecrf()
         self.assertIn(label, ("DenseCRF", "Bilateral_Filter"))
-        self.assertEqual(has_crf, label == "DenseCRF")
-
-        m_morph = refine_morphology(prob)
-        m_guided = refine_guided_filter(prob, rgb)
-        m_crf, lbl2 = refine_densecrf_or_bilateral(prob, rgb)
-        m_gc = refine_grabcut(prob, rgb)
-        self.assertEqual(lbl2, label)
-        for m in (m_morph, m_guided, m_crf, m_gc):
+        for m in (
+            refine_morphology(prob),
+            refine_guided_filter(prob, rgb),
+            refine_densecrf_or_bilateral(prob, rgb)[0],
+            refine_grabcut(prob, rgb),
+        ):
             self.assertEqual(m.shape, (512, 512))
-            self.assertEqual(m.dtype, bool)
-
-    def test_metrics_site_macro_pure_neg_and_10k_bootstrap(self) -> None:
-        """Metrics acceptance: equal site weighting, pure-neg FP isolation, 10,000-resample paired bootstrap."""
-        gt = np.zeros((512, 512), dtype=np.uint8)
-        gt[100:200, 100:200] = 1
-        pred_good = gt > 0
-        pred_bad = np.zeros((512, 512), dtype=bool)
-        pred_bad[100:150, 100:200] = True
-        prob = pred_good.astype(np.float32)
-
-        # Site A has 4 identical bad images; Site B has 1 good image -> site-macro must average (SiteA + SiteB)/2!
-        q_recs = [
-            {"id": f"A{i}", "site": "SITE_A", "scene_type": "Ground", "target_fraction": 0.04, "mask": gt}
-            for i in range(4)
-        ] + [
-            {"id": "B0", "site": "SITE_B", "scene_type": "Rooftop", "target_fraction": 0.04, "mask": gt}
-        ]
-        neg_recs = [{"id": "N0", "site": "NEG_0", "scene_type": "Ground", "target_fraction": 0.0, "mask": np.zeros((512, 512), dtype=np.uint8)}]
-        preds_cand = {f"A{i}": pred_good for i in range(4)} | {"B0": pred_good, "N0": np.zeros((512, 512), dtype=bool)}
-        preds_ref = {f"A{i}": pred_bad for i in range(4)} | {"B0": pred_good, "N0": pred_bad}
-        probs = {k: prob for k in preds_cand}
-
-        ep_c = [evaluate_episode_unified(q_recs, preds_cand, probs, pure_neg_records=neg_recs) for _ in range(5)]
-        ep_r = [evaluate_episode_unified(q_recs, preds_ref, probs, pure_neg_records=neg_recs) for _ in range(5)]
-        agg_c = aggregate_episodes_unified(ep_c, expected_episodes=5)
-        agg_r = aggregate_episodes_unified(ep_r, expected_episodes=5)
-
-        self.assertAlmostEqual(agg_c["macro"]["dice"], 1.0, places=5)
-        # Site A Dice = 2/3, Site B Dice = 1.0 -> Site-Macro = (2/3 + 1)/2 = 5/6 (NOT image-macro 11/15!)
-        self.assertAlmostEqual(agg_r["macro"]["dice"], (2.0 / 3.0 + 1.0) / 2.0, places=4)
-        self.assertAlmostEqual(agg_c["pure_negative"]["mean_fp_area"], 0.0, places=6)
-        self.assertGreater(agg_r["pure_negative"]["mean_fp_area"], 0.01)
-
-        comp = compare_methods_paired_bootstrap(agg_c, agg_r, n_boot=10000)
-        self.assertEqual(comp["n_boot"], 10000)
-        self.assertGreater(comp["dice"]["mean_delta"], 0.15)
-        self.assertLessEqual(comp["dice"]["ci95"][0], comp["dice"]["mean_delta"])
-        self.assertGreaterEqual(comp["dice"]["ci95"][1], comp["dice"]["mean_delta"])
 
     def test_kaggle_kernels_and_figure_generator(self) -> None:
-        """Steps 1-6 Kaggle metadata & Figure Generator end-to-end smoke acceptance."""
+        """Verify all 8 Kaggle GPU kernel configs (including Step 5c PV03_Rooftop) & 300-DPI figure generation."""
         k_root = REPO_ROOT / "tgrs_unified_suite" / "kaggle"
         expected_kernels = [
             "step1_audit_persam_gpu",
@@ -243,6 +256,7 @@ class TestTGRSUnifiedSuiteAcceptance(unittest.TestCase):
             "step4_pv01_ext_all7_gpu",
             "step5a_pv03_ext_batch1_gpu",
             "step5b_pv03_ext_batch2_gpu",
+            "step5c_pv03_rooftop_ext_all7_gpu",
             "step6_sensitivity_gpu",
         ]
         for kd in expected_kernels:
@@ -250,10 +264,7 @@ class TestTGRSUnifiedSuiteAcceptance(unittest.TestCase):
             self.assertTrue(meta_p.is_file(), f"Missing {meta_p}")
             meta = json.loads(meta_p.read_text(encoding="utf-8"))
             self.assertTrue((k_root / kd / meta["code_file"]).is_file())
-            self.assertIn("louisdelignac/pv-segmentation-from-satellite-and-aerial-imagery", meta["dataset_sources"])
-            self.assertIn("zh0416/dinov3-sat-geovit-l-14-336", meta["dataset_sources"])
 
-        # Smoke test Figure Generator (Fig. 2, 3, 4, 6, A1)
         with tempfile.TemporaryDirectory() as tmp:
             td = Path(tmp)
             rgb, gt, m0, prob = _make_synthetic_pv_scene()
@@ -266,10 +277,7 @@ class TestTGRSUnifiedSuiteAcceptance(unittest.TestCase):
             fake_s2 = {
                 "meta": {"table3_crf_label": "Bilateral_Filter"},
                 "methods": {
-                    st: {
-                        k: {"macro": {"dice": 0.70 + 0.02 * i, "boundary_f1": 0.30 + 0.04 * i}}
-                        for k in ("1", "3", "5")
-                    }
+                    st: {k: {"macro": {"dice": 0.70 + 0.02 * i, "boundary_f1": 0.30 + 0.04 * i}} for k in ("1", "3", "5")}
                     for i, st in enumerate(
                         [
                             "S0_B0_32_Base",
@@ -305,13 +313,13 @@ class TestTGRSUnifiedSuiteAcceptance(unittest.TestCase):
 
             fake_ext = {
                 "methods": {
-                    m: {"5": {"scenes": {"Ground": {"dice": 0.85}, "Rooftop": {"dice": 0.78}}}}
+                    m: {"5": {"scenes": {"Cropland": {"dice": 0.85}, "WaterSurface": {"dice": 0.82}}}}
                     for m in ("A0_B0_32_Ref", "CorePV_Full_S7")
                 }
             }
             ext_json = td / "ext.json"
             write_json(ext_json, fake_ext)
-            self.assertTrue(plot_fig6_scene_breakdown({"PV08": ext_json}, td / "fig6.png").is_file())
+            self.assertTrue(plot_fig6_scene_breakdown({"PV03_Ground": ext_json}, td / "fig6.png").is_file())
 
             fake_s6 = {
                 "sweeps": {

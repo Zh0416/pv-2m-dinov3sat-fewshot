@@ -8,70 +8,130 @@ from typing import Any
 
 import numpy as np
 from PIL import Image
+from scipy.spatial import cKDTree
 
-DATASET_SPECS: dict[str, dict[str, Any]] = {
-    "PV01": {
-        "resolution_m": 0.1,
-        "platform": "UAV",
-        "native_hw": 256,
-        "cluster_km": 0.25,
-        "seed": 20261201,
-        "regex": r"PV01_(\d+)_(\d+)",
+EARTH_RADIUS_KM = 6371.0
+
+# Folder-level layout of the ESSD 2021 multi-resolution PV dataset (Jiang et al.).
+# NOTE: the dataset contains NO pure-background (negative) tiles; every tile is a PV sample.
+SUBSET_SPECS: dict[str, dict[str, Any]] = {
+    "PV01": {"resolution_m": 0.1, "platform": "UAV", "native_hw": 256, "regex": r"PV01_(\d+)_(\d+)"},
+    "PV03": {"resolution_m": 0.3, "platform": "Aerial", "native_hw": 1024, "regex": r"PV03_(\d+)_(\d+)"},
+    "PV08": {"resolution_m": 0.8, "platform": "Satellite", "native_hw": 1024, "regex": r"PV08_(\d+)_(\d+)"},
+}
+
+# Four evaluation tiers (external comparison); internal ablation runs on PV08_Ground only.
+TIER_SPECS: dict[str, dict[str, Any]] = {
+    "PV01_Rooftop": {
+        "subset": "PV01",
         "subdirs": (
             ("PV01_Rooftop_Brick", "Brick"),
             ("PV01_Rooftop_FlatConcrete", "FlatConcrete"),
             ("PV01_Rooftop_SteelTile", "SteelTile"),
         ),
+        "cluster_km": 0.25,
         "support_ratio": 0.25,
         "min_sup_per_scene": 2,
+        "seed": 20261201,
     },
-    "PV03": {
-        "resolution_m": 0.3,
-        "platform": "Aerial",
-        "native_hw": 1024,
-        "cluster_km": 5.0,
-        "seed": 20261203,
-        "regex": r"PV03_(\d+)_(\d+)",
+    "PV03_Ground": {
+        "subset": "PV03",
         "subdirs": (
             ("PV03_Ground_Cropland", "Cropland"),
             ("PV03_Ground_Grassland", "Grassland"),
             ("PV03_Ground_SalineAlkali", "SalineAlkali"),
             ("PV03_Ground_Shrubwood", "Shrubwood"),
             ("PV03_Ground_WaterSurface", "WaterSurface"),
-            ("PV03_Rooftop", "Rooftop"),
         ),
+        "cluster_km": 5.0,
         "support_ratio": 0.20,
         "min_sup_per_scene": 1,
+        "seed": 20261203,
     },
-    "PV08": {
-        "resolution_m": 0.8,
-        "platform": "Satellite",
-        "native_hw": 1024,
-        "cluster_km": 5.0,
-        "seed": 20261208,
-        "regex": r"PV08_(\d+)_(\d+)",
-        "subdirs": (
-            ("PV08_Ground", "Ground"),
-            ("PV08_Rooftop", "Rooftop"),
-        ),
+    "PV03_Rooftop": {
+        "subset": "PV03",
+        "subdirs": (("PV03_Rooftop", "Rooftop"),),
+        "cluster_km": 1.0,
         "support_ratio": 0.20,
-        "min_sup_per_scene": 2,
+        "min_sup_per_scene": 6,
+        "seed": 20261204,
+    },
+    "PV08_Ground": {
+        "subset": "PV08",
+        "subdirs": (("PV08_Ground", "Ground"),),
+        "cluster_km": 5.0,
+        "support_ratio": 0.20,
+        "min_sup_per_scene": 6,
+        "seed": 20261208,
     },
 }
+INTERNAL_ABLATION_TIER = "PV08_Ground"
+CANDIDATE_CLUSTER_KM = (0.25, 0.5, 1.0, 2.0, 5.0)
 
 
 def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
-    r = 6371.0
     p1, p2 = math.radians(lat1), math.radians(lat2)
     dp = math.radians(lat2 - lat1)
     dl = math.radians(lon2 - lon1)
     a = math.sin(dp / 2.0) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2.0) ** 2
-    return 2.0 * r * math.asin(math.sqrt(min(1.0, a)))
+    return 2.0 * EARTH_RADIUS_KM * math.asin(math.sqrt(min(1.0, a)))
+
+
+def _unit_xyz(lats: np.ndarray, lons: np.ndarray) -> np.ndarray:
+    la = np.radians(np.asarray(lats, dtype=np.float64))
+    lo = np.radians(np.asarray(lons, dtype=np.float64))
+    return np.stack((np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)), axis=1)
+
+
+def _km_to_chord(km: float) -> float:
+    return 2.0 * math.sin(min(math.pi, km / EARTH_RADIUS_KM) / 2.0)
+
+
+def _chord_to_km(chord: np.ndarray) -> np.ndarray:
+    return 2.0 * EARTH_RADIUS_KM * np.arcsin(np.clip(np.asarray(chord) / 2.0, 0.0, 1.0))
+
+
+def min_great_circle_km(coords_a: list[tuple[float, float]], coords_b: list[tuple[float, float]]) -> float:
+    """Exact minimum great-circle distance between two point sets (KD-tree on the unit sphere)."""
+    if not coords_a or not coords_b:
+        return float("inf")
+    xa = _unit_xyz(np.array([c[0] for c in coords_a]), np.array([c[1] for c in coords_a]))
+    xb = _unit_xyz(np.array([c[0] for c in coords_b]), np.array([c[1] for c in coords_b]))
+    d_chord, _ = cKDTree(xa).query(xb, k=1)
+    return float(_chord_to_km(np.min(d_chord)))
+
+
+def cluster_geo_sites(lats: np.ndarray, lons: np.ndarray, cluster_km: float) -> np.ndarray:
+    """Single-linkage geographic clustering with EXACT great-circle neighbor search.
+
+    Points are embedded on the unit sphere; the chord distance is a monotonic function of the
+    great-circle distance, so `query_pairs(chord(cluster_km))` returns every pair within
+    `cluster_km` regardless of latitude (fixes the lat/lon grid shortcut that missed pairs).
+    Returns integer component labels.
+    """
+    n = len(lats)
+    if n == 0:
+        return np.zeros(0, dtype=np.int64)
+    xyz = _unit_xyz(lats, lons)
+    pairs = cKDTree(xyz).query_pairs(_km_to_chord(cluster_km) * (1.0 + 1e-12), output_type="ndarray")
+    parent = np.arange(n)
+
+    def _find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for i, j in pairs:
+        ri, rj = _find(int(i)), _find(int(j))
+        if ri != rj:
+            parent[ri] = rj
+    return np.array([_find(i) for i in range(n)], dtype=np.int64)
 
 
 def resolve_essd_root(explicit_root: Path | None = None) -> Path:
     """Resolve root directory containing PV01, PV03, and PV08 folders."""
-    if explicit_root is not None and (explicit_root / "PV01").is_dir():
+    if explicit_root is not None and ((explicit_root / "PV01").is_dir() or (explicit_root / "PV08").is_dir()):
         return explicit_root
     candidates = [
         Path("/kaggle/input/datasets/louisdelignac/pv-segmentation-from-satellite-and-aerial-imagery"),
@@ -85,15 +145,12 @@ def resolve_essd_root(explicit_root: Path | None = None) -> Path:
         for p in ki.rglob("PV08_Ground"):
             if p.is_dir():
                 return p.parent.parent
-    raise FileNotFoundError(
-        "Could not locate ESSD multi-resolution PV dataset root containing PV01/PV03/PV08."
-    )
+    raise FileNotFoundError("Could not locate ESSD multi-resolution PV dataset root containing PV01/PV03/PV08.")
 
 
 def load_mask_binary_512(label_path: Path) -> tuple[np.ndarray, int, tuple[int, int]]:
     """Load binary mask at 512x512 preserving small targets, plus raw positive pixel count & native shape."""
-    pil_msk = Image.open(label_path)
-    arr = np.asarray(pil_msk)
+    arr = np.asarray(Image.open(label_path))
     if arr.ndim == 3:
         arr = arr[..., 0]
     native_hw = (int(arr.shape[0]), int(arr.shape[1]))
@@ -131,20 +188,29 @@ def load_rgb_native_1024_and_512(image_path: Path) -> tuple[np.ndarray, np.ndarr
     return rgb_1024, rgb_512
 
 
-def audit_subset_masks(subset: str, subset_root: Path) -> dict[str, Any]:
-    """Audit every image/label pair in a subset (PV01/PV03/PV08) for empty masks and native sizes."""
-    spec = DATASET_SPECS[subset]
-    pat = re.compile(spec["regex"])
+def tier_subset_root(essd_root: Path, tier: str) -> Path:
+    return essd_root / TIER_SPECS[tier]["subset"]
+
+
+def audit_tier_masks(tier: str, essd_root: Path) -> dict[str, Any]:
+    """Audit every image/label pair of one evaluation tier.
+
+    The dataset has no pure-background tiles, so any empty label is treated as an annotation
+    defect: it is EXCLUDED from evaluation and only reported (never scored as a negative).
+    """
+    spec = TIER_SPECS[tier]
+    subset = spec["subset"]
+    sub_root = tier_subset_root(essd_root, tier)
+    pat = re.compile(SUBSET_SPECS[subset]["regex"])
 
     items: list[dict[str, Any]] = []
-    empty_items: list[dict[str, Any]] = []
+    excluded_empty: list[dict[str, Any]] = []
     missing_labels: list[str] = []
     by_scene_pos: Counter[str] = Counter()
-    by_scene_empty: Counter[str] = Counter()
     native_shapes: Counter[str] = Counter()
 
     for sd, scene_type in spec["subdirs"]:
-        dpath = subset_root / sd
+        dpath = sub_root / sd
         if not dpath.is_dir():
             continue
         for img_path in sorted(dpath.glob("*.bmp")):
@@ -157,193 +223,182 @@ def audit_subset_masks(subset: str, subset_root: Path) -> dict[str, Any]:
             m = pat.search(img_path.stem)
             if not m:
                 continue
-            lat = int(m.group(1)) / 10000.0
-            lon = int(m.group(2)) / 10000.0
-            rid = f"{scene_type}_{img_path.stem}"
-
             m512, raw_pos, native_hw = load_mask_binary_512(lbl_path)
             tf = float(m512.mean())
             native_shapes[f"{native_hw[0]}x{native_hw[1]}"] += 1
-
             rec = {
-                "id": rid,
+                "id": f"{scene_type}_{img_path.stem}",
+                "tier": tier,
                 "subset": subset,
                 "scene_type": scene_type,
-                "lat": lat,
-                "lon": lon,
-                "positive": bool(raw_pos > 0 and tf > 0.0),
+                "lat": int(m.group(1)) / 10000.0,
+                "lon": int(m.group(2)) / 10000.0,
                 "raw_pos_pixels": raw_pos,
                 "target_fraction": tf,
                 "native_hw": list(native_hw),
                 "image_rel": f"{sd}/{img_path.name}",
                 "label_rel": f"{sd}/{lbl_path.name}",
             }
-            if rec["positive"]:
+            if raw_pos > 0 and tf > 0.0:
                 items.append(rec)
                 by_scene_pos[scene_type] += 1
             else:
-                empty_items.append(rec)
-                by_scene_empty[scene_type] += 1
+                excluded_empty.append(rec)
 
     return {
+        "tier": tier,
         "subset": subset,
-        "resolution_m": spec["resolution_m"],
-        "platform": spec["platform"],
-        "total_scanned": len(items) + len(empty_items),
+        "total_scanned": len(items) + len(excluded_empty),
         "positive_count": len(items),
-        "empty_mask_count": len(empty_items),
+        "excluded_empty_gt_count": len(excluded_empty),
         "missing_label_count": len(missing_labels),
         "native_shapes": dict(native_shapes),
         "by_scene_positive": dict(by_scene_pos),
-        "by_scene_empty": dict(by_scene_empty),
         "positive_items": items,
-        "empty_items": empty_items,
+        "excluded_empty_items": excluded_empty,
     }
 
 
-def _cluster_geo_sites(items: list[dict[str, Any]], cluster_km: float) -> list[list[dict[str, Any]]]:
-    """Grid-accelerated Union-Find geographic clustering (zero distance threshold approximation error)."""
-    n = len(items)
-    if n == 0:
-        return []
-    parent = list(range(n))
-
-    def _find(x: int) -> int:
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
-    grid: dict[tuple[int, int], list[int]] = defaultdict(list)
-    deg = max(1e-4, cluster_km / 90.0)
-    for i, it in enumerate(items):
-        grid[(int(math.floor(it["lat"] / deg)), int(math.floor(it["lon"] / deg)))].append(i)
-
-    for (gx, gy), idxs in grid.items():
-        nb: list[int] = []
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                nb.extend(grid.get((gx + dx, gy + dy), ()))
-        for i in idxs:
-            la1, lo1 = items[i]["lat"], items[i]["lon"]
-            for j in nb:
-                if j > i and haversine_km(la1, lo1, items[j]["lat"], items[j]["lon"]) <= cluster_km:
-                    ri, rj = _find(i), _find(j)
-                    if ri != rj:
-                        parent[ri] = rj
-
-    comp_map: dict[int, list[dict[str, Any]]] = defaultdict(list)
-    for i, it in enumerate(items):
-        comp_map[_find(i)].append(it)
-    return [
-        sorted(v, key=lambda x: (x["target_fraction"], x["id"]))
-        for _, v in sorted(comp_map.items(), key=lambda kv: (-len(kv[1]), kv[1][0]["id"]))
-    ]
+def site_count_table(items: list[dict[str, Any]], radii_km: tuple[float, ...] = CANDIDATE_CLUSTER_KM) -> dict[str, int]:
+    """Number of independent geographic sites for each candidate clustering radius (Step 1 diagnostic)."""
+    if not items:
+        return {f"{r:g}km": 0 for r in radii_km}
+    lats = np.array([x["lat"] for x in items])
+    lons = np.array([x["lon"] for x in items])
+    return {f"{r:g}km": int(len(np.unique(cluster_geo_sites(lats, lons, r)))) for r in radii_km}
 
 
-def build_full_split_lock(
-    subset: str,
-    subset_root: Path,
+def build_tier_split_lock(
+    tier: str,
+    essd_root: Path,
     *,
     episodes_per_k: int = 5,
     k_values: tuple[int, ...] = (1, 3, 5),
+    cluster_km: float | None = None,
+    allow_pure_negatives: bool = False,
+    audit: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Build complete zero-truncation, zero-leakage geo-disjoint split & 5-episode lock.
+    """Zero-truncation, zero-leakage, site-disjoint split + deterministic 5-episode lock for one tier.
 
-    - Retains ALL positive images (NO max_per_site cap!).
-    - Separates any empty-mask (pure-background) images into `pure_negative_records`
-      so they NEVER pollute positive Dice/Recall/BF1 while enabling pure-negative FP evaluation.
+    - For ESSD (`allow_pure_negatives=False` by default, as ESSD has no pure-background images),
+      any empty GT mask is excluded as an annotation defect (`excluded_empty_gt_ids`).
+    - When `allow_pure_negatives=True` (for datasets with genuine negative tiles), positive and
+      negative tiles are clustered JOINTLY into geographic sites so negative query tiles strictly
+      satisfy `min_dist_km > cluster_km` from every support tile (never leaking 0 km neighbors).
     """
-    spec = DATASET_SPECS[subset]
-    cluster_km = float(spec["cluster_km"])
-    audit = audit_subset_masks(subset, subset_root)
+    spec = TIER_SPECS[tier]
+    subset = spec["subset"]
+    c_km = float(cluster_km if cluster_km is not None else spec["cluster_km"])
+    if audit is None:
+        audit = audit_tier_masks(tier, essd_root)
     pos_items = audit["positive_items"]
-    empty_items = audit["empty_items"]
-    assert len(pos_items) > 0, f"No positive items found for {subset} under {subset_root}"
+    empty_items = audit["excluded_empty_items"]
+    assert len(pos_items) > 0, f"No positive items found for tier {tier} under {essd_root}"
 
-    clusters = _cluster_geo_sites(pos_items, cluster_km=cluster_km)
-    sites_info: list[dict[str, Any]] = []
+    pool_items = (
+        [{**x, "positive": True} for x in pos_items]
+        + ([{**x, "positive": False} for x in empty_items] if allow_pure_negatives else [])
+    )
+    labels = cluster_geo_sites(
+        np.array([x["lat"] for x in pool_items]), np.array([x["lon"] for x in pool_items]), c_km
+    )
+    comp_map: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for lab, it in zip(labels.tolist(), pool_items):
+        comp_map[int(lab)].append(it)
+    clusters = [
+        sorted(v, key=lambda x: (not x["positive"], x["target_fraction"], x["id"]))
+        for _, v in sorted(comp_map.items(), key=lambda kv: (-len(kv[1]), min(x["id"] for x in kv[1])))
+    ]
+
+    pos_sites_info: list[dict[str, Any]] = []
+    neg_only_sites: list[dict[str, Any]] = []
     for c_idx, items_sorted in enumerate(clusters):
-        site_name = f"{subset}_SITE_{c_idx:03d}"
-        dom_scene = Counter(x["scene_type"] for x in items_sorted).most_common(1)[0][0]
-        rep = items_sorted[len(items_sorted) // 2]
-        sites_info.append(
-            {
-                "site": site_name,
-                "dom_scene": dom_scene,
-                "count": len(items_sorted),
-                "mean_tf": float(np.mean([x["target_fraction"] for x in items_sorted])),
-                "items": items_sorted,
-                "rep": rep,
-            }
-        )
+        site_name = f"{tier}_SITE_{c_idx:03d}"
+        pos_in_site = [x for x in items_sorted if x["positive"]]
+        neg_in_site = [x for x in items_sorted if not x["positive"]]
+        if pos_in_site:
+            pos_sites_info.append(
+                {
+                    "site": site_name,
+                    "dom_scene": Counter(x["scene_type"] for x in pos_in_site).most_common(1)[0][0],
+                    "count": len(pos_in_site),
+                    "pos_items": pos_in_site,
+                    "neg_items": neg_in_site,
+                    "rep": pos_in_site[len(pos_in_site) // 2],
+                }
+            )
+        else:
+            neg_only_sites.append({"site": site_name, "neg_items": neg_in_site})
 
-    # Stratified ~20% support / ~80% query sites across scene types; keep giant mega-sites in query
+    # Stratified support-site selection per scene among positive sites; largest site per scene stays in query.
     by_scene: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for s in sites_info:
+    for s in pos_sites_info:
         by_scene[s["dom_scene"]].append(s)
-
     sup_site_names: set[str] = set()
     for _, slist in sorted(by_scene.items()):
         if len(slist) < 2:
             continue
         slist_sorted = sorted(slist, key=lambda x: (x["count"], x["site"]))
         n_sup = max(int(spec["min_sup_per_scene"]), round(len(slist_sorted) * float(spec["support_ratio"])))
-        n_sup = min(n_sup, max(1, len(slist_sorted) - 1))
-        cand = slist_sorted[:-1] if len(slist_sorted) > 2 else slist_sorted
+        n_sup = min(n_sup, len(slist_sorted) - 1)
+        cand = slist_sorted[:-1]
         step = len(cand) / float(n_sup)
         for j in range(n_sup):
             sup_site_names.add(cand[min(len(cand) - 1, int(j * step + step * 0.5))]["site"])
 
     records: list[dict[str, Any]] = []
+    pure_neg_records: list[dict[str, Any]] = []
+    dropped_sup_neg_ids: list[str] = []
     sup_reps: list[dict[str, Any]] = []
     sup_coords: list[tuple[float, float]] = []
     qry_coords: list[tuple[float, float]] = []
 
-    for s in sites_info:
-        part = "support_pool" if s["site"] in sup_site_names else "query_set"
-        for it in s["items"]:
-            rec = {**it, "site": s["site"], "partition": part}
-            records.append(rec)
-            if part == "support_pool":
-                sup_coords.append((it["lat"], it["lon"]))
-            else:
-                qry_coords.append((it["lat"], it["lon"]))
-        if part == "support_pool":
+    for s in pos_sites_info:
+        is_sup = s["site"] in sup_site_names
+        part = "support_pool" if is_sup else "query_set"
+        for it in s["pos_items"]:
+            records.append({**it, "site": s["site"], "partition": part})
+            (sup_coords if is_sup else qry_coords).append((it["lat"], it["lon"]))
+        if is_sup:
             sup_reps.append({**s["rep"], "site": s["site"]})
+            # Negative tiles co-located in a support site are strictly excluded to prevent geo leakage!
+            for nit in s["neg_items"]:
+                dropped_sup_neg_ids.append(nit["id"])
+                sup_coords.append((nit["lat"], nit["lon"]))
+        else:
+            for nit in s["neg_items"]:
+                pure_neg_records.append({**nit, "site": s["site"], "partition": "pure_negative_query"})
+                qry_coords.append((nit["lat"], nit["lon"]))
 
-    # Verify strict geographic separation between ALL support and query images
-    min_dist_km = min(
-        haversine_km(la1, lo1, la2, lo2)
-        for la1, lo1 in sup_coords
-        for la2, lo2 in qry_coords
-    )
-    assert min_dist_km > cluster_km * 0.99, (
-        f"Geo leakage detected in {subset}: min_dist={min_dist_km:.4f} km <= {cluster_km} km"
-    )
+    for ns in neg_only_sites:
+        for nit in ns["neg_items"]:
+            pure_neg_records.append({**nit, "site": ns["site"], "partition": "pure_negative_query"})
+            qry_coords.append((nit["lat"], nit["lon"]))
+
     max_k = max(k_values)
-    assert len(sup_reps) >= max_k, f"{subset}: need >= {max_k} support sites, got {len(sup_reps)}"
+    min_needed_sup = max_k + 1 if episodes_per_k > 1 else max_k
+    assert len(sup_reps) >= min_needed_sup, (
+        f"{tier}: need >= {min_needed_sup} support sites for {episodes_per_k} distinct K={max_k} episodes, "
+        f"got {len(sup_reps)} (total sites={len(pos_sites_info)} at cluster_km={c_km})."
+    )
+    assert qry_coords, f"{tier}: empty query set"
+    min_dist_km = min_great_circle_km(sup_coords, qry_coords)
+    assert min_dist_km > c_km, f"Geo leakage in {tier}: min support-query distance {min_dist_km:.4f} km <= {c_km} km"
 
-    # Assign pure-negative (empty GT) items to their own negative-query split (geo-disjoint from support)
-    pure_neg_records: list[dict[str, Any]] = []
-    for n_idx, it in enumerate(sorted(empty_items, key=lambda x: x["id"])):
-        d_sup = min(haversine_km(it["lat"], it["lon"], la, lo) for la, lo in sup_coords)
-        pure_neg_records.append(
-            {
-                **it,
-                "site": f"{subset}_NEG_{n_idx:03d}",
-                "partition": "pure_negative_query",
-                "min_dist_to_support_km": float(d_sup),
-            }
-        )
-
-    # Deterministic episodes: exactly `episodes_per_k` (default 5) per K, distinct support sites
     rng = np.random.default_rng(int(spec["seed"]))
     sup_reps.sort(key=lambda x: x["id"])
     episodes: list[dict[str, Any]] = []
     for k in k_values:
-        for ep_i in range(episodes_per_k):
-            perm = sorted(int(i) for i in rng.choice(len(sup_reps), size=k, replace=False))
+        seen_combos: set[tuple[int, ...]] = set()
+        ep_i = 0
+        attempts = 0
+        while ep_i < episodes_per_k:
+            attempts += 1
+            assert attempts <= 5000, f"{tier}: could not draw {episodes_per_k} unique episodes for K={k}"
+            perm = tuple(sorted(int(i) for i in rng.choice(len(sup_reps), size=k, replace=False)))
+            if perm in seen_combos:
+                continue
+            seen_combos.add(perm)
             picked = [sup_reps[i] for i in perm]
             episodes.append(
                 {
@@ -353,27 +408,39 @@ def build_full_split_lock(
                     "support_sites": [x["site"] for x in picked],
                 }
             )
+            ep_i += 1
 
+    q_sites = {r["site"] for r in records if r["partition"] == "query_set"}
+    excluded_ids = (
+        dropped_sup_neg_ids
+        if allow_pure_negatives
+        else [x["id"] for x in empty_items]
+    )
     return {
-        "schema": "tgrs-unified-essd-split-lock-v2",
+        "schema": "tgrs-unified-essd-tier-split-lock-v3",
+        "tier": tier,
         "subset": subset,
-        "resolution_m": spec["resolution_m"],
-        "platform": spec["platform"],
-        "cluster_km": cluster_km,
+        "resolution_m": SUBSET_SPECS[subset]["resolution_m"],
+        "platform": SUBSET_SPECS[subset]["platform"],
+        "cluster_km": c_km,
         "min_dist_km": float(min_dist_km),
-        "max_per_site_cap": None,  # Explicitly NO truncation!
+        "max_per_site_cap": None,
+        "allow_pure_negatives": bool(allow_pure_negatives),
         "total_scanned_images": audit["total_scanned"],
         "positive_images": len(records),
-        "empty_mask_images": len(pure_neg_records),
+        "pure_negative_query_images": len(pure_neg_records),
+        "excluded_empty_gt_images": len(excluded_ids),
+        "excluded_empty_gt_ids": excluded_ids,
+        "total_sites": len(pos_sites_info),
         "support_sites": len(sup_site_names),
         "support_images": sum(1 for r in records if r["partition"] == "support_pool"),
-        "query_sites": len(sites_info) - len(sup_site_names),
+        "query_sites": len(q_sites),
         "query_images": sum(1 for r in records if r["partition"] == "query_set"),
+        "query_sites_by_scene": dict(Counter(r["dom_scene"] for r in pos_sites_info if r["site"] in q_sites)),
         "episodes_per_k": int(episodes_per_k),
         "k_values": list(k_values),
         "by_scene_positive": audit["by_scene_positive"],
-        "by_scene_empty": audit["by_scene_empty"],
         "records": sorted(records, key=lambda x: x["id"]),
-        "pure_negative_records": pure_neg_records,
+        "pure_negative_records": sorted(pure_neg_records, key=lambda x: x["id"]),
         "episodes": episodes,
     }

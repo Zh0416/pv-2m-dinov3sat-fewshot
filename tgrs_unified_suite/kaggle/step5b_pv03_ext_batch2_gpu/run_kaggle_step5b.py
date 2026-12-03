@@ -16,17 +16,17 @@ def main() -> None:
         subprocess.run(["git", "clone", "--depth", "1", "-b", "clean-core-v1", REPO_URL, str(REPO_DIR)], check=True)
 
     sys.path.insert(0, str(REPO_DIR))
-    from tgrs_unified_suite.experiments.run_external_subset import run_external_subset
+    from tgrs_unified_suite.experiments.run_external_subset import run_external_tier
 
-    run_external_subset(
-        subset="PV03",
+    run_external_tier(
+        tier="PV03_Ground",
         batch="batch2",
         essd_root=None,
         split_lock_json=None,
         source_dir=Path("/tmp/dinov3_src"),
-        dino_feat_dir=Path("/tmp/pv03_4layer_feats"),
+        dino_feat_dir=Path("/tmp/pv03_ground_4layer_feats"),
         sam_cache_dir=Path("/tmp/sam_ckpt"),
-        sam_embed_dir=Path("/tmp/pv03_sam_embeds"),
+        sam_embed_dir=Path("/tmp/pv03_ground_sam_embeds"),
         output_dir=OUT_DIR,
         episodes_per_k=5,
         n_boot=10000,

@@ -218,9 +218,10 @@ def plot_fig_a1_sensitivity(step6_summary_json: Path, out_path: Path) -> Path | 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate IEEE TGRS publication figures from Steps 2-6 outputs.")
     parser.add_argument("--step2-dir", type=Path, required=True)
-    parser.add_argument("--pv01-dir", type=Path, default=None)
-    parser.add_argument("--pv03-dir", type=Path, default=None)
-    parser.add_argument("--pv08-ext-dir", type=Path, default=None)
+    parser.add_argument("--pv01-rooftop-dir", type=Path, default=None)
+    parser.add_argument("--pv03-ground-dir", type=Path, default=None)
+    parser.add_argument("--pv03-rooftop-dir", type=Path, default=None)
+    parser.add_argument("--pv08-ground-dir", type=Path, default=None)
     parser.add_argument("--step6-dir", type=Path, default=None)
     parser.add_argument("--out-dir", type=Path, default=Path("outputs/tgrs_figures"))
     args = parser.parse_args()
@@ -235,17 +236,19 @@ def main() -> None:
         )
         plot_fig2_normal_profiles(
             args.step2_dir / "fig_assets" / "fig2_pv08_normal_profile.json",
-            (args.pv01_dir / "fig2_pv01_normal_profile.json") if args.pv01_dir else None,
+            (args.pv01_rooftop_dir / "fig2_pv01_normal_profile.json") if args.pv01_rooftop_dir else None,
             args.out_dir / "fig2_normal_profiles.png",
         )
 
     ext_map = {}
-    if args.pv01_dir:
-        ext_map["PV01"] = args.pv01_dir / "pv01_ext_all_summary.json"
-    if args.pv03_dir:
-        ext_map["PV03"] = args.pv03_dir / "pv03_ext_batch1_summary.json"
-    if args.pv08_ext_dir:
-        ext_map["PV08"] = args.pv08_ext_dir / "pv08_ext_all_summary.json"
+    if args.pv01_rooftop_dir:
+        ext_map["PV01_Rooftop"] = args.pv01_rooftop_dir / "pv01_rooftop_ext_all_summary.json"
+    if args.pv03_ground_dir:
+        ext_map["PV03_Ground"] = args.pv03_ground_dir / "pv03_ground_ext_batch1_summary.json"
+    if args.pv03_rooftop_dir:
+        ext_map["PV03_Rooftop"] = args.pv03_rooftop_dir / "pv03_rooftop_ext_all_summary.json"
+    if args.pv08_ground_dir:
+        ext_map["PV08_Ground"] = args.pv08_ground_dir / "pv08_ground_ext_all_summary.json"
     if ext_map:
         plot_fig6_scene_breakdown(ext_map, args.out_dir / "fig6_scene_breakdown.png")
 

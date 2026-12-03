@@ -22,18 +22,26 @@ from pvfs.fast_bank import compute_dino_affinity_weights
 from pvfs.io import read_json, write_json
 from pvfs.modules import ThreeModulePipeline, get_clean_core_config
 from pvfs.pv663_eval import LazyDiskTokenMap, build_pairwise_topk_cache_streaming
-from tgrs_unified_suite.core.dataset_audit import build_full_split_lock, resolve_essd_root
+from tgrs_unified_suite.core.dataset_audit import (
+    INTERNAL_ABLATION_TIER,
+    build_tier_split_lock,
+    resolve_essd_root,
+    tier_subset_root,
+)
 from tgrs_unified_suite.core.features_4layer import extract_dinov3_4layer_to_dir
 from tgrs_unified_suite.core.metrics_unified import aggregate_episodes_unified, evaluate_episode_unified
 from tgrs_unified_suite.core.pbdc_ablation import PBDCUnifiedConfig, refine_mask_pbdc_unified
 
+# Read-only RGB map for fork workers; PBDC config and k_shots are passed EXPLICITLY in each task tuple!
 _FW_RGB_BY_ID: dict[str, np.ndarray] = {}
-_FW_PBDC_CFG: PBDCUnifiedConfig = PBDCUnifiedConfig(enabled=True)
 
 
-def _pbdc_worker(args: tuple[str, np.ndarray, np.ndarray]) -> tuple[str, np.ndarray]:
-    qid, m0, p0_f16 = args
-    out = refine_mask_pbdc_unified(m0, _FW_RGB_BY_ID[qid], p0_f16.astype(np.float32), k_shots=5, cfg=_FW_PBDC_CFG)
+def _pbdc_sensitivity_worker(
+    args: tuple[str, np.ndarray, np.ndarray, PBDCUnifiedConfig, int],
+) -> tuple[str, np.ndarray]:
+    """Worker receives `p_cfg` and `k_shots` directly via task tuple (eliminates mutable global bugs)."""
+    qid, m0, p0_f16, p_cfg, k_shots = args
+    out = refine_mask_pbdc_unified(m0, _FW_RGB_BY_ID[qid], p0_f16.astype(np.float32), k_shots=k_shots, cfg=p_cfg)
     return qid, out["mask"]
 
 
@@ -54,23 +62,24 @@ def run_step6_sensitivity(
     source_dir: Path,
     feat_cache_dir: Path,
     output_dir: Path,
+    tier: str = INTERNAL_ABLATION_TIER,
     episodes_per_k: int = 5,
     k_shot: int = 5,
     device: str = "cuda",
     num_workers: int | None = None,
 ) -> dict[str, Any]:
-    """Step 6: 6-hyperparameter sensitivity scan on complete PV08 under unified 4-layer 5-episode site-macro protocol."""
+    """Step 6: 6-hyperparameter sensitivity scan on PV08_Ground under unified 4-layer 5-episode site-macro protocol."""
     t0 = time.perf_counter()
     output_dir.mkdir(parents=True, exist_ok=True)
     workers = num_workers if num_workers is not None else min(4, max(1, os.cpu_count() or 1))
     run_device = device if (device == "cuda" and torch.cuda.is_available()) else "cpu"
 
     root = resolve_essd_root(essd_root)
-    pv08_root = root / "PV08"
+    sub_root = tier_subset_root(root, tier)
     if split_lock_json is not None and split_lock_json.is_file():
         sp = read_json(split_lock_json)
     else:
-        sp = build_full_split_lock("PV08", pv08_root, episodes_per_k=episodes_per_k, k_values=(1, 3, 5))
+        sp = build_tier_split_lock(tier, root, episodes_per_k=episodes_per_k, k_values=(1, 3, 5))
 
     eps = [ep for ep in sp["episodes"] if int(ep["k"]) == k_shot][:episodes_per_k]
     rec_by_id = {r["id"]: r for r in sp["records"]}
@@ -81,7 +90,7 @@ def run_step6_sensitivity(
     query_ids = [r["id"] for r in query_recs_raw]
 
     rgb_512_by_id, mask_512_by_id, _ = extract_dinov3_4layer_to_dir(
-        used_recs, subset_root=pv08_root, feat_dir=feat_cache_dir, source_dir=source_dir, device=run_device
+        used_recs, subset_root=sub_root, feat_dir=feat_cache_dir, source_dir=source_dir, device=run_device
     )
     query_records = [{**r, "mask": mask_512_by_id[r["id"]]} for r in query_recs_raw]
     tokens_by_key = {
@@ -110,27 +119,26 @@ def run_step6_sensitivity(
     }
 
     use_fork = (workers > 1) and (sys.platform != "win32") and ("fork" in multiprocessing.get_all_start_methods())
-    global _FW_RGB_BY_ID, _FW_PBDC_CFG
+    global _FW_RGB_BY_ID
     _FW_RGB_BY_ID = rgb_512_by_id
 
     def _eval_cfg(m_cfg: Any, p_cfg: PBDCUnifiedConfig, caches_use: dict[str, dict]) -> dict[str, float]:
         pipe = ThreeModulePipeline(m_cfg, refiner_cfg=None)
-        _FW_PBDC_CFG = p_cfg
         ep_evals = []
         for ep in eps:
             out = pipe.run_episode(caches_use, tokens_by_key, mask_512_by_id, aff_map, ep["support_ids"], query_ids)
             p_c, _ = out.to_legacy_outputs()
             m_c = out.coarse_masks_512()
-            tasks = [(qid, m_c[qid], p_c[qid].astype(np.float16)) for qid in query_ids]
+            tasks = [(qid, m_c[qid], p_c[qid].astype(np.float16), p_cfg, k_shot) for qid in query_ids]
             m_fin: dict[str, np.ndarray] = {}
             if use_fork:
                 ctx = multiprocessing.get_context("fork")
                 with ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as ex:
-                    for qid, mf in ex.map(_pbdc_worker, tasks, chunksize=8):
+                    for qid, mf in ex.map(_pbdc_sensitivity_worker, tasks, chunksize=8):
                         m_fin[qid] = mf
             else:
                 for task in tasks:
-                    qid, mf = _pbdc_worker(task)
+                    qid, mf = _pbdc_sensitivity_worker(task)
                     m_fin[qid] = mf
             ep_evals.append(evaluate_episode_unified(query_records, m_fin, p_c))
         return aggregate_episodes_unified(ep_evals, expected_episodes=len(eps))["macro"]
@@ -168,14 +176,15 @@ def run_step6_sensitivity(
             macro = _eval_cfg(m_cfg, p_cfg, caches_use)
             sweep_results[param].append({"value": v, **macro})
             print(
-                f"[Step 6 Sensitivity] {param}={v} -> Dice={macro['dice']:.4f} BF1@1={macro['bf1_1px']:.4f} BF1@2={macro['boundary_f1']:.4f}",
+                f"[Step 6 Sensitivity {tier}] {param}={v} -> Dice={macro['dice']:.4f} "
+                f"BF1@1={macro['bf1_1px']:.4f} BF1@2={macro['boundary_f1']:.4f}",
                 flush=True,
             )
 
     summary = {
-        "schema": "tgrs-unified-step6-sensitivity-v2",
+        "schema": "tgrs-unified-step6-sensitivity-v3",
         "elapsed_sec": float(time.perf_counter() - t0),
-        "subset": "PV08",
+        "tier": tier,
         "k_shot": k_shot,
         "episodes_per_k": episodes_per_k,
         "sweeps": dict(sweep_results),
@@ -185,11 +194,11 @@ def run_step6_sensitivity(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Step 6: Unified 4-Layer PV08 6-Hyperparameter Sensitivity Scan.")
+    parser = argparse.ArgumentParser(description="Step 6: Unified 4-Layer PV08_Ground 6-Hyperparameter Sensitivity Scan.")
     parser.add_argument("--essd-root", type=Path, default=None)
     parser.add_argument("--split-lock-json", type=Path, default=None)
     parser.add_argument("--source-dir", type=Path, default=Path("/tmp/dinov3_src"))
-    parser.add_argument("--feat-cache-dir", type=Path, default=Path("/tmp/pv08_4layer_feats"))
+    parser.add_argument("--feat-cache-dir", type=Path, default=Path("/tmp/pv08_ground_4layer_feats"))
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/step6_sensitivity"))
     parser.add_argument("--episodes-per-k", type=int, default=5)
     parser.add_argument("--device", type=str, default="cuda")

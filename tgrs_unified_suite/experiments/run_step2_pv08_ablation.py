@@ -13,7 +13,6 @@ from typing import Any
 
 import numpy as np
 import torch
-from torch.nn import functional as F
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
@@ -30,7 +29,12 @@ from pvfs.modules import (
     refine_mask_deformable_grad,
 )
 from pvfs.pv663_eval import LazyDiskTokenMap, build_pairwise_topk_cache_streaming
-from tgrs_unified_suite.core.dataset_audit import build_full_split_lock, resolve_essd_root
+from tgrs_unified_suite.core.dataset_audit import (
+    INTERNAL_ABLATION_TIER,
+    build_tier_split_lock,
+    resolve_essd_root,
+    tier_subset_root,
+)
 from tgrs_unified_suite.core.features_4layer import extract_dinov3_4layer_to_dir
 from tgrs_unified_suite.core.metrics_unified import (
     aggregate_episodes_unified,
@@ -50,36 +54,31 @@ from tgrs_unified_suite.core.postproc_baselines import (
     refine_morphology,
 )
 
-# Read-only Linux fork worker state for parallel pixel refinement
+# Read-only RGB map for fork workers; all configs/episode scalars are passed EXPLICITLY in task tuples!
 _FW_RGB_BY_ID: dict[str, np.ndarray] = {}
-_FW_K_SHOTS: int = 5
-_FW_ALLOW_OUT: bool = True
-_FW_P_FLOOR: float | None = None
-_FW_DEFORM_CFG: DeformableBoundaryConfig | None = None
-_FW_PBDC_SPECS: list[tuple[str, PBDCUnifiedConfig]] = []
 
 
 def _pbdc_batch_worker(
-    args: tuple[str, np.ndarray, np.ndarray],
+    args: tuple[str, np.ndarray, np.ndarray, list[tuple[str, PBDCUnifiedConfig]], int],
 ) -> tuple[str, dict[str, np.ndarray], dict[str, float]]:
-    qid, m0, p0_f16 = args
+    qid, m0, p0_f16, specs, k_shots = args
     p0 = p0_f16.astype(np.float32)
     rgb = _FW_RGB_BY_ID[qid]
     masks_out: dict[str, np.ndarray] = {}
     times_ms: dict[str, float] = {}
-    for name, cfg in _FW_PBDC_SPECS:
+    for name, cfg in specs:
         t0 = time.perf_counter()
-        out = refine_mask_pbdc_unified(m0, rgb, p0, k_shots=_FW_K_SHOTS, cfg=cfg)
+        out = refine_mask_pbdc_unified(m0, rgb, p0, k_shots=k_shots, cfg=cfg)
         times_ms[name] = (time.perf_counter() - t0) * 1000.0
         masks_out[name] = out["mask"]
     return qid, masks_out, times_ms
 
 
 def _postproc_worker(
-    args: tuple[str, np.ndarray, np.ndarray],
+    args: tuple[str, np.ndarray, np.ndarray, int, bool, float | None, DeformableBoundaryConfig],
 ) -> tuple[str, dict[str, np.ndarray], dict[str, float]]:
-    """Run Table 3 same-input post-processing baselines on both P_res and P_coarse."""
-    qid, pres_f16, pcoarse_f16 = args
+    """Run Table 3 same-input post-processing baselines on both P_res and P_coarse (explicit args)."""
+    qid, pres_f16, pcoarse_f16, k_shots, allow_out, p_floor, deform_cfg = args
     p_res = pres_f16.astype(np.float32)
     p_coarse = pcoarse_f16.astype(np.float32)
     m_res = p_res >= 0.50
@@ -89,7 +88,6 @@ def _postproc_worker(
     masks: dict[str, np.ndarray] = {}
     t_ms: dict[str, float] = {}
 
-    # On P_res
     t0 = time.perf_counter()
     masks["P1_Morphology"] = refine_morphology(p_res)
     t_ms["P1_Morphology"] = (time.perf_counter() - t0) * 1000.0
@@ -109,11 +107,10 @@ def _postproc_worker(
 
     t0 = time.perf_counter()
     masks["P6_PBDC_On_Pres"] = refine_mask_pbdc_unified(
-        m_res, rgb, p_res, k_shots=_FW_K_SHOTS, cfg=PBDCUnifiedConfig(enabled=True)
+        m_res, rgb, p_res, k_shots=k_shots, cfg=PBDCUnifiedConfig(enabled=True)
     )["mask"]
     t_ms["P6_PBDC_On_Pres"] = (time.perf_counter() - t0) * 1000.0
 
-    # On P_coarse (fair comparison after M3A)
     t0 = time.perf_counter()
     masks["P8_M3A_GuidedFilter"] = refine_guided_filter(p_coarse, rgb)
     t_ms["P8_M3A_GuidedFilter"] = (time.perf_counter() - t0) * 1000.0
@@ -124,15 +121,14 @@ def _postproc_worker(
     t_ms["P9_M3A_CRF_or_Bilateral"] = (time.perf_counter() - t0) * 1000.0
 
     t0 = time.perf_counter()
-    assert _FW_DEFORM_CFG is not None
     masks["P10_M3A_LegacyDeformGrad"] = refine_mask_deformable_grad(
         m_coarse,
         rgb,
         p_coarse,
-        allow_outward=_FW_ALLOW_OUT,
-        p_floor=_FW_P_FLOOR,
+        allow_outward=allow_out,
+        p_floor=p_floor,
         tau_grad_per_px=0.20,
-        cfg=_FW_DEFORM_CFG,
+        cfg=deform_cfg,
     )["mask"]
     t_ms["P10_M3A_LegacyDeformGrad"] = (time.perf_counter() - t0) * 1000.0
 
@@ -147,17 +143,12 @@ def build_table1_pipelines() -> dict[str, ThreeModulePipeline]:
     s0 = replace(b0, name="S0_B0_32_Base")
     s1 = replace(s0, name="S1_DualScale_64", use_64=True)
     s2 = replace(s1, name="S2_MidFusion", use_mid_fusion=True)
-    # S3: ONLY CoreBank (purity>=0.85 for K>=2 + top2_soft), keeping calib_v1 unchanged!
     s3 = replace(s2, name="S3_CoreBank", kge2_use_core=True, shot_mode="top2_soft")
     s3_k1 = replace(s3, name="S3_k1CoreOn", k1_use_core=True)
-    # S4: ONLY SupportCalib (calib_v2), equals Full M1 (SCMM)
     s4 = replace(core, name="S4_SupportCalib_M1", use_self_rescue=False, use_affinity=False)
-    # S5: + M2 GIIR (outputs P_res)
     s5 = replace(core, name="S5_M2_GIIR", use_self_rescue=True, use_affinity=False)
-    # S6: + M3A Affinity (outputs P_coarse)
     s6 = replace(core, name="S6_M3A_Aff", use_self_rescue=True, use_affinity=True)
 
-    # Table 2 upstream LOO variants (applied before PBDC)
     i1 = replace(core, name="I1_wo_M1_MidFusion", use_mid_fusion=False)
     i2 = replace(core, name="I2_wo_M2_SR_Gating", ablate_no_sr_gating=True)
 
@@ -192,10 +183,10 @@ def format_step2_report(summary: dict[str, Any]) -> str:
     meta = summary["meta"]
     crf_lbl = meta["table3_crf_label"]
     lines = [
-        "=== STEP 2: COMPLETE PV08 (0.8m) UNIFIED INTERNAL ABLATION REPORT ===",
+        f"=== STEP 2: {meta['tier']} (0.8m Ground) UNIFIED INTERNAL ABLATION REPORT ===",
         f"Split: {meta['support_sites']} sup sites ({meta['support_images']} imgs) / "
-        f"{meta['query_sites']} qry sites ({meta['query_images']} pos imgs, {meta['empty_mask_images']} pure-neg imgs) | "
-        f"min_dist={meta['min_dist_km']:.2f} km",
+        f"{meta['query_sites']} qry sites ({meta['query_images']} imgs) | "
+        f"excluded_empty_gt={meta['excluded_empty_gt_images']} | min_dist={meta['min_dist_km']:.2f} km",
         f"Protocol: {meta['episodes_per_k']} Episodes/K | Site-Level Macro Average | Paired Site Bootstrap ({meta['n_boot']} resamples)",
         f"Elapsed: {summary['elapsed_sec']/60:.1f} min",
     ]
@@ -216,49 +207,50 @@ def format_step2_report(summary: dict[str, Any]) -> str:
                     f"Rec={m['recall']:.4f} Prec={m['precision']:.4f} Sm<5R={m['small_lt5pct_recall']:.4f}{ms_s}"
                 )
 
-    t1_rows = [
-        "S0_B0_32_Base",
-        "S1_DualScale_64",
-        "S2_MidFusion",
-        "S3_CoreBank",
-        "S3_k1CoreOn",
-        "S4_SupportCalib_M1",
-        "S5_M2_GIIR",
-        "S6_M3A_Aff",
-        "S7_Full_CorePV",
-    ]
-    _fmt_table("TABLE 1: SINGLE-FACTOR STEPWISE MAIN ABLATION (S0 -> S7)", t1_rows)
-
-    t2_rows = [
-        "S7_Full_CorePV",
-        "I0_wo_MultiLayer_Avg",
-        "I1_wo_M1_MidFusion",
-        "I2_wo_M2_SR_Gating",
-        "I3a_wo_CrossScale_Coh",
-        "I3b_wo_Proto_Asym",
-        "I3c_Undirected_Grad",
-        "I4a_wo_Color_Res_Rcol",
-        "I4b_wo_Sem_Res_Rsem",
-        "I5_wo_Block_TopoFB",
-    ]
-    _fmt_table("TABLE 2: CORE SUB-MECHANISM LOO ABLATION (ALL K=1,3,5, 5 EPS)", t2_rows)
-
-    t3_rows = [
-        "S5_M2_GIIR",
-        "P1_Morphology",
-        "P2_GuidedFilter",
-        "P3_CRF_or_Bilateral",
-        "P4_GrabCut",
-        "S6_M3A_Aff",
-        "P6_PBDC_On_Pres",
-        "S7_Full_CorePV",
-        "P8_M3A_GuidedFilter",
-        "P9_M3A_CRF_or_Bilateral",
-        "P10_M3A_LegacyDeformGrad",
-    ]
+    _fmt_table(
+        "TABLE 1: SINGLE-FACTOR STEPWISE MAIN ABLATION (S0 -> S7)",
+        [
+            "S0_B0_32_Base",
+            "S1_DualScale_64",
+            "S2_MidFusion",
+            "S3_CoreBank",
+            "S3_k1CoreOn",
+            "S4_SupportCalib_M1",
+            "S5_M2_GIIR",
+            "S6_M3A_Aff",
+            "S7_Full_CorePV",
+        ],
+    )
+    _fmt_table(
+        "TABLE 2: CORE SUB-MECHANISM LOO ABLATION (ALL K=1,3,5, 5 EPS)",
+        [
+            "S7_Full_CorePV",
+            "I0_wo_MultiLayer_Avg",
+            "I1_wo_M1_MidFusion",
+            "I2_wo_M2_SR_Gating",
+            "I3a_wo_CrossScale_Coh",
+            "I3b_wo_Proto_Asym",
+            "I3c_Undirected_Grad",
+            "I4a_wo_Color_Res_Rcol",
+            "I4b_wo_Sem_Res_Rsem",
+            "I5_wo_Block_TopoFB",
+        ],
+    )
     _fmt_table(
         f"TABLE 3: SAME-INPUT BOUNDARY REFINEMENT BENCHMARK (P_res & P_coarse; CRF={crf_lbl})",
-        t3_rows,
+        [
+            "S5_M2_GIIR",
+            "P1_Morphology",
+            "P2_GuidedFilter",
+            "P3_CRF_or_Bilateral",
+            "P4_GrabCut",
+            "S6_M3A_Aff",
+            "P6_PBDC_On_Pres",
+            "S7_Full_CorePV",
+            "P8_M3A_GuidedFilter",
+            "P9_M3A_CRF_or_Bilateral",
+            "P10_M3A_LegacyDeformGrad",
+        ],
         extra_ms=summary.get("timing_ms", {}).get("postproc_mean_ms"),
     )
 
@@ -292,23 +284,25 @@ def run_step2_pv08_ablation(
     source_dir: Path,
     feat_cache_dir: Path,
     output_dir: Path,
+    tier: str = INTERNAL_ABLATION_TIER,
     episodes_per_k: int = 5,
     n_boot: int = 10000,
     device: str = "cuda",
     num_workers: int | None = None,
 ) -> dict[str, Any]:
+    """Step 2: Run full internal ablation (Tables 1-3 + timing + Fig. 1-4/7 assets) on `PV08_Ground`."""
     t0 = time.perf_counter()
     output_dir.mkdir(parents=True, exist_ok=True)
     workers = num_workers if num_workers is not None else min(4, max(1, os.cpu_count() or 1))
     run_device = device if (device == "cuda" and torch.cuda.is_available()) else "cpu"
 
     root = resolve_essd_root(essd_root)
-    pv08_root = root / "PV08"
+    sub_root = tier_subset_root(root, tier)
     if split_lock_json is not None and split_lock_json.is_file():
         sp = read_json(split_lock_json)
     else:
-        sp = build_full_split_lock("PV08", pv08_root, episodes_per_k=episodes_per_k, k_values=(1, 3, 5))
-    write_json(output_dir / "pv08_full_split_lock.json", sp)
+        sp = build_tier_split_lock(tier, root, episodes_per_k=episodes_per_k, k_values=(1, 3, 5))
+    write_json(output_dir / f"{tier.lower()}_split_lock.json", sp)
 
     _, crf_label = probe_pydensecrf()
     ep_by_k: dict[int, list[dict[str, Any]]] = defaultdict(list)
@@ -319,27 +313,22 @@ def run_step2_pv08_ablation(
 
     rec_by_id = {r["id"]: r for r in sp["records"]}
     query_recs_raw = [r for r in sp["records"] if r["partition"] == "query_set"]
-    pure_neg_raw = list(sp.get("pure_negative_records", []))
     unique_sup_ids = sorted({sid for eps in ep_by_k.values() for ep in eps for sid in ep["support_ids"]})
-    used_recs = [rec_by_id[rid] for rid in unique_sup_ids] + query_recs_raw + pure_neg_raw
+    used_recs = [rec_by_id[rid] for rid in unique_sup_ids] + query_recs_raw
     all_ids = [r["id"] for r in used_recs]
     query_ids = [r["id"] for r in query_recs_raw]
-    neg_ids = [r["id"] for r in pure_neg_raw]
-    eval_ids = query_ids + neg_ids
 
     # 1. Extract unified 4-layer features (+ single-layer keys for I0 in same forward pass!)
     rgb_512_by_id, mask_512_by_id, backbone_timing = extract_dinov3_4layer_to_dir(
         used_recs,
-        subset_root=pv08_root,
+        subset_root=sub_root,
         feat_dir=feat_cache_dir,
         source_dir=source_dir,
         device=run_device,
         also_save_single_layer=True,
     )
     query_records = [{**r, "mask": mask_512_by_id[r["id"]]} for r in query_recs_raw]
-    neg_records = [{**r, "mask": mask_512_by_id[r["id"]]} for r in pure_neg_raw]
 
-    # 2. Build 4-layer pairwise top-3 caches + single-layer caches for I0
     caches_4l = {
         k: build_pairwise_topk_cache_streaming(
             feat_cache_dir, k, mask_512_by_id, all_ids, unique_sup_ids, grid_hw=ghw, core_purity=0.85, top_m=3, device=run_device
@@ -380,18 +369,20 @@ def run_step2_pv08_ablation(
 
     pipelines = build_table1_pipelines()
     pbdc_specs = build_pbdc_ablation_specs()
+    full_only_spec = [("Full", PBDCUnifiedConfig(enabled=True))]
     deform_cfg = DeformableBoundaryConfig.from_json(deform_config_json, mode="deformable_grad")
 
     use_fork = (workers > 1) and (sys.platform != "win32") and ("fork" in multiprocessing.get_all_start_methods())
-    global _FW_RGB_BY_ID, _FW_K_SHOTS, _FW_ALLOW_OUT, _FW_P_FLOOR, _FW_DEFORM_CFG, _FW_PBDC_SPECS
+    global _FW_RGB_BY_ID
     _FW_RGB_BY_ID = rgb_512_by_id
-    _FW_DEFORM_CFG = deform_cfg
 
     all_methods = (
-        list(pipelines.keys())
+        [k for k in pipelines if k not in ("I1_wo_M1_MidFusion", "I2_wo_M2_SR_Gating")]
         + [p[0] for p in pbdc_specs]
         + [
             "I0_wo_MultiLayer_Avg",
+            "I1_wo_M1_MidFusion",
+            "I2_wo_M2_SR_Gating",
             "P1_Morphology",
             "P2_GuidedFilter",
             "P3_CRF_or_Bilateral",
@@ -411,12 +402,9 @@ def run_step2_pv08_ablation(
         t_k = time.perf_counter()
         eps = ep_by_k[k]
         ep_evals: dict[str, list[dict[str, Any]]] = {m: [] for m in all_methods}
-        _FW_K_SHOTS = k
 
         for ep_i, ep in enumerate(eps, 1):
             sup_ids = ep["support_ids"]
-
-            # 1. Run S0..S6, I1, I2 pipelines
             p_res_map: dict[str, np.ndarray] = {}
             p_s6: dict[str, np.ndarray] = {}
             m_s6: dict[str, np.ndarray] = {}
@@ -430,17 +418,15 @@ def run_step2_pv08_ablation(
                 if run_device == "cuda":
                     torch.cuda.synchronize()
                 tp0 = time.perf_counter()
-                out = pipe.run_episode(caches_4l, tokens_4l, mask_512_by_id, aff_map_4l, sup_ids, eval_ids)
+                out = pipe.run_episode(caches_4l, tokens_4l, mask_512_by_id, aff_map_4l, sup_ids, query_ids)
                 if run_device == "cuda":
                     torch.cuda.synchronize()
-                mod_time_acc[pname].append((time.perf_counter() - tp0) * 1000.0 / max(1, len(eval_ids)))
+                mod_time_acc[pname].append((time.perf_counter() - tp0) * 1000.0 / max(1, len(query_ids)))
 
                 p_out, _ = out.to_legacy_outputs()
                 m_out = out.coarse_masks_512()
                 if pname not in ("I1_wo_M1_MidFusion", "I2_wo_M2_SR_Gating"):
-                    ep_evals[pname].append(
-                        evaluate_episode_unified(query_records, m_out, p_out, pure_neg_records=neg_records)
-                    )
+                    ep_evals[pname].append(evaluate_episode_unified(query_records, m_out, p_out))
                 if pname == "S5_M2_GIIR":
                     p_res_map = p_out
                 elif pname == "S6_M3A_Aff":
@@ -452,12 +438,10 @@ def run_step2_pv08_ablation(
                 if k == 5 and ep_i == 1 and pname in ("S0_B0_32_Base", "S4_SupportCalib_M1", "S5_M2_GIIR", "S6_M3A_Aff"):
                     vis_stage_masks[pname] = m_out
 
-            # 2. Run I0 (single-layer S6 -> PBDC)
-            out_s1 = pipelines["S6_M3A_Aff"].run_episode(caches_s1, tokens_s1, mask_512_by_id, aff_map_s1, sup_ids, eval_ids)
+            out_s1 = pipelines["S6_M3A_Aff"].run_episode(caches_s1, tokens_s1, mask_512_by_id, aff_map_s1, sup_ids, query_ids)
             p_s1, _ = out_s1.to_legacy_outputs()
             m_s1 = out_s1.coarse_masks_512()
 
-            # 3. Support LOO calibration for Legacy DeformGrad baseline (P10)
             loo_probs = None
             if k >= 2:
                 loo_probs = {}
@@ -466,12 +450,8 @@ def run_step2_pv08_ablation(
                     o_l = pipelines["S6_M3A_Aff"].run_episode(caches_4l, tokens_4l, mask_512_by_id, aff_map_4l, rem, [sid])
                     loo_probs[sid] = o_l.boundary_by_id[sid].p_coarse
             allow_out, p_floor = calibrate_deform_p_floor_loo(sup_ids, mask_512_by_id, loo_probs)
-            _FW_ALLOW_OUT = allow_out
-            _FW_P_FLOOR = p_floor
 
-            # 4. Run PBDC full + I3a/I3b/I3c/I4a/I4b/I5 on S6 in parallel
-            _FW_PBDC_SPECS = pbdc_specs
-            tasks_s6 = [(qid, m_s6[qid], p_s6[qid].astype(np.float16)) for qid in eval_ids]
+            tasks_s6 = [(qid, m_s6[qid], p_s6[qid].astype(np.float16), pbdc_specs, k) for qid in query_ids]
             pbdc_masks: dict[str, dict[str, np.ndarray]] = {n: {} for n, _ in pbdc_specs}
             if use_fork:
                 ctx = multiprocessing.get_context("fork")
@@ -488,18 +468,14 @@ def run_step2_pv08_ablation(
                         pp_time_acc[rname].append(td[rname])
 
             for rname, _ in pbdc_specs:
-                ep_evals[rname].append(
-                    evaluate_episode_unified(query_records, pbdc_masks[rname], p_s6, pure_neg_records=neg_records)
-                )
+                ep_evals[rname].append(evaluate_episode_unified(query_records, pbdc_masks[rname], p_s6))
 
-            # 5. Run Full PBDC on I0, I1, I2 so Table 2 compares Full CorePV vs LOO end-to-end!
-            _FW_PBDC_SPECS = [("Full", PBDCUnifiedConfig(enabled=True))]
             for loo_name, m_up, p_up in (
                 ("I0_wo_MultiLayer_Avg", m_s1, p_s1),
                 ("I1_wo_M1_MidFusion", m_i1, p_i1),
                 ("I2_wo_M2_SR_Gating", m_i2, p_i2),
             ):
-                t_loo = [(qid, m_up[qid], p_up[qid].astype(np.float16)) for qid in eval_ids]
+                t_loo = [(qid, m_up[qid], p_up[qid].astype(np.float16), full_only_spec, k) for qid in query_ids]
                 m_loo_ref: dict[str, np.ndarray] = {}
                 if use_fork:
                     ctx = multiprocessing.get_context("fork")
@@ -510,12 +486,12 @@ def run_step2_pv08_ablation(
                     for task in t_loo:
                         qid, md, _ = _pbdc_batch_worker(task)
                         m_loo_ref[qid] = md["Full"]
-                ep_evals[loo_name].append(
-                    evaluate_episode_unified(query_records, m_loo_ref, p_up, pure_neg_records=neg_records)
-                )
+                ep_evals[loo_name].append(evaluate_episode_unified(query_records, m_loo_ref, p_up))
 
-            # 6. Run Table 3 same-input post-processing baselines (on P_res and P_coarse)
-            tasks_pp = [(qid, p_res_map[qid].astype(np.float16), p_s6[qid].astype(np.float16)) for qid in eval_ids]
+            tasks_pp = [
+                (qid, p_res_map[qid].astype(np.float16), p_s6[qid].astype(np.float16), k, allow_out, p_floor, deform_cfg)
+                for qid in query_ids
+            ]
             pp_names = [
                 "P1_Morphology",
                 "P2_GuidedFilter",
@@ -543,11 +519,8 @@ def run_step2_pv08_ablation(
 
             for pname in pp_names:
                 p_ref = p_res_map if pname.startswith(("P1_", "P2_", "P3_", "P4_", "P6_")) else p_s6
-                ep_evals[pname].append(
-                    evaluate_episode_unified(query_records, pp_masks[pname], p_ref, pure_neg_records=neg_records)
-                )
+                ep_evals[pname].append(evaluate_episode_unified(query_records, pp_masks[pname], p_ref))
 
-            # Save Fig. 1, Fig. 2, Fig. 3, Fig. 4 raw visual assets once (K=5, Ep 1)
             if k == 5 and ep_i == 1 and not fig_assets_saved:
                 assets_dir = output_dir / "fig_assets"
                 assets_dir.mkdir(parents=True, exist_ok=True)
@@ -574,7 +547,6 @@ def run_step2_pv08_ablation(
                         m_grabcut=pp_masks["P4_GrabCut"][pid].astype(np.uint8),
                         m_deform=pp_masks["P10_M3A_LegacyDeformGrad"][pid].astype(np.uint8),
                     )
-                # Export Fig. 2 normal profile demo
                 for pid in pick_ids:
                     prof = extract_normal_profile_demo(m_s6[pid], rgb_512_by_id[pid], p_s6[pid])
                     if prof is not None:
@@ -582,14 +554,12 @@ def run_step2_pv08_ablation(
                         break
                 fig_assets_saved = True
 
-            print(f"[Step 2 PV08 K={k}] Ep {ep_i}/{len(eps)} done ({(time.perf_counter()-t_k)/60:.1f}m)", flush=True)
+            print(f"[Step 2 {tier} K={k}] Ep {ep_i}/{len(eps)} done ({(time.perf_counter()-t_k)/60:.1f}m)", flush=True)
 
         for mname in all_methods:
             methods_res[mname][str(k)] = aggregate_episodes_unified(ep_evals[mname], expected_episodes=len(eps))
 
-    # 7. Paired Site Bootstrap (10,000 resamples) for all key attributions
     comp_pairs = [
-        # Table 1 single-factor steps
         ("S1_vs_S0_DualScale", "S1_DualScale_64", "S0_B0_32_Base"),
         ("S2_vs_S1_MidFusion", "S2_MidFusion", "S1_DualScale_64"),
         ("S3_vs_S2_CoreBank", "S3_CoreBank", "S2_MidFusion"),
@@ -599,7 +569,6 @@ def run_step2_pv08_ablation(
         ("S6_vs_S5_M3A_Aff", "S6_M3A_Aff", "S5_M2_GIIR"),
         ("S7_vs_S6_M3B_PBDC", "S7_Full_CorePV", "S6_M3A_Aff"),
         ("S7_vs_S0_TotalGain", "S7_Full_CorePV", "S0_B0_32_Base"),
-        # Table 2 LOO (Full vs Ablated, positive = mechanism helps)
         ("S7_vs_I0_wo_MultiLayer", "S7_Full_CorePV", "I0_wo_MultiLayer_Avg"),
         ("S7_vs_I1_wo_MidFusion", "S7_Full_CorePV", "I1_wo_M1_MidFusion"),
         ("S7_vs_I2_wo_SR_Gating", "S7_Full_CorePV", "I2_wo_M2_SR_Gating"),
@@ -609,7 +578,6 @@ def run_step2_pv08_ablation(
         ("S7_vs_I4a_wo_Rcol", "S7_Full_CorePV", "I4a_wo_Color_Res_Rcol"),
         ("S7_vs_I4b_wo_Rsem", "S7_Full_CorePV", "I4b_wo_Sem_Res_Rsem"),
         ("S7_vs_I5_wo_BlockTopoFB", "S7_Full_CorePV", "I5_wo_Block_TopoFB"),
-        # Table 3 Same-input post-processing comparisons
         ("S7_vs_P1_Morphology", "S7_Full_CorePV", "P1_Morphology"),
         ("S7_vs_P2_GuidedFilter", "S7_Full_CorePV", "P2_GuidedFilter"),
         ("S7_vs_P3_CRF_or_Bilateral", "S7_Full_CorePV", "P3_CRF_or_Bilateral"),
@@ -627,15 +595,16 @@ def run_step2_pv08_ablation(
     }
 
     summary = {
-        "schema": "tgrs-unified-step2-pv08-ablation-v2",
+        "schema": "tgrs-unified-step2-pv08-ground-ablation-v3",
         "elapsed_sec": float(time.perf_counter() - t0),
         "meta": {
-            "subset": "PV08",
+            "tier": tier,
+            "subset": sp["subset"],
             "support_sites": sp["support_sites"],
             "support_images": sp["support_images"],
             "query_sites": sp["query_sites"],
             "query_images": sp["query_images"],
-            "empty_mask_images": sp["empty_mask_images"],
+            "excluded_empty_gt_images": sp["excluded_empty_gt_images"],
             "min_dist_km": sp["min_dist_km"],
             "episodes_per_k": episodes_per_k,
             "n_boot": n_boot,
@@ -657,12 +626,12 @@ def run_step2_pv08_ablation(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Step 2: Complete PV08 (0.8m) Unified Internal Ablation (Table 1-3).")
+    parser = argparse.ArgumentParser(description="Step 2: PV08_Ground (0.8m) Unified Internal Ablation (Table 1-3).")
     parser.add_argument("--essd-root", type=Path, default=None)
     parser.add_argument("--split-lock-json", type=Path, default=None)
     parser.add_argument("--deform-config-json", type=Path, default=REPO_ROOT / "configs" / "three_module_exp_m3_deformgrad.json")
     parser.add_argument("--source-dir", type=Path, default=Path("/tmp/dinov3_src"))
-    parser.add_argument("--feat-cache-dir", type=Path, default=Path("/tmp/pv08_4layer_feats"))
+    parser.add_argument("--feat-cache-dir", type=Path, default=Path("/tmp/pv08_ground_4layer_feats"))
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/step2_pv08_ablation"))
     parser.add_argument("--episodes-per-k", type=int, default=5)
     parser.add_argument("--n-boot", type=int, default=10000)

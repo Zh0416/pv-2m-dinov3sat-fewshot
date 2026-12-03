@@ -26,7 +26,12 @@ from pvfs.fast_bank import compute_dino_affinity_weights
 from pvfs.io import read_json, write_json
 from pvfs.modules import ThreeModulePipeline, get_b0_32_config, get_clean_core_config
 from pvfs.pv663_eval import LazyDiskTokenMap, build_pairwise_topk_cache_streaming
-from tgrs_unified_suite.core.dataset_audit import build_full_split_lock, resolve_essd_root
+from tgrs_unified_suite.core.dataset_audit import (
+    TIER_SPECS,
+    build_tier_split_lock,
+    resolve_essd_root,
+    tier_subset_root,
+)
 from tgrs_unified_suite.core.features_4layer import extract_dinov3_4layer_to_dir
 from tgrs_unified_suite.core.metrics_unified import (
     aggregate_episodes_unified,
@@ -39,28 +44,26 @@ from tgrs_unified_suite.core.pbdc_ablation import (
     refine_mask_pbdc_unified,
 )
 
-# Shared fork worker state for parallel PBDC
+# Read-only RGB map for fork workers; PBDC config and k_shots are passed EXPLICITLY in task tuples!
 _FW_RGB_BY_ID: dict[str, np.ndarray] = {}
-_FW_K_SHOTS: int = 5
-_FW_PBDC_CFG: PBDCUnifiedConfig = PBDCUnifiedConfig(enabled=True)
 
 
-def _pbdc_worker(args: tuple[str, np.ndarray, np.ndarray]) -> tuple[str, np.ndarray, float]:
-    qid, m0, p0_f16 = args
+def _pbdc_worker(args: tuple[str, np.ndarray, np.ndarray, int, PBDCUnifiedConfig]) -> tuple[str, np.ndarray, float]:
+    qid, m0, p0_f16, k_shots, pbdc_cfg = args
     t0 = time.perf_counter()
-    out = refine_mask_pbdc_unified(m0, _FW_RGB_BY_ID[qid], p0_f16.astype(np.float32), k_shots=_FW_K_SHOTS, cfg=_FW_PBDC_CFG)
+    out = refine_mask_pbdc_unified(m0, _FW_RGB_BY_ID[qid], p0_f16.astype(np.float32), k_shots=k_shots, cfg=pbdc_cfg)
     return qid, out["mask"], (time.perf_counter() - t0) * 1000.0
 
 
 def format_external_report(summary: dict[str, Any]) -> str:
     meta = summary["meta"]
-    subset = meta["subset"]
+    tier = meta["tier"]
     batch = meta["batch"]
     lines = [
-        f"=== {subset} ({meta['resolution_m']}m {meta['platform']}) UNIFIED EXTERNAL COMPARISON [batch={batch}] ===",
+        f"=== {tier} ({meta['resolution_m']}m {meta['platform']}) UNIFIED EXTERNAL COMPARISON [batch={batch}] ===",
         f"Split: {meta['support_sites']} sup sites ({meta['support_images']} imgs) / "
-        f"{meta['query_sites']} qry sites ({meta['query_images']} pos imgs, {meta['empty_mask_images']} pure-neg imgs) | "
-        f"min_dist={meta['min_dist_km']:.2f} km | max_per_site_cap=NONE",
+        f"{meta['query_sites']} qry sites ({meta['query_images']} imgs) | "
+        f"excluded_empty_gt={meta['excluded_empty_gt_images']} | min_dist={meta['min_dist_km']:.2f} km | cap=NONE",
         f"Protocol: {meta['episodes_per_k']} Episodes/K | Site-Level Macro | Paired Site Bootstrap ({meta['n_boot']} resamples)",
         f"Elapsed: {summary['elapsed_sec']/60:.1f} min",
     ]
@@ -77,7 +80,6 @@ def format_external_report(summary: dict[str, Any]) -> str:
                 f"Rec={m['recall']:.4f} Prec={m['precision']:.4f} Sm<5R={m['small_lt5pct_recall']:.4f}"
             )
 
-    # K=5 Per-scene breakdown
     if "5" in next(iter(summary["methods"].values()), {}):
         first_m = summary["method_order"][0]
         scenes = sorted(summary["methods"][first_m]["5"]["scenes"].keys())
@@ -111,9 +113,9 @@ def format_external_report(summary: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def run_external_subset(
+def run_external_tier(
     *,
-    subset: str,
+    tier: str,
     batch: str = "all",  # "all" | "batch1" (training-free + light ablation) | "batch2" (finetune)
     essd_root: Path | None,
     split_lock_json: Path | None,
@@ -127,8 +129,10 @@ def run_external_subset(
     device: str = "cuda",
     num_workers: int | None = None,
 ) -> dict[str, Any]:
-    """Run unified 4-layer external comparison (+ S0/S4/S5/S7 cross-resolution lightweight ablation)."""
-    assert subset in ("PV01", "PV03", "PV08"), f"Unsupported subset: {subset}"
+    """Run unified 4-layer external comparison on one of the 4 ESSD tiers:
+    `PV01_Rooftop`, `PV03_Ground`, `PV03_Rooftop`, or `PV08_Ground`.
+    """
+    assert tier in TIER_SPECS, f"Unsupported tier: {tier}; choose from {tuple(TIER_SPECS)}"
     assert batch in ("all", "batch1", "batch2"), f"Unsupported batch: {batch}"
     t0 = time.perf_counter()
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -136,12 +140,12 @@ def run_external_subset(
     run_device = device if (device == "cuda" and torch.cuda.is_available()) else "cpu"
 
     root = resolve_essd_root(essd_root)
-    sub_root = root / subset
+    sub_root = tier_subset_root(root, tier)
     if split_lock_json is not None and split_lock_json.is_file():
         sp = read_json(split_lock_json)
     else:
-        sp = build_full_split_lock(subset, sub_root, episodes_per_k=episodes_per_k, k_values=(1, 3, 5))
-    write_json(output_dir / f"{subset.lower()}_full_split_lock.json", sp)
+        sp = build_tier_split_lock(tier, root, episodes_per_k=episodes_per_k, k_values=(1, 3, 5))
+    write_json(output_dir / f"{tier.lower()}_split_lock.json", sp)
 
     ep_by_k: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for ep in sp["episodes"]:
@@ -151,14 +155,11 @@ def run_external_subset(
 
     rec_by_id = {r["id"]: r for r in sp["records"]}
     query_recs_raw = [r for r in sp["records"] if r["partition"] == "query_set"]
-    pure_neg_raw = list(sp.get("pure_negative_records", []))
     unique_sup_ids = sorted({sid for eps in ep_by_k.values() for ep in eps for sid in ep["support_ids"]})
-    used_recs = [rec_by_id[rid] for rid in unique_sup_ids] + query_recs_raw + pure_neg_raw
+    used_recs = [rec_by_id[rid] for rid in unique_sup_ids] + query_recs_raw
     all_ids = [r["id"] for r in used_recs]
     query_ids = [r["id"] for r in query_recs_raw]
-    eval_ids = query_ids + [r["id"] for r in pure_neg_raw]
 
-    # 1. Unified 4-layer DINOv3-SAT extraction (native 1024px for PV03/PV08!)
     rgb_512_by_id, mask_512_by_id, dino_timing = extract_dinov3_4layer_to_dir(
         used_recs,
         subset_root=sub_root,
@@ -168,7 +169,6 @@ def run_external_subset(
         also_save_single_layer=False,
     )
     query_records = [{**r, "mask": mask_512_by_id[r["id"]]} for r in query_recs_raw]
-    neg_records = [{**r, "mask": mask_512_by_id[r["id"]]} for r in pure_neg_raw]
 
     tokens_by_key = {
         k: LazyDiskTokenMap(dino_feat_dir, k, run_device, preload_ids=unique_sup_ids)
@@ -192,7 +192,7 @@ def run_external_subset(
         core_cfg = get_clean_core_config()
         aff_cpu = {
             rid: compute_dino_affinity_weights(tokens_by_key["deep_64"][rid], tau=core_cfg.aff_tau).half().cpu()
-            for rid in eval_ids
+            for rid in query_ids
         }
 
         class _LazyAff:
@@ -208,6 +208,7 @@ def run_external_subset(
         sam_embeds = LazySamEmbedMap(sam_embed_dir, device=run_device, preload_ids=unique_sup_ids)
 
     core_cfg = get_clean_core_config()
+    pbdc_full_cfg = PBDCUnifiedConfig(enabled=True)
     pipe_a0 = ThreeModulePipeline(get_b0_32_config(), refiner_cfg=None)
     pipe_s4 = ThreeModulePipeline(replace(core_cfg, name="S4_SCMM", use_self_rescue=False, use_affinity=False), refiner_cfg=None)
     pipe_s5 = ThreeModulePipeline(replace(core_cfg, name="S5_GIIR", use_self_rescue=True, use_affinity=False), refiner_cfg=None)
@@ -237,7 +238,7 @@ def run_external_subset(
         ]
 
     use_fork = (workers > 1) and (sys.platform != "win32") and ("fork" in multiprocessing.get_all_start_methods())
-    global _FW_RGB_BY_ID, _FW_K_SHOTS
+    global _FW_RGB_BY_ID
     _FW_RGB_BY_ID = rgb_512_by_id
 
     methods_res: dict[str, dict[str, Any]] = defaultdict(dict)
@@ -248,7 +249,6 @@ def run_external_subset(
         t_k = time.perf_counter()
         eps = ep_by_k[k]
         ep_evals: dict[str, list[dict[str, Any]]] = {m: [] for m in method_order}
-        _FW_K_SHOTS = k
 
         for ep_idx, ep in enumerate(eps, 1):
             sup_ids = ep["support_ids"]
@@ -256,55 +256,51 @@ def run_external_subset(
             vis_masks: dict[str, dict[str, np.ndarray]] = {}
 
             if run_tf:
-                # A0, S4, S5, S6 + PBDC (CorePV)
                 for pname, pipe in (
                     ("A0_B0_32_Ref", pipe_a0),
                     ("S4_SCMM_M1", pipe_s4),
                     ("S5_GIIR_M1M2", pipe_s5),
                 ):
-                    out = pipe.run_episode(caches, tokens_by_key, mask_512_by_id, aff_map, sup_ids, eval_ids)
+                    out = pipe.run_episode(caches, tokens_by_key, mask_512_by_id, aff_map, sup_ids, query_ids)
                     p_o, _ = out.to_legacy_outputs()
                     m_o = out.coarse_masks_512()
-                    ep_evals[pname].append(evaluate_episode_unified(query_records, m_o, p_o, pure_neg_records=neg_records))
+                    ep_evals[pname].append(evaluate_episode_unified(query_records, m_o, p_o))
                     if k == 5 and ep_idx == 1 and pname == "A0_B0_32_Ref":
                         vis_masks["A0"] = m_o
 
-                # PerSAM-F
                 assert persam_runner is not None and sam_embeds is not None
                 ts0 = time.perf_counter()
                 ps_st = persam_runner.fit_episode(sam_embeds, mask_512_by_id, sup_ids)
                 eff_acc["PerSAM_F_SAM_ViTL"]["adapt_s"].append(time.perf_counter() - ts0)
                 ti0 = time.perf_counter()
                 m_ps, p_ps = {}, {}
-                for qid in eval_ids:
+                for qid in query_ids:
                     m_ps[qid], p_ps[qid], _ = persam_runner.infer_query(sam_embeds[qid], ps_st)
-                eff_acc["PerSAM_F_SAM_ViTL"]["infer_ms"].append((time.perf_counter() - ti0) * 1000.0 / max(1, len(eval_ids)))
-                ep_evals["PerSAM_F_SAM_ViTL"].append(evaluate_episode_unified(query_records, m_ps, p_ps, pure_neg_records=neg_records))
+                eff_acc["PerSAM_F_SAM_ViTL"]["infer_ms"].append((time.perf_counter() - ti0) * 1000.0 / max(1, len(query_ids)))
+                ep_evals["PerSAM_F_SAM_ViTL"].append(evaluate_episode_unified(query_records, m_ps, p_ps))
                 if k == 5 and ep_idx == 1:
                     vis_masks["PerSAM_F"] = m_ps
 
-                # Matcher (DINOv3-SAT + SAM)
                 assert matcher_runner is not None
                 ts0 = time.perf_counter()
                 mt_st = matcher_runner.fit_episode(tokens_by_key["deep_64"], mask_512_by_id, sup_ids)
                 eff_acc["Matcher_DINOv3SAT_SAM_ViTL"]["adapt_s"].append(time.perf_counter() - ts0)
                 ti0 = time.perf_counter()
                 m_mt, p_mt = {}, {}
-                for qid in eval_ids:
+                for qid in query_ids:
                     m_mt[qid], p_mt[qid], _ = matcher_runner.infer_query(tokens_by_key["deep_64"][qid], sam_embeds[qid], mt_st)
-                eff_acc["Matcher_DINOv3SAT_SAM_ViTL"]["infer_ms"].append((time.perf_counter() - ti0) * 1000.0 / max(1, len(eval_ids)))
-                ep_evals["Matcher_DINOv3SAT_SAM_ViTL"].append(evaluate_episode_unified(query_records, m_mt, p_mt, pure_neg_records=neg_records))
+                eff_acc["Matcher_DINOv3SAT_SAM_ViTL"]["infer_ms"].append((time.perf_counter() - ti0) * 1000.0 / max(1, len(query_ids)))
+                ep_evals["Matcher_DINOv3SAT_SAM_ViTL"].append(evaluate_episode_unified(query_records, m_mt, p_mt))
                 if k == 5 and ep_idx == 1:
                     vis_masks["Matcher"] = m_mt
 
-                # CorePV Full (S6 + PBDC)
                 ti0 = time.perf_counter()
-                out_s6 = pipe_s6.run_episode(caches, tokens_by_key, mask_512_by_id, aff_map, sup_ids, eval_ids)
+                out_s6 = pipe_s6.run_episode(caches, tokens_by_key, mask_512_by_id, aff_map, sup_ids, query_ids)
                 p_s6, _ = out_s6.to_legacy_outputs()
                 m_s6 = out_s6.coarse_masks_512()
-                eff_acc["CorePV_Full_S7"]["m1_m3a_ms"].append((time.perf_counter() - ti0) * 1000.0 / max(1, len(eval_ids)))
+                eff_acc["CorePV_Full_S7"]["m1_m3a_ms"].append((time.perf_counter() - ti0) * 1000.0 / max(1, len(query_ids)))
 
-                tasks = [(qid, m_s6[qid], p_s6[qid].astype(np.float16)) for qid in eval_ids]
+                tasks = [(qid, m_s6[qid], p_s6[qid].astype(np.float16), k, pbdc_full_cfg) for qid in query_ids]
                 m_ours: dict[str, np.ndarray] = {}
                 tpbdc0 = time.perf_counter()
                 if use_fork:
@@ -316,12 +312,11 @@ def run_external_subset(
                     for task in tasks:
                         qid, m_ref, _ = _pbdc_worker(task)
                         m_ours[qid] = m_ref
-                eff_acc["CorePV_Full_S7"]["pbdc_wall_ms"].append((time.perf_counter() - tpbdc0) * 1000.0 / max(1, len(eval_ids)))
-                ep_evals["CorePV_Full_S7"].append(evaluate_episode_unified(query_records, m_ours, p_s6, pure_neg_records=neg_records))
+                eff_acc["CorePV_Full_S7"]["pbdc_wall_ms"].append((time.perf_counter() - tpbdc0) * 1000.0 / max(1, len(query_ids)))
+                ep_evals["CorePV_Full_S7"].append(evaluate_episode_unified(query_records, m_ours, p_s6))
                 if k == 5 and ep_idx == 1:
                     vis_masks["CorePV"] = m_ours
-                    if subset == "PV01":
-                        # Export PV01 0.1m seam normal profile for Fig. 2
+                    if tier == "PV01_Rooftop":
                         for qid in query_ids[:10]:
                             prof = extract_normal_profile_demo(m_s6[qid], rgb_512_by_id[qid], p_s6[qid])
                             if prof is not None:
@@ -329,7 +324,6 @@ def run_external_subset(
                                 break
 
             if run_ft:
-                # DINOv3-SAT + ConvHead FT
                 assert dino_ft is not None and unet_ft is not None and segf_ft is not None
                 if run_device == "cuda":
                     torch.cuda.reset_peak_memory_stats()
@@ -337,67 +331,64 @@ def run_external_subset(
                 head = dino_ft.fit_episode(tokens_by_key, mask_512_by_id, sup_ids, ep_seed_offset=seed_off)
                 eff_acc["DINOv3SAT_ConvHead_FT"]["train_s"].append(time.perf_counter() - ts0)
                 ti0 = time.perf_counter()
-                m_df, p_df, _ = dino_ft.infer_queries(head, tokens_by_key, eval_ids)
-                eff_acc["DINOv3SAT_ConvHead_FT"]["infer_ms"].append((time.perf_counter() - ti0) * 1000.0 / max(1, len(eval_ids)))
-                ep_evals["DINOv3SAT_ConvHead_FT"].append(evaluate_episode_unified(query_records, m_df, p_df, pure_neg_records=neg_records))
+                m_df, p_df, _ = dino_ft.infer_queries(head, tokens_by_key, query_ids)
+                eff_acc["DINOv3SAT_ConvHead_FT"]["infer_ms"].append((time.perf_counter() - ti0) * 1000.0 / max(1, len(query_ids)))
+                ep_evals["DINOv3SAT_ConvHead_FT"].append(evaluate_episode_unified(query_records, m_df, p_df))
                 del head
                 if k == 5 and ep_idx == 1:
                     vis_masks["DINOv3_FT"] = m_df
 
-                # U-Net (ResNet50) FT
                 if run_device == "cuda":
                     torch.cuda.reset_peak_memory_stats()
                 ts0 = time.perf_counter()
                 u_mod = unet_ft.fit_episode(rgb_512_by_id, mask_512_by_id, sup_ids, ep_seed_offset=seed_off)
                 eff_acc["UNet_ResNet50_FT"]["train_s"].append(time.perf_counter() - ts0)
                 ti0 = time.perf_counter()
-                m_un, p_un, _ = unet_ft.infer_queries(u_mod, rgb_512_by_id, eval_ids)
-                eff_acc["UNet_ResNet50_FT"]["infer_ms"].append((time.perf_counter() - ti0) * 1000.0 / max(1, len(eval_ids)))
+                m_un, p_un, _ = unet_ft.infer_queries(u_mod, rgb_512_by_id, query_ids)
+                eff_acc["UNet_ResNet50_FT"]["infer_ms"].append((time.perf_counter() - ti0) * 1000.0 / max(1, len(query_ids)))
                 if run_device == "cuda":
                     eff_acc["UNet_ResNet50_FT"]["peak_vram_mb"].append(torch.cuda.max_memory_allocated() / (1024.0 * 1024.0))
-                ep_evals["UNet_ResNet50_FT"].append(evaluate_episode_unified(query_records, m_un, p_un, pure_neg_records=neg_records))
+                ep_evals["UNet_ResNet50_FT"].append(evaluate_episode_unified(query_records, m_un, p_un))
                 del u_mod
                 if k == 5 and ep_idx == 1:
                     vis_masks["UNet_FT"] = m_un
 
-                # SegFormer (MiT-B2) FT
                 if run_device == "cuda":
                     torch.cuda.reset_peak_memory_stats()
                 ts0 = time.perf_counter()
                 s_mod = segf_ft.fit_episode(rgb_512_by_id, mask_512_by_id, sup_ids, ep_seed_offset=seed_off)
                 eff_acc["SegFormer_MiTB2_FT"]["train_s"].append(time.perf_counter() - ts0)
                 ti0 = time.perf_counter()
-                m_sf, p_sf, _ = segf_ft.infer_queries(s_mod, rgb_512_by_id, eval_ids)
-                eff_acc["SegFormer_MiTB2_FT"]["infer_ms"].append((time.perf_counter() - ti0) * 1000.0 / max(1, len(eval_ids)))
+                m_sf, p_sf, _ = segf_ft.infer_queries(s_mod, rgb_512_by_id, query_ids)
+                eff_acc["SegFormer_MiTB2_FT"]["infer_ms"].append((time.perf_counter() - ti0) * 1000.0 / max(1, len(query_ids)))
                 if run_device == "cuda":
                     eff_acc["SegFormer_MiTB2_FT"]["peak_vram_mb"].append(torch.cuda.max_memory_allocated() / (1024.0 * 1024.0))
-                ep_evals["SegFormer_MiTB2_FT"].append(evaluate_episode_unified(query_records, m_sf, p_sf, pure_neg_records=neg_records))
+                ep_evals["SegFormer_MiTB2_FT"].append(evaluate_episode_unified(query_records, m_sf, p_sf))
                 del s_mod
                 if k == 5 and ep_idx == 1:
                     vis_masks["SegFormer_FT"] = m_sf
 
-            # Save representative Fig. 5 visual assets once (K=5 Ep 1)
             if k == 5 and ep_idx == 1 and not vis_saved:
-                vis_dir = output_dir / f"fig5_assets_{subset.lower()}_{batch}"
+                vis_dir = output_dir / f"fig5_assets_{tier.lower()}_{batch}"
                 vis_dir.mkdir(parents=True, exist_ok=True)
                 by_sc: dict[str, list[dict[str, Any]]] = defaultdict(list)
                 for r in query_recs_raw:
                     by_sc[r["scene_type"]].append(r)
-                picked: list[dict[str, Any]] = []
-                for sc, rows in sorted(by_sc.items()):
-                    rs = sorted(rows, key=lambda x: (x["target_fraction"], x["id"]))
-                    picked.append(rs[len(rs) // 2])
+                picked = [
+                    sorted(rows, key=lambda x: (x["target_fraction"], x["id"]))[len(rows) // 2]
+                    for _, rows in sorted(by_sc.items())
+                ]
                 for r in picked[:4]:
                     pid = r["id"]
                     payload = {"rgb": rgb_512_by_id[pid], "gt": mask_512_by_id[pid].astype(np.uint8)}
                     for mk, mv in vis_masks.items():
                         payload[f"m_{mk}"] = mv[pid].astype(np.uint8)
-                    np.savez_compressed(vis_dir / f"{subset.lower()}_{r['scene_type']}_{pid}.npz", **payload)
+                    np.savez_compressed(vis_dir / f"{tier.lower()}_{r['scene_type']}_{pid}.npz", **payload)
                 vis_saved = True
 
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
-            print(f"[{subset} {batch} K={k}] Ep {ep_idx}/{len(eps)} done ({(time.perf_counter()-t_k)/60:.1f}m)", flush=True)
+            print(f"[{tier} {batch} K={k}] Ep {ep_idx}/{len(eps)} done ({(time.perf_counter()-t_k)/60:.1f}m)", flush=True)
 
         for mname in method_order:
             methods_res[mname][str(k)] = aggregate_episodes_unified(ep_evals[mname], expected_episodes=len(eps))
@@ -420,10 +411,11 @@ def run_external_subset(
     }
 
     summary = {
-        "schema": "tgrs-unified-external-v2",
+        "schema": "tgrs-unified-external-v3",
         "elapsed_sec": float(time.perf_counter() - t0),
         "meta": {
-            "subset": subset,
+            "tier": tier,
+            "subset": sp["subset"],
             "batch": batch,
             "resolution_m": sp["resolution_m"],
             "platform": sp["platform"],
@@ -431,7 +423,7 @@ def run_external_subset(
             "support_images": sp["support_images"],
             "query_sites": sp["query_sites"],
             "query_images": sp["query_images"],
-            "empty_mask_images": sp["empty_mask_images"],
+            "excluded_empty_gt_images": sp["excluded_empty_gt_images"],
             "min_dist_km": sp["min_dist_km"],
             "episodes_per_k": episodes_per_k,
             "n_boot": n_boot,
@@ -441,7 +433,7 @@ def run_external_subset(
         "comparisons": comparisons,
         "efficiency": eff_summary,
     }
-    stem = f"{subset.lower()}_ext_{batch}"
+    stem = f"{tier.lower()}_ext_{batch}"
     write_json(output_dir / f"{stem}_summary.json", summary)
     rep = format_external_report(summary)
     (output_dir / f"{stem}_report.txt").write_text(rep, encoding="utf-8")
@@ -450,8 +442,16 @@ def run_external_subset(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Unified 4-Layer External Comparison Runner (PV01 / PV03 / PV08).")
-    parser.add_argument("--subset", type=str, required=True, choices=("PV01", "PV03", "PV08"))
+    parser = argparse.ArgumentParser(
+        description="Unified 4-Layer External Comparison Runner across the 4 ESSD tiers."
+    )
+    parser.add_argument(
+        "--tier",
+        type=str,
+        required=True,
+        choices=tuple(TIER_SPECS.keys()),
+        help="One of PV01_Rooftop, PV03_Ground, PV03_Rooftop, PV08_Ground",
+    )
     parser.add_argument("--batch", type=str, default="all", choices=("all", "batch1", "batch2"))
     parser.add_argument("--essd-root", type=Path, default=None)
     parser.add_argument("--split-lock-json", type=Path, default=None)
@@ -466,8 +466,8 @@ def main() -> None:
     parser.add_argument("--num-workers", type=int, default=None)
     args = parser.parse_args()
 
-    run_external_subset(
-        subset=args.subset,
+    run_external_tier(
+        tier=args.tier,
         batch=args.batch,
         essd_root=args.essd_root,
         split_lock_json=args.split_lock_json,

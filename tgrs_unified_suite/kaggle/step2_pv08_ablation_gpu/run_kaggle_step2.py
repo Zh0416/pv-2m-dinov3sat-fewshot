@@ -25,7 +25,7 @@ def main() -> None:
         split_lock_json=None,
         deform_config_json=REPO_DIR / "configs" / "three_module_exp_m3_deformgrad.json",
         source_dir=Path("/tmp/dinov3_src"),
-        feat_cache_dir=Path("/tmp/pv08_4layer_feats"),
+        feat_cache_dir=Path("/tmp/pv08_ground_4layer_feats"),
         output_dir=OUT_DIR,
         episodes_per_k=5,
         n_boot=10000,

@@ -8,6 +8,8 @@ import numpy as np
 from pvfs.metrics import evaluate_binary_mask_512
 
 CORE_METRICS = ("dice", "iou", "bf1_1px", "boundary_f1", "recall", "precision")
+SCENE_METRICS = ("dice", "iou", "bf1_1px", "boundary_f1")
+SMALL_TF_THR = 0.05
 
 
 def evaluate_episode_unified(
@@ -17,124 +19,130 @@ def evaluate_episode_unified(
     *,
     pure_neg_records: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Evaluate one episode on positive query records (site-macro) + optional pure-negative split."""
-    per_image: dict[str, dict[str, Any]] = {}
+    """Evaluate one episode on positive query records with strict site-level macro averaging.
+
+    Every metric, including small-target (<5% area) recall, is first averaged inside each
+    geographic site and only then averaged across sites (equal site weight).
+    """
     by_site: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    by_scene: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    small_recalls: list[float] = []
+    per_image: dict[str, dict[str, Any]] = {}
 
     for row in query_records:
         rid = row["id"]
         ev = evaluate_binary_mask_512(row["mask"], pred_masks[rid], pred_probs[rid])
-        ev["site"] = row["site"]
-        ev["scene_type"] = row.get("scene_type", "unknown")
-        ev["target_fraction"] = float(row["target_fraction"])
-        per_image[rid] = ev
-        by_site[row["site"]].append(ev)
-        by_scene[ev["scene_type"]].append(ev)
-        if ev["target_fraction"] < 0.05:
-            small_recalls.append(float(ev["recall"]))
+        rec = {m: float(ev[m]) for m in CORE_METRICS}
+        rec["target_fraction"] = float(row["target_fraction"])
+        rec["scene_type"] = row.get("scene_type", "unknown")
+        per_image[rid] = rec
+        by_site[row["site"]].append(rec)
 
     site_scores: dict[str, dict[str, float]] = {}
+    site_small: dict[str, float] = {}
     for site, rows in sorted(by_site.items()):
         site_scores[site] = {m: float(np.mean([r[m] for r in rows])) for m in CORE_METRICS}
+        small = [r["recall"] for r in rows if r["target_fraction"] < SMALL_TF_THR]
+        if small:
+            site_small[site] = float(np.mean(small))
 
-    macro = {
-        m: float(np.mean([site_scores[s][m] for s in site_scores]))
-        for m in CORE_METRICS
-    }
-    macro["small_lt5pct_recall"] = float(np.mean(small_recalls)) if small_recalls else 0.0
+    macro = {m: float(np.mean([v[m] for v in site_scores.values()])) for m in CORE_METRICS}
+    macro["small_lt5pct_recall"] = float(np.mean(list(site_small.values()))) if site_small else float("nan")
+    macro["n_small_sites"] = len(site_small)
 
-    scene_macro: dict[str, dict[str, float]] = {}
-    for sc, rows in sorted(by_scene.items()):
-        # Site-macro within each scene type
-        sc_sites: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        for r in rows:
-            sc_sites[r["site"]].append(r)
-        scene_macro[sc] = {
-            "count": float(len(rows)),
-            "sites": float(len(sc_sites)),
-            **{
-                m: float(np.mean([np.mean([x[m] for x in sr]) for sr in sc_sites.values()]))
-                for m in ("dice", "iou", "bf1_1px", "boundary_f1")
-            },
+    # Per-scene site-macro (image -> site within scene -> scene mean)
+    scene_sites: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))
+    for row in query_records:
+        scene_sites[per_image[row["id"]]["scene_type"]][row["site"]].append(per_image[row["id"]])
+    scenes: dict[str, dict[str, float]] = {}
+    for sc, sdict in sorted(scene_sites.items()):
+        scenes[sc] = {
+            "count": float(sum(len(v) for v in sdict.values())),
+            "sites": float(len(sdict)),
+            **{m: float(np.mean([np.mean([x[m] for x in rows]) for rows in sdict.values()])) for m in SCENE_METRICS},
         }
 
     neg_eval: dict[str, Any] | None = None
     if pure_neg_records:
-        fp_areas = []
-        fp_flags = []
+        neg_by_site: dict[str, list[float]] = defaultdict(list)
         for nrow in pure_neg_records:
             nrid = nrow["id"]
-            if nrid not in pred_masks:
-                continue
-            pm = np.asarray(pred_masks[nrid], dtype=bool)
-            area = float(pm.mean())
-            fp_areas.append(area)
-            fp_flags.append(1.0 if area >= 0.01 else 0.0)
-        if fp_areas:
+            if nrid in pred_masks:
+                neg_by_site[nrow["site"]].append(float(np.asarray(pred_masks[nrid], dtype=bool).mean()))
+        if neg_by_site:
+            site_fp = [float(np.mean(v)) for v in neg_by_site.values()]
+            site_flag = [float(np.mean([1.0 if a >= 0.01 else 0.0 for a in v])) for v in neg_by_site.values()]
             neg_eval = {
-                "n_neg": len(fp_areas),
-                "mean_fp_area": float(np.mean(fp_areas)),
-                "fp_rate_ge1pct": float(np.mean(fp_flags)),
+                "n_neg_sites": len(neg_by_site),
+                "mean_fp_area": float(np.mean(site_fp)),
+                "fp_rate_ge1pct": float(np.mean(site_flag)),
             }
 
     return {
         "macro": macro,
         "sites": site_scores,
-        "scenes": scene_macro,
-        "images": {rid: {m: per_image[rid][m] for m in CORE_METRICS} for rid in per_image},
+        "sites_small": site_small,
+        "scenes": scenes,
+        "images": per_image,
         "pure_negative": neg_eval,
     }
 
 
 def aggregate_episodes_unified(ep_results: list[dict[str, Any]], *, expected_episodes: int = 5) -> dict[str, Any]:
-    """Aggregate exactly `expected_episodes` (default 5) episodes using strict site-level macro average."""
-    assert len(ep_results) == expected_episodes, (
-        f"Expected {expected_episodes} episodes, got {len(ep_results)}"
-    )
+    """Aggregate exactly `expected_episodes` episodes: per-site mean over episodes, then equal-weight site macro."""
+    assert len(ep_results) == expected_episodes, f"Expected {expected_episodes} episodes, got {len(ep_results)}"
     sites = sorted(ep_results[0]["sites"].keys())
-    agg_sites: dict[str, dict[str, float]] = {}
-    for s in sites:
-        agg_sites[s] = {
-            m: float(np.mean([ep["sites"][s][m] for ep in ep_results]))
-            for m in CORE_METRICS
-        }
+    for ep in ep_results[1:]:
+        assert sorted(ep["sites"].keys()) == sites, "Episodes must share the identical query-site set"
 
-    macro = {
-        m: float(np.mean([agg_sites[s][m] for s in sites]))
-        for m in CORE_METRICS
-    }
-    macro["small_lt5pct_recall"] = float(np.mean([ep["macro"]["small_lt5pct_recall"] for ep in ep_results]))
+    agg_sites = {s: {m: float(np.mean([ep["sites"][s][m] for ep in ep_results])) for m in CORE_METRICS} for s in sites}
+    small_sites = sorted(ep_results[0]["sites_small"].keys())
+    agg_small = {s: float(np.mean([ep["sites_small"][s] for ep in ep_results])) for s in small_sites}
+
+    macro = {m: float(np.mean([agg_sites[s][m] for s in sites])) for m in CORE_METRICS}
+    macro["small_lt5pct_recall"] = float(np.mean(list(agg_small.values()))) if agg_small else float("nan")
+    macro["n_small_sites"] = len(agg_small)
 
     scenes = sorted(ep_results[0]["scenes"].keys())
-    agg_scenes: dict[str, dict[str, float]] = {}
-    for sc in scenes:
-        agg_scenes[sc] = {
+    agg_scenes = {
+        sc: {
             "count": ep_results[0]["scenes"][sc]["count"],
             "sites": ep_results[0]["scenes"][sc]["sites"],
-            **{
-                m: float(np.mean([ep["scenes"][sc][m] for ep in ep_results]))
-                for m in ("dice", "iou", "bf1_1px", "boundary_f1")
-            },
+            **{m: float(np.mean([ep["scenes"][sc][m] for ep in ep_results])) for m in SCENE_METRICS},
         }
-
-    neg_list = [ep["pure_negative"] for ep in ep_results if ep.get("pure_negative") is not None]
-    agg_neg = None
-    if neg_list:
-        agg_neg = {
-            "n_neg": int(neg_list[0]["n_neg"]),
-            "mean_fp_area": float(np.mean([x["mean_fp_area"] for x in neg_list])),
-            "fp_rate_ge1pct": float(np.mean([x["fp_rate_ge1pct"] for x in neg_list])),
+        for sc in scenes
+    }
+    neg_eps = [ep["pure_negative"] for ep in ep_results if ep.get("pure_negative") is not None]
+    agg_neg = (
+        {
+            "n_neg_sites": int(neg_eps[0]["n_neg_sites"]),
+            "mean_fp_area": float(np.mean([x["mean_fp_area"] for x in neg_eps])),
+            "fp_rate_ge1pct": float(np.mean([x["fp_rate_ge1pct"] for x in neg_eps])),
         }
-
+        if neg_eps
+        else None
+    )
     return {
         "n_episodes": len(ep_results),
         "n_sites": len(sites),
         "macro": macro,
         "sites": agg_sites,
+        "sites_small": agg_small,
         "scenes": agg_scenes,
         "pure_negative": agg_neg,
+    }
+
+
+def _paired_bootstrap(diff: np.ndarray, n_boot: int, rng: np.random.Generator) -> dict[str, Any]:
+    n = len(diff)
+    idx = rng.integers(0, n, size=(int(n_boot), n))
+    boot = diff[idx].mean(axis=1)
+    lo, hi = np.percentile(boot, [2.5, 97.5])
+    return {
+        "mean_delta": float(diff.mean()),
+        "ci95": [float(lo), float(hi)],
+        "significant": bool(lo > 0.0 or hi < 0.0),
+        "improved_sites": int(np.sum(diff > 1e-9)),
+        "tied_sites": int(np.sum(np.abs(diff) <= 1e-9)),
+        "total_sites": int(n),
     }
 
 
@@ -145,30 +153,23 @@ def compare_methods_paired_bootstrap(
     n_boot: int = 10000,
     seed: int = 20261203,
 ) -> dict[str, Any]:
-    """Paired site-level bootstrap (default 10,000 resamples) returning mean delta, 95% CI, and win ratio."""
-    sites = sorted(set(cand_agg["sites"].keys()) & set(ref_agg["sites"].keys()))
-    n_s = len(sites)
-    assert n_s > 0, "No shared geographic sites between candidate and reference"
-
+    """Paired site-level bootstrap (default 10,000 resamples): mean delta, 95% CI, and site win counts."""
+    sites = sorted(set(cand_agg["sites"]) & set(ref_agg["sites"]))
+    assert sites, "No shared geographic sites between candidate and reference"
     rng = np.random.default_rng(seed)
-    idx = rng.integers(0, n_s, size=(int(n_boot), n_s))
+    out: dict[str, Any] = {"n_sites": len(sites), "n_boot": int(n_boot)}
+    for m in CORE_METRICS:
+        diff = np.array([cand_agg["sites"][s][m] - ref_agg["sites"][s][m] for s in sites], dtype=np.float64)
+        out[m] = _paired_bootstrap(diff, n_boot, rng)
 
-    out: dict[str, Any] = {"n_sites": n_s, "n_boot": int(n_boot)}
-    for m in ("dice", "iou", "bf1_1px", "boundary_f1", "recall", "precision"):
-        c_vec = np.array([cand_agg["sites"][s][m] for s in sites], dtype=np.float64)
-        r_vec = np.array([ref_agg["sites"][s][m] for s in sites], dtype=np.float64)
-        diff = c_vec - r_vec
-        boot_means = diff[idx].mean(axis=1)
-        ci_lo, ci_hi = np.percentile(boot_means, [2.5, 97.5])
-        out[m] = {
-            "mean_delta": float(diff.mean()),
-            "ci95": [float(ci_lo), float(ci_hi)],
-            "significant": bool(ci_lo > 0.0 or ci_hi < 0.0),
-            "improved_sites": int(np.sum(diff > 1e-9)),
-            "tied_sites": int(np.sum(np.abs(diff) <= 1e-9)),
-            "total_sites": n_s,
-        }
-    out["small_lt5pct_recall_delta"] = float(
-        cand_agg["macro"]["small_lt5pct_recall"] - ref_agg["macro"]["small_lt5pct_recall"]
-    )
+    small_sites = sorted(set(cand_agg.get("sites_small", {})) & set(ref_agg.get("sites_small", {})))
+    if small_sites:
+        diff_s = np.array(
+            [cand_agg["sites_small"][s] - ref_agg["sites_small"][s] for s in small_sites], dtype=np.float64
+        )
+        out["small_lt5pct_recall"] = _paired_bootstrap(diff_s, n_boot, rng)
+        out["small_lt5pct_recall_delta"] = float(diff_s.mean())
+    else:
+        out["small_lt5pct_recall"] = None
+        out["small_lt5pct_recall_delta"] = float("nan")
     return out
