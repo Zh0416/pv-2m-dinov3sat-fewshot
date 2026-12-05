@@ -1,0 +1,722 @@
+{
+  "tier": "PV08_Ground",
+  "seed": 42,
+  "split_lock_sha256": "7dd7712af94b877430da38e4a8fb1a8252ef41b540d0a73a731e30789ed07763",
+  "query_count": 100,
+  "site_count": 100,
+  "small_target_count": 35,
+  "queries": [
+    {
+      "id": "Ground_PV08_348107_1168231",
+      "site": "PV08_Ground_SITE_050",
+      "target_fraction": 0.47431182861328125
+    },
+    {
+      "id": "Ground_PV08_341728_1199121",
+      "site": "PV08_Ground_SITE_070",
+      "target_fraction": 0.057872772216796875
+    },
+    {
+      "id": "Ground_PV08_336630_1186231",
+      "site": "PV08_Ground_SITE_115",
+      "target_fraction": 0.04003143310546875
+    },
+    {
+      "id": "Ground_PV08_322265_1190276",
+      "site": "PV08_Ground_SITE_105",
+      "target_fraction": 0.020046234130859375
+    },
+    {
+      "id": "Ground_PV08_331385_1197288",
+      "site": "PV08_Ground_SITE_036",
+      "target_fraction": 0.7631645202636719
+    },
+    {
+      "id": "Ground_PV08_338249_1204523",
+      "site": "PV08_Ground_SITE_007",
+      "target_fraction": 0.3830909729003906
+    },
+    {
+      "id": "Ground_PV08_340468_1186081",
+      "site": "PV08_Ground_SITE_013",
+      "target_fraction": 0.012233734130859375
+    },
+    {
+      "id": "Ground_PV08_343851_1193151",
+      "site": "PV08_Ground_SITE_144",
+      "target_fraction": 0.04730987548828125
+    },
+    {
+      "id": "Ground_PV08_328210_1186188",
+      "site": "PV08_Ground_SITE_081",
+      "target_fraction": 0.03326416015625
+    },
+    {
+      "id": "Ground_PV08_323039_1197835",
+      "site": "PV08_Ground_SITE_078",
+      "target_fraction": 0.051513671875
+    },
+    {
+      "id": "Ground_PV08_341147_1177192",
+      "site": "PV08_Ground_SITE_094",
+      "target_fraction": 0.1798553466796875
+    },
+    {
+      "id": "Ground_PV08_318897_1204166",
+      "site": "PV08_Ground_SITE_127",
+      "target_fraction": 0.0086517333984375
+    },
+    {
+      "id": "Ground_PV08_339346_1193099",
+      "site": "PV08_Ground_SITE_068",
+      "target_fraction": 0.05188751220703125
+    },
+    {
+      "id": "Ground_PV08_330796_1198343",
+      "site": "PV08_Ground_SITE_083",
+      "target_fraction": 0.086822509765625
+    },
+    {
+      "id": "Ground_PV08_343624_1184515",
+      "site": "PV08_Ground_SITE_096",
+      "target_fraction": 0.013458251953125
+    },
+    {
+      "id": "Ground_PV08_327613_1204556",
+      "site": "PV08_Ground_SITE_109",
+      "target_fraction": 0.027019500732421875
+    },
+    {
+      "id": "Ground_PV08_326283_1195470",
+      "site": "PV08_Ground_SITE_053",
+      "target_fraction": 0.1120452880859375
+    },
+    {
+      "id": "Ground_PV08_342953_1191290",
+      "site": "PV08_Ground_SITE_095",
+      "target_fraction": 0.13040924072265625
+    },
+    {
+      "id": "Ground_PV08_326128_1193726",
+      "site": "PV08_Ground_SITE_132",
+      "target_fraction": 0.17441940307617188
+    },
+    {
+      "id": "Ground_PV08_342290_1191474",
+      "site": "PV08_Ground_SITE_118",
+      "target_fraction": 0.13647842407226562
+    },
+    {
+      "id": "Ground_PV08_333873_1191821",
+      "site": "PV08_Ground_SITE_062",
+      "target_fraction": 0.051849365234375
+    },
+    {
+      "id": "Ground_PV08_332402_1179531",
+      "site": "PV08_Ground_SITE_085",
+      "target_fraction": 0.042510986328125
+    },
+    {
+      "id": "Ground_PV08_321045_1198274",
+      "site": "PV08_Ground_SITE_128",
+      "target_fraction": 0.0068511962890625
+    },
+    {
+      "id": "Ground_PV08_341133_1196725",
+      "site": "PV08_Ground_SITE_093",
+      "target_fraction": 0.08030319213867188
+    },
+    {
+      "id": "Ground_PV08_328951_1199660",
+      "site": "PV08_Ground_SITE_055",
+      "target_fraction": 0.013767242431640625
+    },
+    {
+      "id": "Ground_PV08_340747_1192821",
+      "site": "PV08_Ground_SITE_069",
+      "target_fraction": 0.028789520263671875
+    },
+    {
+      "id": "Ground_PV08_332270_1196670",
+      "site": "PV08_Ground_SITE_136",
+      "target_fraction": 0.10609817504882812
+    },
+    {
+      "id": "Ground_PV08_336185_1196567",
+      "site": "PV08_Ground_SITE_089",
+      "target_fraction": 0.05042266845703125
+    },
+    {
+      "id": "Ground_PV08_326513_1201232",
+      "site": "PV08_Ground_SITE_133",
+      "target_fraction": 0.003200531005859375
+    },
+    {
+      "id": "Ground_PV08_325996_1200272",
+      "site": "PV08_Ground_SITE_080",
+      "target_fraction": 0.08582305908203125
+    },
+    {
+      "id": "Ground_PV08_338088_1184615",
+      "site": "PV08_Ground_SITE_042",
+      "target_fraction": 0.1646728515625
+    },
+    {
+      "id": "Ground_PV08_329446_1192563",
+      "site": "PV08_Ground_SITE_008",
+      "target_fraction": 0.5407333374023438
+    },
+    {
+      "id": "Ground_PV08_334824_1190579",
+      "site": "PV08_Ground_SITE_088",
+      "target_fraction": 0.16033554077148438
+    },
+    {
+      "id": "Ground_PV08_344467_1187173",
+      "site": "PV08_Ground_SITE_048",
+      "target_fraction": 0.06552886962890625
+    },
+    {
+      "id": "Ground_PV08_338183_1200718",
+      "site": "PV08_Ground_SITE_091",
+      "target_fraction": 0.05859375
+    },
+    {
+      "id": "Ground_PV08_327883_1209192",
+      "site": "PV08_Ground_SITE_005",
+      "target_fraction": 0.1807098388671875
+    },
+    {
+      "id": "Ground_PV08_318141_1207883",
+      "site": "PV08_Ground_SITE_032",
+      "target_fraction": 0.0601348876953125
+    },
+    {
+      "id": "Ground_PV08_339734_1199212",
+      "site": "PV08_Ground_SITE_142",
+      "target_fraction": 0.02140045166015625
+    },
+    {
+      "id": "Ground_PV08_333306_1197546",
+      "site": "PV08_Ground_SITE_027",
+      "target_fraction": 0.4343719482421875
+    },
+    {
+      "id": "Ground_PV08_346827_1164616",
+      "site": "PV08_Ground_SITE_098",
+      "target_fraction": 0.045627593994140625
+    },
+    {
+      "id": "Ground_PV08_318378_1195163",
+      "site": "PV08_Ground_SITE_033",
+      "target_fraction": 0.747528076171875
+    },
+    {
+      "id": "Ground_PV08_334416_1201596",
+      "site": "PV08_Ground_SITE_137",
+      "target_fraction": 0.12207794189453125
+    },
+    {
+      "id": "Ground_PV08_333384_1180915",
+      "site": "PV08_Ground_SITE_112",
+      "target_fraction": 0.19974136352539062
+    },
+    {
+      "id": "Ground_PV08_325209_1210996",
+      "site": "PV08_Ground_SITE_000",
+      "target_fraction": 0.07554244995117188
+    },
+    {
+      "id": "Ground_PV08_331067_1191935",
+      "site": "PV08_Ground_SITE_058",
+      "target_fraction": 0.009601593017578125
+    },
+    {
+      "id": "Ground_PV08_336553_1203808",
+      "site": "PV08_Ground_SITE_064",
+      "target_fraction": 0.27899932861328125
+    },
+    {
+      "id": "Ground_PV08_315058_1196733",
+      "site": "PV08_Ground_SITE_024",
+      "target_fraction": 0.06624984741210938
+    },
+    {
+      "id": "Ground_PV08_348180_1189265",
+      "site": "PV08_Ground_SITE_073",
+      "target_fraction": 0.055866241455078125
+    },
+    {
+      "id": "Ground_PV08_333154_1195787",
+      "site": "PV08_Ground_SITE_028",
+      "target_fraction": 0.09716796875
+    },
+    {
+      "id": "Ground_PV08_340170_1195575",
+      "site": "PV08_Ground_SITE_117",
+      "target_fraction": 0.2802085876464844
+    },
+    {
+      "id": "Ground_PV08_314139_1209745",
+      "site": "PV08_Ground_SITE_103",
+      "target_fraction": 0.003742218017578125
+    },
+    {
+      "id": "Ground_PV08_312621_1197085",
+      "site": "PV08_Ground_SITE_102",
+      "target_fraction": 0.0320587158203125
+    },
+    {
+      "id": "Ground_PV08_338848_1199213",
+      "site": "PV08_Ground_SITE_043",
+      "target_fraction": 0.12037277221679688
+    },
+    {
+      "id": "Ground_PV08_334856_1196748",
+      "site": "PV08_Ground_SITE_030",
+      "target_fraction": 0.23711776733398438
+    },
+    {
+      "id": "Ground_PV08_315579_1198974",
+      "site": "PV08_Ground_SITE_037",
+      "target_fraction": 0.20808792114257812
+    },
+    {
+      "id": "Ground_PV08_343269_1195025",
+      "site": "PV08_Ground_SITE_072",
+      "target_fraction": 0.23583984375
+    },
+    {
+      "id": "Ground_PV08_318725_1191092",
+      "site": "PV08_Ground_SITE_104",
+      "target_fraction": 0.16364288330078125
+    },
+    {
+      "id": "Ground_PV08_340816_1179330",
+      "site": "PV08_Ground_SITE_046",
+      "target_fraction": 0.005939483642578125
+    },
+    {
+      "id": "Ground_PV08_337369_1202220",
+      "site": "PV08_Ground_SITE_138",
+      "target_fraction": 0.03228759765625
+    },
+    {
+      "id": "Ground_PV08_314981_1195612",
+      "site": "PV08_Ground_SITE_124",
+      "target_fraction": 0.2561836242675781
+    },
+    {
+      "id": "Ground_PV08_323332_1196616",
+      "site": "PV08_Ground_SITE_107",
+      "target_fraction": 0.01827239990234375
+    },
+    {
+      "id": "Ground_PV08_337849_1178518",
+      "site": "PV08_Ground_SITE_041",
+      "target_fraction": 0.08627700805664062
+    },
+    {
+      "id": "Ground_PV08_336026_1193831",
+      "site": "PV08_Ground_SITE_021",
+      "target_fraction": 0.10826873779296875
+    },
+    {
+      "id": "Ground_PV08_333526_1203442",
+      "site": "PV08_Ground_SITE_086",
+      "target_fraction": 0.032257080078125
+    },
+    {
+      "id": "Ground_PV08_320381_1199229",
+      "site": "PV08_Ground_SITE_038",
+      "target_fraction": 0.0058441162109375
+    },
+    {
+      "id": "Ground_PV08_340828_1175958",
+      "site": "PV08_Ground_SITE_143",
+      "target_fraction": 0.19766998291015625
+    },
+    {
+      "id": "Ground_PV08_319260_1194206",
+      "site": "PV08_Ground_SITE_025",
+      "target_fraction": 0.01856231689453125
+    },
+    {
+      "id": "Ground_PV08_331476_1187805",
+      "site": "PV08_Ground_SITE_059",
+      "target_fraction": 0.055355072021484375
+    },
+    {
+      "id": "Ground_PV08_344154_1194663",
+      "site": "PV08_Ground_SITE_122",
+      "target_fraction": 0.012378692626953125
+    },
+    {
+      "id": "Ground_PV08_331293_1192723",
+      "site": "PV08_Ground_SITE_019",
+      "target_fraction": 0.01800537109375
+    },
+    {
+      "id": "Ground_PV08_324695_1189291",
+      "site": "PV08_Ground_SITE_079",
+      "target_fraction": 0.02204132080078125
+    },
+    {
+      "id": "Ground_PV08_317940_1196982",
+      "site": "PV08_Ground_SITE_126",
+      "target_fraction": 0.117401123046875
+    },
+    {
+      "id": "Ground_PV08_339136_1185837",
+      "site": "PV08_Ground_SITE_141",
+      "target_fraction": 0.06790924072265625
+    },
+    {
+      "id": "Ground_PV08_331424_1190264",
+      "site": "PV08_Ground_SITE_001",
+      "target_fraction": 0.00958251953125
+    },
+    {
+      "id": "Ground_PV08_322732_1205836",
+      "site": "PV08_Ground_SITE_131",
+      "target_fraction": 0.085235595703125
+    },
+    {
+      "id": "Ground_PV08_318915_1218626",
+      "site": "PV08_Ground_SITE_015",
+      "target_fraction": 0.0581207275390625
+    },
+    {
+      "id": "Ground_PV08_325378_1191812",
+      "site": "PV08_Ground_SITE_010",
+      "target_fraction": 0.3196449279785156
+    },
+    {
+      "id": "Ground_PV08_343180_1192088",
+      "site": "PV08_Ground_SITE_120",
+      "target_fraction": 0.1429443359375
+    },
+    {
+      "id": "Ground_PV08_327518_1208577",
+      "site": "PV08_Ground_SITE_134",
+      "target_fraction": 0.00467681884765625
+    },
+    {
+      "id": "Ground_PV08_315199_1194662",
+      "site": "PV08_Ground_SITE_031",
+      "target_fraction": 0.2974090576171875
+    },
+    {
+      "id": "Ground_PV08_335834_1181832",
+      "site": "PV08_Ground_SITE_063",
+      "target_fraction": 0.18574142456054688
+    },
+    {
+      "id": "Ground_PV08_347239_1191692",
+      "site": "PV08_Ground_SITE_101",
+      "target_fraction": 0.2771492004394531
+    },
+    {
+      "id": "Ground_PV08_329757_1195979",
+      "site": "PV08_Ground_SITE_006",
+      "target_fraction": 0.5221900939941406
+    },
+    {
+      "id": "Ground_PV08_335867_1191803",
+      "site": "PV08_Ground_SITE_113",
+      "target_fraction": 0.27205657958984375
+    },
+    {
+      "id": "Ground_PV08_314619_1199320",
+      "site": "PV08_Ground_SITE_123",
+      "target_fraction": 0.00635528564453125
+    },
+    {
+      "id": "Ground_PV08_336617_1193739",
+      "site": "PV08_Ground_SITE_065",
+      "target_fraction": 0.0225830078125
+    },
+    {
+      "id": "Ground_PV08_331287_1208262",
+      "site": "PV08_Ground_SITE_012",
+      "target_fraction": 0.6264877319335938
+    },
+    {
+      "id": "Ground_PV08_329646_1189582",
+      "site": "PV08_Ground_SITE_035",
+      "target_fraction": 0.0276947021484375
+    },
+    {
+      "id": "Ground_PV08_331807_1192104",
+      "site": "PV08_Ground_SITE_060",
+      "target_fraction": 0.04045867919921875
+    },
+    {
+      "id": "Ground_PV08_347983_1166356",
+      "site": "PV08_Ground_SITE_014",
+      "target_fraction": 0.19679641723632812
+    },
+    {
+      "id": "Ground_PV08_318308_1196548",
+      "site": "PV08_Ground_SITE_076",
+      "target_fraction": 0.07905197143554688
+    },
+    {
+      "id": "Ground_PV08_326580_1204114",
+      "site": "PV08_Ground_SITE_108",
+      "target_fraction": 0.08367538452148438
+    },
+    {
+      "id": "Ground_PV08_321262_1195929",
+      "site": "PV08_Ground_SITE_129",
+      "target_fraction": 0.19998550415039062
+    },
+    {
+      "id": "Ground_PV08_337694_1182766",
+      "site": "PV08_Ground_SITE_139",
+      "target_fraction": 0.2531776428222656
+    },
+    {
+      "id": "Ground_PV08_319074_1217850",
+      "site": "PV08_Ground_SITE_052",
+      "target_fraction": 0.15074920654296875
+    },
+    {
+      "id": "Ground_PV08_316633_1211844",
+      "site": "PV08_Ground_SITE_075",
+      "target_fraction": 0.479095458984375
+    },
+    {
+      "id": "Ground_PV08_336981_1184724",
+      "site": "PV08_Ground_SITE_090",
+      "target_fraction": 0.019283294677734375
+    },
+    {
+      "id": "Ground_PV08_342425_1189872",
+      "site": "PV08_Ground_SITE_119",
+      "target_fraction": 0.3119049072265625
+    },
+    {
+      "id": "Ground_PV08_336410_1201688",
+      "site": "PV08_Ground_SITE_114",
+      "target_fraction": 0.02893829345703125
+    },
+    {
+      "id": "Ground_PV08_342289_1184006",
+      "site": "PV08_Ground_SITE_047",
+      "target_fraction": 0.0899505615234375
+    }
+  ],
+  "locked_episodes": [
+    {
+      "k": 1,
+      "episode": 0,
+      "support_ids": [
+        "Ground_PV08_330186_1207200"
+      ],
+      "support_sites": [
+        "PV08_Ground_SITE_135"
+      ]
+    },
+    {
+      "k": 1,
+      "episode": 1,
+      "support_ids": [
+        "Ground_PV08_346142_1193579"
+      ],
+      "support_sites": [
+        "PV08_Ground_SITE_097"
+      ]
+    },
+    {
+      "k": 1,
+      "episode": 2,
+      "support_ids": [
+        "Ground_PV08_344976_1176642"
+      ],
+      "support_sites": [
+        "PV08_Ground_SITE_009"
+      ]
+    },
+    {
+      "k": 1,
+      "episode": 3,
+      "support_ids": [
+        "Ground_PV08_330406_1192555"
+      ],
+      "support_sites": [
+        "PV08_Ground_SITE_111"
+      ]
+    },
+    {
+      "k": 1,
+      "episode": 4,
+      "support_ids": [
+        "Ground_PV08_326660_1198875"
+      ],
+      "support_sites": [
+        "PV08_Ground_SITE_039"
+      ]
+    },
+    {
+      "k": 3,
+      "episode": 0,
+      "support_ids": [
+        "Ground_PV08_322227_1213828",
+        "Ground_PV08_338033_1197356",
+        "Ground_PV08_338774_1199921"
+      ],
+      "support_sites": [
+        "PV08_Ground_SITE_034",
+        "PV08_Ground_SITE_066",
+        "PV08_Ground_SITE_116"
+      ]
+    },
+    {
+      "k": 3,
+      "episode": 1,
+      "support_ids": [
+        "Ground_PV08_317420_1204073",
+        "Ground_PV08_322227_1213828",
+        "Ground_PV08_340235_1175797"
+      ],
+      "support_sites": [
+        "PV08_Ground_SITE_125",
+        "PV08_Ground_SITE_034",
+        "PV08_Ground_SITE_092"
+      ]
+    },
+    {
+      "k": 3,
+      "episode": 2,
+      "support_ids": [
+        "Ground_PV08_325700_1198527",
+        "Ground_PV08_329385_1195192",
+        "Ground_PV08_342991_1173406"
+      ],
+      "support_sites": [
+        "PV08_Ground_SITE_011",
+        "PV08_Ground_SITE_056",
+        "PV08_Ground_SITE_071"
+      ]
+    },
+    {
+      "k": 3,
+      "episode": 3,
+      "support_ids": [
+        "Ground_PV08_322227_1213828",
+        "Ground_PV08_333817_1195256",
+        "Ground_PV08_344092_1199654"
+      ],
+      "support_sites": [
+        "PV08_Ground_SITE_034",
+        "PV08_Ground_SITE_087",
+        "PV08_Ground_SITE_004"
+      ]
+    },
+    {
+      "k": 3,
+      "episode": 4,
+      "support_ids": [
+        "Ground_PV08_319617_1184065",
+        "Ground_PV08_328631_1192220",
+        "Ground_PV08_342991_1173406"
+      ],
+      "support_sites": [
+        "PV08_Ground_SITE_077",
+        "PV08_Ground_SITE_082",
+        "PV08_Ground_SITE_071"
+      ]
+    },
+    {
+      "k": 5,
+      "episode": 0,
+      "support_ids": [
+        "Ground_PV08_317420_1204073",
+        "Ground_PV08_322500_1207834",
+        "Ground_PV08_322505_1192968",
+        "Ground_PV08_333817_1195256",
+        "Ground_PV08_344976_1176642"
+      ],
+      "support_sites": [
+        "PV08_Ground_SITE_125",
+        "PV08_Ground_SITE_106",
+        "PV08_Ground_SITE_130",
+        "PV08_Ground_SITE_087",
+        "PV08_Ground_SITE_009"
+      ]
+    },
+    {
+      "k": 5,
+      "episode": 1,
+      "support_ids": [
+        "Ground_PV08_322505_1192968",
+        "Ground_PV08_326660_1198875",
+        "Ground_PV08_338031_1196471",
+        "Ground_PV08_338033_1197356",
+        "Ground_PV08_338774_1199921"
+      ],
+      "support_sites": [
+        "PV08_Ground_SITE_130",
+        "PV08_Ground_SITE_039",
+        "PV08_Ground_SITE_140",
+        "PV08_Ground_SITE_066",
+        "PV08_Ground_SITE_116"
+      ]
+    },
+    {
+      "k": 5,
+      "episode": 2,
+      "support_ids": [
+        "Ground_PV08_316757_1203293",
+        "Ground_PV08_322500_1207834",
+        "Ground_PV08_325700_1198527",
+        "Ground_PV08_333817_1195256",
+        "Ground_PV08_347977_1191685"
+      ],
+      "support_sites": [
+        "PV08_Ground_SITE_018",
+        "PV08_Ground_SITE_106",
+        "PV08_Ground_SITE_011",
+        "PV08_Ground_SITE_087",
+        "PV08_Ground_SITE_049"
+      ]
+    },
+    {
+      "k": 5,
+      "episode": 3,
+      "support_ids": [
+        "Ground_PV08_322227_1213828",
+        "Ground_PV08_322500_1207834",
+        "Ground_PV08_332241_1190870",
+        "Ground_PV08_338033_1197356",
+        "Ground_PV08_344095_1173282"
+      ],
+      "support_sites": [
+        "PV08_Ground_SITE_034",
+        "PV08_Ground_SITE_106",
+        "PV08_Ground_SITE_061",
+        "PV08_Ground_SITE_066",
+        "PV08_Ground_SITE_121"
+      ]
+    },
+    {
+      "k": 5,
+      "episode": 4,
+      "support_ids": [
+        "Ground_PV08_328631_1192220",
+        "Ground_PV08_329385_1195192",
+        "Ground_PV08_338033_1197356",
+        "Ground_PV08_339350_1185213",
+        "Ground_PV08_346142_1193579"
+      ],
+      "support_sites": [
+        "PV08_Ground_SITE_082",
+        "PV08_Ground_SITE_056",
+        "PV08_Ground_SITE_066",
+        "PV08_Ground_SITE_044",
+        "PV08_Ground_SITE_097"
+      ]
+    }
+  ]
+}
