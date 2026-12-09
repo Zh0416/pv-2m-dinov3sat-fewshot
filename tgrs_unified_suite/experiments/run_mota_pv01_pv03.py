@@ -24,6 +24,7 @@ import sys
 import tarfile
 import time
 import urllib.request
+import zipfile
 from typing import Any
 
 import numpy as np
@@ -103,20 +104,30 @@ def _extract_archive(archive_path: Path, dest_dir: Path) -> None:
     dest_dir.mkdir(parents=True, exist_ok=True)
     name = archive_path.name.lower()
     if name.endswith(".zip"):
-        subprocess.run(["unzip", "-q", "-o", str(archive_path), "-d", str(dest_dir)], check=True)
+        with zipfile.ZipFile(archive_path, "r") as zf:
+            zf.extractall(dest_dir)
         return
     if name.endswith(".rar"):
         for cmd in (
             ["unrar", "x", "-o+", str(archive_path), str(dest_dir) + "/"],
             ["unar", "-f", "-o", str(dest_dir), str(archive_path)],
             ["7z", "x", "-y", f"-o{dest_dir}", str(archive_path)],
+            ["bsdtar", "-xf", str(archive_path), "-C", str(dest_dir)],
         ):
             if shutil.which(cmd[0]):
                 subprocess.run(cmd, check=True)
                 return
+        try:
+            from unrar.cffi import rarfile as cffi_rarfile  # type: ignore
+            with cffi_rarfile.RarFile(str(archive_path)) as rf:
+                rf.extractall(str(dest_dir))
+            return
+        except Exception:
+            pass
         raise RuntimeError(
-            f"Cannot extract {archive_path.name}: none of unrar/unar/7z found. "
-            "Install with: apt-get update && apt-get install -y unrar (or p7zip-full)"
+            f"Cannot extract {archive_path.name}: no unrar/unar/7z/bsdtar/unrar-cffi found. "
+            "Install pure-wheel extractor via: python -m pip install unrar-cffi, "
+            "or download the .zip version via Kaggle (--download-data kaggle)."
         )
     raise ValueError(f"Unsupported archive format: {archive_path}")
 

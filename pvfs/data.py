@@ -3,7 +3,10 @@ from __future__ import annotations
 from pathlib import Path
 
 import numpy as np
-import rasterio
+try:
+    import rasterio
+except ImportError:  # Only required for GeoTIFF datasets (PV-100scence), not BMP (PV01/PV03/PV08).
+    rasterio = None
 
 from .io import read_json, sha256_file
 
