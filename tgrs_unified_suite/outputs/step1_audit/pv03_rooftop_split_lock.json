@@ -1,0 +1,4732 @@
+{
+  "schema": "tgrs-unified-essd-tier-split-lock-v3",
+  "tier": "PV03_Rooftop",
+  "subset": "PV03",
+  "resolution_m": 0.3,
+  "platform": "Aerial",
+  "cluster_km": 1.0,
+  "min_dist_km": 1.106873347148942,
+  "max_per_site_cap": null,
+  "allow_pure_negatives": false,
+  "total_scanned_images": 236,
+  "positive_images": 236,
+  "pure_negative_query_images": 0,
+  "excluded_empty_gt_images": 0,
+  "excluded_empty_gt_ids": [],
+  "total_sites": 40,
+  "support_sites": 8,
+  "support_images": 41,
+  "query_sites": 32,
+  "query_images": 195,
+  "query_sites_by_scene": {
+    "Rooftop": 32
+  },
+  "episodes_per_k": 5,
+  "k_values": [
+    1,
+    3,
+    5
+  ],
+  "by_scene_positive": {
+    "Rooftop": 236
+  },
+  "records": [
+    {
+      "id": "Rooftop_PV03_314602_1199205",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.4602,
+      "lon": 119.9205,
+      "raw_pos_pixels": 338143,
+      "target_fraction": 0.3234672546386719,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_314602_1199205.bmp",
+      "label_rel": "PV03_Rooftop/PV03_314602_1199205_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_010",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_314602_1199237",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.4602,
+      "lon": 119.9237,
+      "raw_pos_pixels": 467006,
+      "target_fraction": 0.44693756103515625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_314602_1199237.bmp",
+      "label_rel": "PV03_Rooftop/PV03_314602_1199237_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_010",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_314630_1199237",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.463,
+      "lon": 119.9237,
+      "raw_pos_pixels": 27496,
+      "target_fraction": 0.026500701904296875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_314630_1199237.bmp",
+      "label_rel": "PV03_Rooftop/PV03_314630_1199237_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_010",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_314630_1199302",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.463,
+      "lon": 119.9302,
+      "raw_pos_pixels": 51906,
+      "target_fraction": 0.049777984619140625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_314630_1199302.bmp",
+      "label_rel": "PV03_Rooftop/PV03_314630_1199302_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_010",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_314630_1199334",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.463,
+      "lon": 119.9334,
+      "raw_pos_pixels": 263366,
+      "target_fraction": 0.25252532958984375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_314630_1199334.bmp",
+      "label_rel": "PV03_Rooftop/PV03_314630_1199334_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_010",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_314658_1199334",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.4658,
+      "lon": 119.9334,
+      "raw_pos_pixels": 74422,
+      "target_fraction": 0.071624755859375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_314658_1199334.bmp",
+      "label_rel": "PV03_Rooftop/PV03_314658_1199334_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_010",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_316314_1203866",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.6314,
+      "lon": 120.3866,
+      "raw_pos_pixels": 64909,
+      "target_fraction": 0.06240081787109375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_316314_1203866.bmp",
+      "label_rel": "PV03_Rooftop/PV03_316314_1203866_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_316314_1203931",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.6314,
+      "lon": 120.3931,
+      "raw_pos_pixels": 29637,
+      "target_fraction": 0.028591156005859375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_316314_1203931.bmp",
+      "label_rel": "PV03_Rooftop/PV03_316314_1203931_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_316315_1203834",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.6315,
+      "lon": 120.3834,
+      "raw_pos_pixels": 227885,
+      "target_fraction": 0.22015380859375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_316315_1203834.bmp",
+      "label_rel": "PV03_Rooftop/PV03_316315_1203834_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_316342_1203802",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.6342,
+      "lon": 120.3802,
+      "raw_pos_pixels": 273796,
+      "target_fraction": 0.26251983642578125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_316342_1203802.bmp",
+      "label_rel": "PV03_Rooftop/PV03_316342_1203802_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_316342_1203899",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.6342,
+      "lon": 120.3899,
+      "raw_pos_pixels": 90372,
+      "target_fraction": 0.08783340454101562,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_316342_1203899.bmp",
+      "label_rel": "PV03_Rooftop/PV03_316342_1203899_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_316342_1203931",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.6342,
+      "lon": 120.3931,
+      "raw_pos_pixels": 8958,
+      "target_fraction": 0.008697509765625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_316342_1203931.bmp",
+      "label_rel": "PV03_Rooftop/PV03_316342_1203931_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_316370_1203769",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.637,
+      "lon": 120.3769,
+      "raw_pos_pixels": 49435,
+      "target_fraction": 0.04746246337890625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_316370_1203769.bmp",
+      "label_rel": "PV03_Rooftop/PV03_316370_1203769_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_316370_1203802",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.637,
+      "lon": 120.3802,
+      "raw_pos_pixels": 189449,
+      "target_fraction": 0.18142318725585938,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_316370_1203802.bmp",
+      "label_rel": "PV03_Rooftop/PV03_316370_1203802_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_316370_1203899",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.637,
+      "lon": 120.3899,
+      "raw_pos_pixels": 59705,
+      "target_fraction": 0.057708740234375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_316370_1203899.bmp",
+      "label_rel": "PV03_Rooftop/PV03_316370_1203899_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_006",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_316704_1203187",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.6704,
+      "lon": 120.3187,
+      "raw_pos_pixels": 8808,
+      "target_fraction": 0.0086212158203125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_316704_1203187.bmp",
+      "label_rel": "PV03_Rooftop/PV03_316704_1203187_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_018",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_316732_1203155",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.6732,
+      "lon": 120.3155,
+      "raw_pos_pixels": 29743,
+      "target_fraction": 0.028564453125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_316732_1203155.bmp",
+      "label_rel": "PV03_Rooftop/PV03_316732_1203155_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_018",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_316732_1203188",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.6732,
+      "lon": 120.3188,
+      "raw_pos_pixels": 392962,
+      "target_fraction": 0.37729644775390625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_316732_1203188.bmp",
+      "label_rel": "PV03_Rooftop/PV03_316732_1203188_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_018",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_316760_1203188",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.676,
+      "lon": 120.3188,
+      "raw_pos_pixels": 52913,
+      "target_fraction": 0.05095672607421875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_316760_1203188.bmp",
+      "label_rel": "PV03_Rooftop/PV03_316760_1203188_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_018",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_317586_1204747",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.7586,
+      "lon": 120.4747,
+      "raw_pos_pixels": 32807,
+      "target_fraction": 0.031620025634765625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_317586_1204747.bmp",
+      "label_rel": "PV03_Rooftop/PV03_317586_1204747_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_019",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_317586_1204779",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.7586,
+      "lon": 120.4779,
+      "raw_pos_pixels": 84195,
+      "target_fraction": 0.08090972900390625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_317586_1204779.bmp",
+      "label_rel": "PV03_Rooftop/PV03_317586_1204779_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_019",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_317586_1204812",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.7586,
+      "lon": 120.4812,
+      "raw_pos_pixels": 187141,
+      "target_fraction": 0.17965316772460938,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_317586_1204812.bmp",
+      "label_rel": "PV03_Rooftop/PV03_317586_1204812_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_019",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_317613_1204812",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.7613,
+      "lon": 120.4812,
+      "raw_pos_pixels": 132192,
+      "target_fraction": 0.12712478637695312,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_317613_1204812.bmp",
+      "label_rel": "PV03_Rooftop/PV03_317613_1204812_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_019",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318064_1197742",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8064,
+      "lon": 119.7742,
+      "raw_pos_pixels": 5583,
+      "target_fraction": 0.005413055419921875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318064_1197742.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318064_1197742_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_020",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318064_1197774",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8064,
+      "lon": 119.7774,
+      "raw_pos_pixels": 132336,
+      "target_fraction": 0.1269073486328125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318064_1197774.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318064_1197774_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_020",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318091_1197742",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8091,
+      "lon": 119.7742,
+      "raw_pos_pixels": 104999,
+      "target_fraction": 0.10092544555664062,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318091_1197742.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318091_1197742_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_020",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318091_1197774",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8091,
+      "lon": 119.7774,
+      "raw_pos_pixels": 24330,
+      "target_fraction": 0.023670196533203125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318091_1197774.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318091_1197774_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_020",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318171_1203874",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8171,
+      "lon": 120.3874,
+      "raw_pos_pixels": 45929,
+      "target_fraction": 0.044193267822265625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318171_1203874.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318171_1203874_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318171_1203906",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8171,
+      "lon": 120.3906,
+      "raw_pos_pixels": 51257,
+      "target_fraction": 0.049594879150390625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318171_1203906.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318171_1203906_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318198_1203874",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8198,
+      "lon": 120.3874,
+      "raw_pos_pixels": 299391,
+      "target_fraction": 0.2870635986328125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318198_1203874.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318198_1203874_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318198_1203906",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8198,
+      "lon": 120.3906,
+      "raw_pos_pixels": 332919,
+      "target_fraction": 0.3199195861816406,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318198_1203906.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318198_1203906_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318198_1203939",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8198,
+      "lon": 120.3939,
+      "raw_pos_pixels": 94159,
+      "target_fraction": 0.09068679809570312,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318198_1203939.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318198_1203939_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318198_1203971",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8198,
+      "lon": 120.3971,
+      "raw_pos_pixels": 194043,
+      "target_fraction": 0.18581771850585938,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318198_1203971.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318198_1203971_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318198_1204004",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8198,
+      "lon": 120.4004,
+      "raw_pos_pixels": 81932,
+      "target_fraction": 0.07861328125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318198_1204004.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318198_1204004_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318226_1203809",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8226,
+      "lon": 120.3809,
+      "raw_pos_pixels": 108112,
+      "target_fraction": 0.10401535034179688,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318226_1203809.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318226_1203809_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318226_1203842",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8226,
+      "lon": 120.3842,
+      "raw_pos_pixels": 726373,
+      "target_fraction": 0.6946258544921875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318226_1203842.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318226_1203842_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318226_1203874",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8226,
+      "lon": 120.3874,
+      "raw_pos_pixels": 308374,
+      "target_fraction": 0.2962760925292969,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318226_1203874.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318226_1203874_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318226_1203907",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8226,
+      "lon": 120.3907,
+      "raw_pos_pixels": 357708,
+      "target_fraction": 0.3464622497558594,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318226_1203907.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318226_1203907_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318226_1203939",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8226,
+      "lon": 120.3939,
+      "raw_pos_pixels": 20842,
+      "target_fraction": 0.0201416015625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318226_1203939.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318226_1203939_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318226_1203971",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8226,
+      "lon": 120.3971,
+      "raw_pos_pixels": 625360,
+      "target_fraction": 0.6002655029296875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318226_1203971.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318226_1203971_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318226_1204004",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8226,
+      "lon": 120.4004,
+      "raw_pos_pixels": 273880,
+      "target_fraction": 0.2635536193847656,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318226_1204004.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318226_1204004_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318253_1203972",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8253,
+      "lon": 120.3972,
+      "raw_pos_pixels": 532866,
+      "target_fraction": 0.5103034973144531,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318253_1203972.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318253_1203972_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318253_1204004",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8253,
+      "lon": 120.4004,
+      "raw_pos_pixels": 74246,
+      "target_fraction": 0.07108688354492188,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318253_1204004.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318253_1204004_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318254_1203842",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8254,
+      "lon": 120.3842,
+      "raw_pos_pixels": 157830,
+      "target_fraction": 0.151641845703125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318254_1203842.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318254_1203842_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318254_1203874",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8254,
+      "lon": 120.3874,
+      "raw_pos_pixels": 279589,
+      "target_fraction": 0.2683868408203125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318254_1203874.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318254_1203874_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318254_1203907",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8254,
+      "lon": 120.3907,
+      "raw_pos_pixels": 338324,
+      "target_fraction": 0.3270263671875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318254_1203907.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318254_1203907_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318254_1203939",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8254,
+      "lon": 120.3939,
+      "raw_pos_pixels": 153898,
+      "target_fraction": 0.14798736572265625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318254_1203939.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318254_1203939_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318281_1203874",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8281,
+      "lon": 120.3874,
+      "raw_pos_pixels": 231893,
+      "target_fraction": 0.2227325439453125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318281_1203874.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318281_1203874_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318281_1203907",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8281,
+      "lon": 120.3907,
+      "raw_pos_pixels": 484502,
+      "target_fraction": 0.464599609375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318281_1203907.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318281_1203907_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318281_1203939",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8281,
+      "lon": 120.3939,
+      "raw_pos_pixels": 69782,
+      "target_fraction": 0.06711959838867188,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318281_1203939.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318281_1203939_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318281_1203972",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8281,
+      "lon": 120.3972,
+      "raw_pos_pixels": 668160,
+      "target_fraction": 0.6403694152832031,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318281_1203972.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318281_1203972_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318281_1204004",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8281,
+      "lon": 120.4004,
+      "raw_pos_pixels": 254228,
+      "target_fraction": 0.24364471435546875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318281_1204004.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318281_1204004_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318281_1204101",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8281,
+      "lon": 120.4101,
+      "raw_pos_pixels": 10568,
+      "target_fraction": 0.010223388671875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318281_1204101.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318281_1204101_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318281_1204134",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8281,
+      "lon": 120.4134,
+      "raw_pos_pixels": 42009,
+      "target_fraction": 0.040348052978515625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318281_1204134.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318281_1204134_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318282_1203842",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8282,
+      "lon": 120.3842,
+      "raw_pos_pixels": 18260,
+      "target_fraction": 0.017635345458984375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318282_1203842.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318282_1203842_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318308_1204134",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8308,
+      "lon": 120.4134,
+      "raw_pos_pixels": 9839,
+      "target_fraction": 0.00949859619140625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318308_1204134.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318308_1204134_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318309_1203874",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8309,
+      "lon": 120.3874,
+      "raw_pos_pixels": 139253,
+      "target_fraction": 0.1341400146484375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318309_1203874.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318309_1203874_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318309_1203907",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8309,
+      "lon": 120.3907,
+      "raw_pos_pixels": 95986,
+      "target_fraction": 0.09284591674804688,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318309_1203907.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318309_1203907_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318309_1203972",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8309,
+      "lon": 120.3972,
+      "raw_pos_pixels": 189936,
+      "target_fraction": 0.18267059326171875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318309_1203972.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318309_1203972_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318309_1204004",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8309,
+      "lon": 120.4004,
+      "raw_pos_pixels": 54741,
+      "target_fraction": 0.05266571044921875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318309_1204004.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318309_1204004_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_000",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318417_1209587",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8417,
+      "lon": 120.9587,
+      "raw_pos_pixels": 47365,
+      "target_fraction": 0.04630279541015625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318417_1209587.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318417_1209587_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_031",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318445_1209587",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8445,
+      "lon": 120.9587,
+      "raw_pos_pixels": 26339,
+      "target_fraction": 0.025882720947265625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318445_1209587.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318445_1209587_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_031",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_318780_1203909",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.878,
+      "lon": 120.3909,
+      "raw_pos_pixels": 415753,
+      "target_fraction": 0.3986778259277344,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318780_1203909.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318780_1203909_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_318780_1203941",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.878,
+      "lon": 120.3941,
+      "raw_pos_pixels": 227083,
+      "target_fraction": 0.21882247924804688,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318780_1203941.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318780_1203941_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_318780_1203974",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.878,
+      "lon": 120.3974,
+      "raw_pos_pixels": 29240,
+      "target_fraction": 0.0285797119140625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318780_1203974.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318780_1203974_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_318808_1203877",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8808,
+      "lon": 120.3877,
+      "raw_pos_pixels": 9337,
+      "target_fraction": 0.0091400146484375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318808_1203877.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318808_1203877_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_318808_1203909",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8808,
+      "lon": 120.3909,
+      "raw_pos_pixels": 94052,
+      "target_fraction": 0.09090805053710938,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318808_1203909.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318808_1203909_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_318863_1204007",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8863,
+      "lon": 120.4007,
+      "raw_pos_pixels": 21034,
+      "target_fraction": 0.020320892333984375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318863_1204007.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318863_1204007_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_318890_1204104",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.889,
+      "lon": 120.4104,
+      "raw_pos_pixels": 58154,
+      "target_fraction": 0.056324005126953125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318890_1204104.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318890_1204104_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_318918_1204137",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8918,
+      "lon": 120.4137,
+      "raw_pos_pixels": 61326,
+      "target_fraction": 0.059452056884765625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318918_1204137.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318918_1204137_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_008",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_318973_1204267",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.8973,
+      "lon": 120.4267,
+      "raw_pos_pixels": 84178,
+      "target_fraction": 0.08126449584960938,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_318973_1204267.bmp",
+      "label_rel": "PV03_Rooftop/PV03_318973_1204267_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_034",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_319476_1191208",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9476,
+      "lon": 119.1208,
+      "raw_pos_pixels": 6004,
+      "target_fraction": 0.005828857421875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319476_1191208.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319476_1191208_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_027",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_319504_1191207",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9504,
+      "lon": 119.1207,
+      "raw_pos_pixels": 14134,
+      "target_fraction": 0.01375579833984375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319504_1191207.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319504_1191207_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_027",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_319559_1191174",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9559,
+      "lon": 119.1174,
+      "raw_pos_pixels": 154005,
+      "target_fraction": 0.14987564086914062,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319559_1191174.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319559_1191174_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_027",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_319615_1191271",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9615,
+      "lon": 119.1271,
+      "raw_pos_pixels": 187574,
+      "target_fraction": 0.18202972412109375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319615_1191271.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319615_1191271_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_319615_1191304",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9615,
+      "lon": 119.1304,
+      "raw_pos_pixels": 234825,
+      "target_fraction": 0.22694778442382812,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319615_1191304.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319615_1191304_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_319643_1191271",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9643,
+      "lon": 119.1271,
+      "raw_pos_pixels": 227474,
+      "target_fraction": 0.219757080078125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319643_1191271.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319643_1191271_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_319643_1191303",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9643,
+      "lon": 119.1303,
+      "raw_pos_pixels": 183205,
+      "target_fraction": 0.17724990844726562,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319643_1191303.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319643_1191303_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_319644_1191466",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9644,
+      "lon": 119.1466,
+      "raw_pos_pixels": 21357,
+      "target_fraction": 0.020709991455078125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319644_1191466.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319644_1191466_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_319670_1191271",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.967,
+      "lon": 119.1271,
+      "raw_pos_pixels": 14528,
+      "target_fraction": 0.01425933837890625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319670_1191271.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319670_1191271_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_319670_1191303",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.967,
+      "lon": 119.1303,
+      "raw_pos_pixels": 81914,
+      "target_fraction": 0.079803466796875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319670_1191303.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319670_1191303_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_319672_1191466",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9672,
+      "lon": 119.1466,
+      "raw_pos_pixels": 23588,
+      "target_fraction": 0.022747039794921875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319672_1191466.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319672_1191466_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_319698_1191335",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9698,
+      "lon": 119.1335,
+      "raw_pos_pixels": 29955,
+      "target_fraction": 0.0287628173828125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319698_1191335.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319698_1191335_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_319699_1191368",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9699,
+      "lon": 119.1368,
+      "raw_pos_pixels": 36769,
+      "target_fraction": 0.03585052490234375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319699_1191368.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319699_1191368_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_319726_1191335",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9726,
+      "lon": 119.1335,
+      "raw_pos_pixels": 14155,
+      "target_fraction": 0.01351165771484375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319726_1191335.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319726_1191335_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_319726_1191368",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9726,
+      "lon": 119.1368,
+      "raw_pos_pixels": 203745,
+      "target_fraction": 0.19834136962890625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319726_1191368.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319726_1191368_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_319727_1191400",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9727,
+      "lon": 119.14,
+      "raw_pos_pixels": 24914,
+      "target_fraction": 0.024097442626953125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319727_1191400.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319727_1191400_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_002",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_319811_1191562",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9811,
+      "lon": 119.1562,
+      "raw_pos_pixels": 82291,
+      "target_fraction": 0.07971954345703125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319811_1191562.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319811_1191562_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_014",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_319811_1191594",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9811,
+      "lon": 119.1594,
+      "raw_pos_pixels": 160173,
+      "target_fraction": 0.1548614501953125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319811_1191594.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319811_1191594_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_014",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_319811_1191627",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9811,
+      "lon": 119.1627,
+      "raw_pos_pixels": 25232,
+      "target_fraction": 0.024425506591796875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319811_1191627.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319811_1191627_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_014",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_319838_1191562",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9838,
+      "lon": 119.1562,
+      "raw_pos_pixels": 27182,
+      "target_fraction": 0.026454925537109375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319838_1191562.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319838_1191562_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_014",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_319839_1191594",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 31.9839,
+      "lon": 119.1594,
+      "raw_pos_pixels": 11995,
+      "target_fraction": 0.011653900146484375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_319839_1191594.bmp",
+      "label_rel": "PV03_Rooftop/PV03_319839_1191594_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_014",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_320365_1199070",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.0365,
+      "lon": 119.907,
+      "raw_pos_pixels": 7459,
+      "target_fraction": 0.00727081298828125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_320365_1199070.bmp",
+      "label_rel": "PV03_Rooftop/PV03_320365_1199070_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_320365_1199102",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.0365,
+      "lon": 119.9102,
+      "raw_pos_pixels": 7450,
+      "target_fraction": 0.007213592529296875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_320365_1199102.bmp",
+      "label_rel": "PV03_Rooftop/PV03_320365_1199102_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_320393_1199070",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.0393,
+      "lon": 119.907,
+      "raw_pos_pixels": 70697,
+      "target_fraction": 0.06766510009765625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_320393_1199070.bmp",
+      "label_rel": "PV03_Rooftop/PV03_320393_1199070_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_320393_1199102",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.0393,
+      "lon": 119.9102,
+      "raw_pos_pixels": 33891,
+      "target_fraction": 0.03255462646484375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_320393_1199102.bmp",
+      "label_rel": "PV03_Rooftop/PV03_320393_1199102_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_320448_1199167",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.0448,
+      "lon": 119.9167,
+      "raw_pos_pixels": 41782,
+      "target_fraction": 0.04012298583984375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_320448_1199167.bmp",
+      "label_rel": "PV03_Rooftop/PV03_320448_1199167_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_320448_1199200",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.0448,
+      "lon": 119.92,
+      "raw_pos_pixels": 4659,
+      "target_fraction": 0.004528045654296875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_320448_1199200.bmp",
+      "label_rel": "PV03_Rooftop/PV03_320448_1199200_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_011",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_320697_1199004",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.0697,
+      "lon": 119.9004,
+      "raw_pos_pixels": 77005,
+      "target_fraction": 0.07403564453125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_320697_1199004.bmp",
+      "label_rel": "PV03_Rooftop/PV03_320697_1199004_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_021",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_320697_1199037",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.0697,
+      "lon": 119.9037,
+      "raw_pos_pixels": 57264,
+      "target_fraction": 0.05503082275390625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_320697_1199037.bmp",
+      "label_rel": "PV03_Rooftop/PV03_320697_1199037_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_021",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_320725_1199004",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.0725,
+      "lon": 119.9004,
+      "raw_pos_pixels": 335717,
+      "target_fraction": 0.3219642639160156,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_320725_1199004.bmp",
+      "label_rel": "PV03_Rooftop/PV03_320725_1199004_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_021",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_320725_1199037",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.0725,
+      "lon": 119.9037,
+      "raw_pos_pixels": 200088,
+      "target_fraction": 0.19204330444335938,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_320725_1199037.bmp",
+      "label_rel": "PV03_Rooftop/PV03_320725_1199037_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_021",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_320974_1198711",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.0974,
+      "lon": 119.8711,
+      "raw_pos_pixels": 11975,
+      "target_fraction": 0.01157379150390625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_320974_1198711.bmp",
+      "label_rel": "PV03_Rooftop/PV03_320974_1198711_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321002_1198711",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1002,
+      "lon": 119.8711,
+      "raw_pos_pixels": 33686,
+      "target_fraction": 0.03224945068359375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321002_1198711.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321002_1198711_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321002_1198874",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1002,
+      "lon": 119.8874,
+      "raw_pos_pixels": 5238,
+      "target_fraction": 0.005016326904296875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321002_1198874.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321002_1198874_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321002_1198906",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1002,
+      "lon": 119.8906,
+      "raw_pos_pixels": 4431,
+      "target_fraction": 0.004241943359375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321002_1198906.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321002_1198906_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321029_1198678",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1029,
+      "lon": 119.8678,
+      "raw_pos_pixels": 12335,
+      "target_fraction": 0.012042999267578125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321029_1198678.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321029_1198678_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321030_1198809",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.103,
+      "lon": 119.8809,
+      "raw_pos_pixels": 11619,
+      "target_fraction": 0.011135101318359375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321030_1198809.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321030_1198809_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321030_1198874",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.103,
+      "lon": 119.8874,
+      "raw_pos_pixels": 271174,
+      "target_fraction": 0.2589530944824219,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321030_1198874.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321030_1198874_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321030_1198906",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.103,
+      "lon": 119.8906,
+      "raw_pos_pixels": 37609,
+      "target_fraction": 0.0359344482421875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321030_1198906.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321030_1198906_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321057_1198678",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1057,
+      "lon": 119.8678,
+      "raw_pos_pixels": 24028,
+      "target_fraction": 0.02326202392578125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321057_1198678.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321057_1198678_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321057_1198809",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1057,
+      "lon": 119.8809,
+      "raw_pos_pixels": 22731,
+      "target_fraction": 0.021709442138671875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321057_1198809.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321057_1198809_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321085_1198678",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1085,
+      "lon": 119.8678,
+      "raw_pos_pixels": 125888,
+      "target_fraction": 0.12180328369140625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321085_1198678.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321085_1198678_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_004",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321278_1198450",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1278,
+      "lon": 119.845,
+      "raw_pos_pixels": 58428,
+      "target_fraction": 0.05648040771484375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321278_1198450.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321278_1198450_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_015",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321278_1198483",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1278,
+      "lon": 119.8483,
+      "raw_pos_pixels": 16260,
+      "target_fraction": 0.015655517578125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321278_1198483.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321278_1198483_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_015",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321306_1198320",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1306,
+      "lon": 119.832,
+      "raw_pos_pixels": 219277,
+      "target_fraction": 0.20938491821289062,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321306_1198320.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321306_1198320_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_015",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321334_1198417",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1334,
+      "lon": 119.8417,
+      "raw_pos_pixels": 18560,
+      "target_fraction": 0.018131256103515625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321334_1198417.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321334_1198417_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_015",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321334_1198450",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1334,
+      "lon": 119.845,
+      "raw_pos_pixels": 1163,
+      "target_fraction": 0.00115203857421875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321334_1198450.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321334_1198450_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_015",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321690_1196430",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.169,
+      "lon": 119.643,
+      "raw_pos_pixels": 168377,
+      "target_fraction": 0.16187286376953125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321690_1196430.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321690_1196430_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_028",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321690_1196463",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.169,
+      "lon": 119.6463,
+      "raw_pos_pixels": 5541,
+      "target_fraction": 0.005481719970703125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321690_1196463.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321690_1196463_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_028",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321690_1196495",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.169,
+      "lon": 119.6495,
+      "raw_pos_pixels": 18322,
+      "target_fraction": 0.01767730712890625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321690_1196495.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321690_1196495_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_028",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321860_1198514",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.186,
+      "lon": 119.8514,
+      "raw_pos_pixels": 43687,
+      "target_fraction": 0.042049407958984375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321860_1198514.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321860_1198514_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321860_1198547",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.186,
+      "lon": 119.8547,
+      "raw_pos_pixels": 8457,
+      "target_fraction": 0.00814056396484375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321860_1198547.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321860_1198547_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321888_1198449",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1888,
+      "lon": 119.8449,
+      "raw_pos_pixels": 71320,
+      "target_fraction": 0.06923294067382812,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321888_1198449.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321888_1198449_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321888_1198514",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1888,
+      "lon": 119.8514,
+      "raw_pos_pixels": 190374,
+      "target_fraction": 0.18284225463867188,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321888_1198514.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321888_1198514_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321888_1198547",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1888,
+      "lon": 119.8547,
+      "raw_pos_pixels": 31792,
+      "target_fraction": 0.0305328369140625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321888_1198547.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321888_1198547_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321916_1198449",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1916,
+      "lon": 119.8449,
+      "raw_pos_pixels": 10189,
+      "target_fraction": 0.00982666015625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321916_1198449.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321916_1198449_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321916_1198514",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1916,
+      "lon": 119.8514,
+      "raw_pos_pixels": 5633,
+      "target_fraction": 0.00547027587890625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321916_1198514.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321916_1198514_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321916_1198547",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1916,
+      "lon": 119.8547,
+      "raw_pos_pixels": 106991,
+      "target_fraction": 0.10337066650390625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321916_1198547.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321916_1198547_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321916_1198579",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1916,
+      "lon": 119.8579,
+      "raw_pos_pixels": 224682,
+      "target_fraction": 0.21567153930664062,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321916_1198579.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321916_1198579_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321916_1198645",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1916,
+      "lon": 119.8645,
+      "raw_pos_pixels": 9465,
+      "target_fraction": 0.009189605712890625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321916_1198645.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321916_1198645_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321943_1198449",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1943,
+      "lon": 119.8449,
+      "raw_pos_pixels": 38727,
+      "target_fraction": 0.037567138671875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321943_1198449.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321943_1198449_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321943_1198482",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1943,
+      "lon": 119.8482,
+      "raw_pos_pixels": 71888,
+      "target_fraction": 0.06962966918945312,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321943_1198482.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321943_1198482_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321943_1198579",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1943,
+      "lon": 119.8579,
+      "raw_pos_pixels": 6574,
+      "target_fraction": 0.0063934326171875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321943_1198579.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321943_1198579_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321944_1198644",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1944,
+      "lon": 119.8644,
+      "raw_pos_pixels": 485365,
+      "target_fraction": 0.4650993347167969,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321944_1198644.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321944_1198644_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321944_1198677",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1944,
+      "lon": 119.8677,
+      "raw_pos_pixels": 404787,
+      "target_fraction": 0.3910865783691406,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321944_1198677.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321944_1198677_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321944_1198710",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1944,
+      "lon": 119.871,
+      "raw_pos_pixels": 5734,
+      "target_fraction": 0.005550384521484375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321944_1198710.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321944_1198710_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321971_1198449",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1971,
+      "lon": 119.8449,
+      "raw_pos_pixels": 13144,
+      "target_fraction": 0.01290130615234375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321971_1198449.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321971_1198449_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321971_1198482",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1971,
+      "lon": 119.8482,
+      "raw_pos_pixels": 193308,
+      "target_fraction": 0.18649673461914062,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321971_1198482.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321971_1198482_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321971_1198547",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1971,
+      "lon": 119.8547,
+      "raw_pos_pixels": 69446,
+      "target_fraction": 0.06699752807617188,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321971_1198547.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321971_1198547_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_001",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_321996_1196852",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.1996,
+      "lon": 119.6852,
+      "raw_pos_pixels": 9503,
+      "target_fraction": 0.009098052978515625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_321996_1196852.bmp",
+      "label_rel": "PV03_Rooftop/PV03_321996_1196852_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_007",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322023_1196755",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2023,
+      "lon": 119.6755,
+      "raw_pos_pixels": 37703,
+      "target_fraction": 0.036151885986328125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322023_1196755.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322023_1196755_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_007",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322023_1196787",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2023,
+      "lon": 119.6787,
+      "raw_pos_pixels": 541096,
+      "target_fraction": 0.5180511474609375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322023_1196787.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322023_1196787_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_007",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322023_1196820",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2023,
+      "lon": 119.682,
+      "raw_pos_pixels": 76431,
+      "target_fraction": 0.07326126098632812,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322023_1196820.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322023_1196820_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_007",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322023_1196852",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2023,
+      "lon": 119.6852,
+      "raw_pos_pixels": 607445,
+      "target_fraction": 0.5822677612304688,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322023_1196852.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322023_1196852_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_007",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322051_1196754",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2051,
+      "lon": 119.6754,
+      "raw_pos_pixels": 85869,
+      "target_fraction": 0.082244873046875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322051_1196754.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322051_1196754_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_007",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322051_1196787",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2051,
+      "lon": 119.6787,
+      "raw_pos_pixels": 394155,
+      "target_fraction": 0.3773689270019531,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322051_1196787.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322051_1196787_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_007",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322051_1196820",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2051,
+      "lon": 119.682,
+      "raw_pos_pixels": 385518,
+      "target_fraction": 0.3692779541015625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322051_1196820.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322051_1196820_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_007",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322051_1196852",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2051,
+      "lon": 119.6852,
+      "raw_pos_pixels": 473094,
+      "target_fraction": 0.4534454345703125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322051_1196852.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322051_1196852_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_007",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322136_1197732",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2136,
+      "lon": 119.7732,
+      "raw_pos_pixels": 21830,
+      "target_fraction": 0.021091461181640625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322136_1197732.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322136_1197732_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_022",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_322136_1197764",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2136,
+      "lon": 119.7764,
+      "raw_pos_pixels": 61962,
+      "target_fraction": 0.05963897705078125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322136_1197764.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322136_1197764_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_022",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_322164_1197732",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2164,
+      "lon": 119.7732,
+      "raw_pos_pixels": 2795,
+      "target_fraction": 0.002696990966796875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322164_1197732.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322164_1197732_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_022",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_322164_1197764",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2164,
+      "lon": 119.7764,
+      "raw_pos_pixels": 2916,
+      "target_fraction": 0.002811431884765625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322164_1197764.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322164_1197764_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_022",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_322220_1197960",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.222,
+      "lon": 119.796,
+      "raw_pos_pixels": 66439,
+      "target_fraction": 0.06484222412109375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322220_1197960.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322220_1197960_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_023",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322220_1197992",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.222,
+      "lon": 119.7992,
+      "raw_pos_pixels": 9104,
+      "target_fraction": 0.00890350341796875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322220_1197992.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322220_1197992_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_023",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322247_1197960",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2247,
+      "lon": 119.796,
+      "raw_pos_pixels": 27920,
+      "target_fraction": 0.027317047119140625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322247_1197960.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322247_1197960_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_023",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322247_1197992",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2247,
+      "lon": 119.7992,
+      "raw_pos_pixels": 102935,
+      "target_fraction": 0.09962844848632812,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322247_1197992.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322247_1197992_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_023",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322357_1197405",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2357,
+      "lon": 119.7405,
+      "raw_pos_pixels": 11207,
+      "target_fraction": 0.010715484619140625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322357_1197405.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322357_1197405_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_016",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322357_1197438",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2357,
+      "lon": 119.7438,
+      "raw_pos_pixels": 212260,
+      "target_fraction": 0.20284652709960938,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322357_1197438.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322357_1197438_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_016",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322357_1197470",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2357,
+      "lon": 119.747,
+      "raw_pos_pixels": 103543,
+      "target_fraction": 0.09909820556640625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322357_1197470.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322357_1197470_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_016",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322385_1197405",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2385,
+      "lon": 119.7405,
+      "raw_pos_pixels": 72366,
+      "target_fraction": 0.06917190551757812,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322385_1197405.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322385_1197405_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_016",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322385_1197438",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2385,
+      "lon": 119.7438,
+      "raw_pos_pixels": 178083,
+      "target_fraction": 0.17042922973632812,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322385_1197438.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322385_1197438_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_016",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322441_1197633",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2441,
+      "lon": 119.7633,
+      "raw_pos_pixels": 42995,
+      "target_fraction": 0.041316986083984375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322441_1197633.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322441_1197633_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322441_1197666",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2441,
+      "lon": 119.7666,
+      "raw_pos_pixels": 47219,
+      "target_fraction": 0.045391082763671875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322441_1197666.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322441_1197666_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322441_1197698",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2441,
+      "lon": 119.7698,
+      "raw_pos_pixels": 7205,
+      "target_fraction": 0.00696563720703125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322441_1197698.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322441_1197698_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322441_1197764",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2441,
+      "lon": 119.7764,
+      "raw_pos_pixels": 4302,
+      "target_fraction": 0.004192352294921875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322441_1197764.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322441_1197764_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322468_1197601",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2468,
+      "lon": 119.7601,
+      "raw_pos_pixels": 48879,
+      "target_fraction": 0.047031402587890625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322468_1197601.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322468_1197601_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322468_1197633",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2468,
+      "lon": 119.7633,
+      "raw_pos_pixels": 121304,
+      "target_fraction": 0.11660385131835938,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322468_1197633.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322468_1197633_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322468_1197666",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2468,
+      "lon": 119.7666,
+      "raw_pos_pixels": 191341,
+      "target_fraction": 0.1831207275390625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322468_1197666.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322468_1197666_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322469_1197698",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2469,
+      "lon": 119.7698,
+      "raw_pos_pixels": 20555,
+      "target_fraction": 0.019817352294921875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322469_1197698.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322469_1197698_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322469_1197764",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2469,
+      "lon": 119.7764,
+      "raw_pos_pixels": 66656,
+      "target_fraction": 0.0645599365234375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322469_1197764.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322469_1197764_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322524_1197600",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2524,
+      "lon": 119.76,
+      "raw_pos_pixels": 5741,
+      "target_fraction": 0.00551605224609375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322524_1197600.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322524_1197600_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322524_1197633",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2524,
+      "lon": 119.7633,
+      "raw_pos_pixels": 160816,
+      "target_fraction": 0.15396881103515625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322524_1197633.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322524_1197633_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322524_1197666",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2524,
+      "lon": 119.7666,
+      "raw_pos_pixels": 168071,
+      "target_fraction": 0.16126251220703125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322524_1197666.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322524_1197666_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322524_1197698",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2524,
+      "lon": 119.7698,
+      "raw_pos_pixels": 43821,
+      "target_fraction": 0.04206085205078125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322524_1197698.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322524_1197698_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_003",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322551_1197470",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2551,
+      "lon": 119.747,
+      "raw_pos_pixels": 71575,
+      "target_fraction": 0.06864547729492188,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322551_1197470.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322551_1197470_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_029",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322579_1197470",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2579,
+      "lon": 119.747,
+      "raw_pos_pixels": 11236,
+      "target_fraction": 0.01078033447265625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322579_1197470.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322579_1197470_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_029",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322580_1198187",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.258,
+      "lon": 119.8187,
+      "raw_pos_pixels": 209,
+      "target_fraction": 0.00020599365234375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322580_1198187.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322580_1198187_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_005",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322580_1198220",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.258,
+      "lon": 119.822,
+      "raw_pos_pixels": 90679,
+      "target_fraction": 0.08707427978515625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322580_1198220.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322580_1198220_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_005",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322607_1197470",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2607,
+      "lon": 119.747,
+      "raw_pos_pixels": 67541,
+      "target_fraction": 0.06517410278320312,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322607_1197470.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322607_1197470_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_029",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322608_1197991",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2608,
+      "lon": 119.7991,
+      "raw_pos_pixels": 127578,
+      "target_fraction": 0.12268447875976562,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322608_1197991.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322608_1197991_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_005",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322608_1198024",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2608,
+      "lon": 119.8024,
+      "raw_pos_pixels": 177600,
+      "target_fraction": 0.17138671875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322608_1198024.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322608_1198024_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_005",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322608_1198154",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2608,
+      "lon": 119.8154,
+      "raw_pos_pixels": 36503,
+      "target_fraction": 0.0350799560546875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322608_1198154.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322608_1198154_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_005",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322608_1198187",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2608,
+      "lon": 119.8187,
+      "raw_pos_pixels": 11688,
+      "target_fraction": 0.011226654052734375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322608_1198187.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322608_1198187_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_005",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322608_1198220",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2608,
+      "lon": 119.822,
+      "raw_pos_pixels": 55656,
+      "target_fraction": 0.053585052490234375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322608_1198220.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322608_1198220_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_005",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322608_1198383",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2608,
+      "lon": 119.8383,
+      "raw_pos_pixels": 26344,
+      "target_fraction": 0.0251617431640625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322608_1198383.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322608_1198383_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_024",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322608_1198415",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2608,
+      "lon": 119.8415,
+      "raw_pos_pixels": 24254,
+      "target_fraction": 0.0231475830078125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322608_1198415.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322608_1198415_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_024",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322635_1198154",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2635,
+      "lon": 119.8154,
+      "raw_pos_pixels": 10236,
+      "target_fraction": 0.009853363037109375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322635_1198154.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322635_1198154_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_005",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322636_1198383",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2636,
+      "lon": 119.8383,
+      "raw_pos_pixels": 35436,
+      "target_fraction": 0.033824920654296875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322636_1198383.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322636_1198383_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_024",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322636_1198415",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2636,
+      "lon": 119.8415,
+      "raw_pos_pixels": 153391,
+      "target_fraction": 0.14641571044921875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322636_1198415.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322636_1198415_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_024",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322663_1198089",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2663,
+      "lon": 119.8089,
+      "raw_pos_pixels": 258846,
+      "target_fraction": 0.24767684936523438,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322663_1198089.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322663_1198089_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_005",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322690_1197567",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.269,
+      "lon": 119.7567,
+      "raw_pos_pixels": 94936,
+      "target_fraction": 0.09076309204101562,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322690_1197567.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322690_1197567_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322690_1197600",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.269,
+      "lon": 119.76,
+      "raw_pos_pixels": 10083,
+      "target_fraction": 0.009674072265625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322690_1197600.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322690_1197600_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322691_1198089",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2691,
+      "lon": 119.8089,
+      "raw_pos_pixels": 96167,
+      "target_fraction": 0.09212875366210938,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322691_1198089.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322691_1198089_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_005",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322718_1197567",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2718,
+      "lon": 119.7567,
+      "raw_pos_pixels": 173243,
+      "target_fraction": 0.16558074951171875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322718_1197567.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322718_1197567_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322718_1197600",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2718,
+      "lon": 119.76,
+      "raw_pos_pixels": 15034,
+      "target_fraction": 0.0143890380859375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322718_1197600.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322718_1197600_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322773_1197567",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2773,
+      "lon": 119.7567,
+      "raw_pos_pixels": 6369,
+      "target_fraction": 0.00611114501953125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322773_1197567.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322773_1197567_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_322774_1197991",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2774,
+      "lon": 119.7991,
+      "raw_pos_pixels": 45368,
+      "target_fraction": 0.043399810791015625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322774_1197991.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322774_1197991_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_032",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_322774_1198024",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2774,
+      "lon": 119.8024,
+      "raw_pos_pixels": 3497,
+      "target_fraction": 0.003345489501953125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322774_1198024.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322774_1198024_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_032",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_322801_1197567",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.2801,
+      "lon": 119.7567,
+      "raw_pos_pixels": 69430,
+      "target_fraction": 0.06649398803710938,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_322801_1197567.bmp",
+      "label_rel": "PV03_Rooftop/PV03_322801_1197567_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_012",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_323980_1206086",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.398,
+      "lon": 120.6086,
+      "raw_pos_pixels": 204562,
+      "target_fraction": 0.19754409790039062,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_323980_1206086.bmp",
+      "label_rel": "PV03_Rooftop/PV03_323980_1206086_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_030",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_324007_1206086",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.4007,
+      "lon": 120.6086,
+      "raw_pos_pixels": 157150,
+      "target_fraction": 0.15041732788085938,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_324007_1206086.bmp",
+      "label_rel": "PV03_Rooftop/PV03_324007_1206086_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_030",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_324007_1206119",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.4007,
+      "lon": 120.6119,
+      "raw_pos_pixels": 30953,
+      "target_fraction": 0.0297393798828125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_324007_1206119.bmp",
+      "label_rel": "PV03_Rooftop/PV03_324007_1206119_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_030",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_325130_1200798",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.513,
+      "lon": 120.0798,
+      "raw_pos_pixels": 193198,
+      "target_fraction": 0.18567657470703125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325130_1200798.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325130_1200798_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_035",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325236_1203479",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.5236,
+      "lon": 120.3479,
+      "raw_pos_pixels": 103033,
+      "target_fraction": 0.0988616943359375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325236_1203479.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325236_1203479_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_036",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_325312_1205376",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.5312,
+      "lon": 120.5376,
+      "raw_pos_pixels": 254946,
+      "target_fraction": 0.24387741088867188,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325312_1205376.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325312_1205376_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_009",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325313_1205343",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.5313,
+      "lon": 120.5343,
+      "raw_pos_pixels": 104741,
+      "target_fraction": 0.10015106201171875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325313_1205343.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325313_1205343_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_009",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325340_1205343",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.534,
+      "lon": 120.5343,
+      "raw_pos_pixels": 131448,
+      "target_fraction": 0.12589645385742188,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325340_1205343.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325340_1205343_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_009",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325340_1205376",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.534,
+      "lon": 120.5376,
+      "raw_pos_pixels": 413277,
+      "target_fraction": 0.39537811279296875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325340_1205376.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325340_1205376_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_009",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325367_1205540",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.5367,
+      "lon": 120.554,
+      "raw_pos_pixels": 211733,
+      "target_fraction": 0.2033233642578125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325367_1205540.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325367_1205540_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_037",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325368_1205343",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.5368,
+      "lon": 120.5343,
+      "raw_pos_pixels": 83684,
+      "target_fraction": 0.08058929443359375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325368_1205343.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325368_1205343_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_009",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325368_1205376",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.5368,
+      "lon": 120.5376,
+      "raw_pos_pixels": 88584,
+      "target_fraction": 0.0851287841796875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325368_1205376.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325368_1205376_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_009",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325396_1205344",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.5396,
+      "lon": 120.5344,
+      "raw_pos_pixels": 6380,
+      "target_fraction": 0.006153106689453125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325396_1205344.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325396_1205344_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_009",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325443_1206914",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.5443,
+      "lon": 120.6914,
+      "raw_pos_pixels": 137355,
+      "target_fraction": 0.13256454467773438,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325443_1206914.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325443_1206914_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_038",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325673_1205214",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.5673,
+      "lon": 120.5214,
+      "raw_pos_pixels": 103437,
+      "target_fraction": 0.09907150268554688,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325673_1205214.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325673_1205214_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_013",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325673_1205247",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.5673,
+      "lon": 120.5247,
+      "raw_pos_pixels": 268410,
+      "target_fraction": 0.2567176818847656,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325673_1205247.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325673_1205247_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_013",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325673_1205280",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.5673,
+      "lon": 120.528,
+      "raw_pos_pixels": 34385,
+      "target_fraction": 0.033000946044921875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325673_1205280.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325673_1205280_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_013",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325701_1205215",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.5701,
+      "lon": 120.5215,
+      "raw_pos_pixels": 217906,
+      "target_fraction": 0.208740234375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325701_1205215.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325701_1205215_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_013",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325701_1205247",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.5701,
+      "lon": 120.5247,
+      "raw_pos_pixels": 568908,
+      "target_fraction": 0.5450172424316406,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325701_1205247.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325701_1205247_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_013",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325701_1205280",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.5701,
+      "lon": 120.528,
+      "raw_pos_pixels": 75733,
+      "target_fraction": 0.0726776123046875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325701_1205280.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325701_1205280_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_013",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_325744_1207668",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 32.5744,
+      "lon": 120.7668,
+      "raw_pos_pixels": 51964,
+      "target_fraction": 0.049922943115234375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_325744_1207668.bmp",
+      "label_rel": "PV03_Rooftop/PV03_325744_1207668_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_039",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_332229_1207065",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 33.2229,
+      "lon": 120.7065,
+      "raw_pos_pixels": 89609,
+      "target_fraction": 0.08692550659179688,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_332229_1207065.bmp",
+      "label_rel": "PV03_Rooftop/PV03_332229_1207065_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_025",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_332229_1207098",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 33.2229,
+      "lon": 120.7098,
+      "raw_pos_pixels": 37758,
+      "target_fraction": 0.0366973876953125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_332229_1207098.bmp",
+      "label_rel": "PV03_Rooftop/PV03_332229_1207098_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_025",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_332256_1207099",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 33.2256,
+      "lon": 120.7099,
+      "raw_pos_pixels": 79278,
+      "target_fraction": 0.07723236083984375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_332256_1207099.bmp",
+      "label_rel": "PV03_Rooftop/PV03_332256_1207099_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_025",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_332257_1207066",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 33.2257,
+      "lon": 120.7066,
+      "raw_pos_pixels": 112428,
+      "target_fraction": 0.10965347290039062,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_332257_1207066.bmp",
+      "label_rel": "PV03_Rooftop/PV03_332257_1207066_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_025",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_337371_1202234",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 33.7371,
+      "lon": 120.2234,
+      "raw_pos_pixels": 223635,
+      "target_fraction": 0.21493911743164062,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_337371_1202234.bmp",
+      "label_rel": "PV03_Rooftop/PV03_337371_1202234_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_033",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_337399_1202234",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 33.7399,
+      "lon": 120.2234,
+      "raw_pos_pixels": 7152,
+      "target_fraction": 0.00705718994140625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_337399_1202234.bmp",
+      "label_rel": "PV03_Rooftop/PV03_337399_1202234_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_033",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_341444_1188289",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 34.1444,
+      "lon": 118.8289,
+      "raw_pos_pixels": 4941,
+      "target_fraction": 0.0048828125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_341444_1188289.bmp",
+      "label_rel": "PV03_Rooftop/PV03_341444_1188289_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_017",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_341471_1188288",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 34.1471,
+      "lon": 118.8288,
+      "raw_pos_pixels": 392430,
+      "target_fraction": 0.3767547607421875,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_341471_1188288.bmp",
+      "label_rel": "PV03_Rooftop/PV03_341471_1188288_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_017",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_341472_1188322",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 34.1472,
+      "lon": 118.8322,
+      "raw_pos_pixels": 139658,
+      "target_fraction": 0.13419723510742188,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_341472_1188322.bmp",
+      "label_rel": "PV03_Rooftop/PV03_341472_1188322_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_017",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_341499_1188288",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 34.1499,
+      "lon": 118.8288,
+      "raw_pos_pixels": 13704,
+      "target_fraction": 0.013172149658203125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_341499_1188288.bmp",
+      "label_rel": "PV03_Rooftop/PV03_341499_1188288_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_017",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_341499_1188321",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 34.1499,
+      "lon": 118.8321,
+      "raw_pos_pixels": 36001,
+      "target_fraction": 0.034576416015625,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_341499_1188321.bmp",
+      "label_rel": "PV03_Rooftop/PV03_341499_1188321_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_017",
+      "partition": "query_set"
+    },
+    {
+      "id": "Rooftop_PV03_347975_1191117",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 34.7975,
+      "lon": 119.1117,
+      "raw_pos_pixels": 32728,
+      "target_fraction": 0.031848907470703125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_347975_1191117.bmp",
+      "label_rel": "PV03_Rooftop/PV03_347975_1191117_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_026",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_347975_1191151",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 34.7975,
+      "lon": 119.1151,
+      "raw_pos_pixels": 25822,
+      "target_fraction": 0.024749755859375,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_347975_1191151.bmp",
+      "label_rel": "PV03_Rooftop/PV03_347975_1191151_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_026",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_348003_1191117",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 34.8003,
+      "lon": 119.1117,
+      "raw_pos_pixels": 98094,
+      "target_fraction": 0.0946807861328125,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_348003_1191117.bmp",
+      "label_rel": "PV03_Rooftop/PV03_348003_1191117_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_026",
+      "partition": "support_pool"
+    },
+    {
+      "id": "Rooftop_PV03_348003_1191151",
+      "tier": "PV03_Rooftop",
+      "subset": "PV03",
+      "scene_type": "Rooftop",
+      "lat": 34.8003,
+      "lon": 119.1151,
+      "raw_pos_pixels": 333772,
+      "target_fraction": 0.3206596374511719,
+      "native_hw": [
+        1024,
+        1024
+      ],
+      "image_rel": "PV03_Rooftop/PV03_348003_1191151.bmp",
+      "label_rel": "PV03_Rooftop/PV03_348003_1191151_label.bmp",
+      "positive": true,
+      "site": "PV03_Rooftop_SITE_026",
+      "partition": "support_pool"
+    }
+  ],
+  "pure_negative_records": [],
+  "episodes": [
+    {
+      "k": 1,
+      "episode": 0,
+      "support_ids": [
+        "Rooftop_PV03_319699_1191368"
+      ],
+      "support_sites": [
+        "PV03_Rooftop_SITE_002"
+      ]
+    },
+    {
+      "k": 1,
+      "episode": 1,
+      "support_ids": [
+        "Rooftop_PV03_322136_1197732"
+      ],
+      "support_sites": [
+        "PV03_Rooftop_SITE_022"
+      ]
+    },
+    {
+      "k": 1,
+      "episode": 2,
+      "support_ids": [
+        "Rooftop_PV03_325236_1203479"
+      ],
+      "support_sites": [
+        "PV03_Rooftop_SITE_036"
+      ]
+    },
+    {
+      "k": 1,
+      "episode": 3,
+      "support_ids": [
+        "Rooftop_PV03_318918_1204137"
+      ],
+      "support_sites": [
+        "PV03_Rooftop_SITE_008"
+      ]
+    },
+    {
+      "k": 1,
+      "episode": 4,
+      "support_ids": [
+        "Rooftop_PV03_314630_1199334"
+      ],
+      "support_sites": [
+        "PV03_Rooftop_SITE_010"
+      ]
+    },
+    {
+      "k": 3,
+      "episode": 0,
+      "support_ids": [
+        "Rooftop_PV03_314630_1199334",
+        "Rooftop_PV03_319699_1191368",
+        "Rooftop_PV03_325236_1203479"
+      ],
+      "support_sites": [
+        "PV03_Rooftop_SITE_010",
+        "PV03_Rooftop_SITE_002",
+        "PV03_Rooftop_SITE_036"
+      ]
+    },
+    {
+      "k": 3,
+      "episode": 1,
+      "support_ids": [
+        "Rooftop_PV03_322136_1197732",
+        "Rooftop_PV03_325236_1203479",
+        "Rooftop_PV03_348003_1191117"
+      ],
+      "support_sites": [
+        "PV03_Rooftop_SITE_022",
+        "PV03_Rooftop_SITE_036",
+        "PV03_Rooftop_SITE_026"
+      ]
+    },
+    {
+      "k": 3,
+      "episode": 2,
+      "support_ids": [
+        "Rooftop_PV03_314630_1199334",
+        "Rooftop_PV03_318918_1204137",
+        "Rooftop_PV03_322136_1197732"
+      ],
+      "support_sites": [
+        "PV03_Rooftop_SITE_010",
+        "PV03_Rooftop_SITE_008",
+        "PV03_Rooftop_SITE_022"
+      ]
+    },
+    {
+      "k": 3,
+      "episode": 3,
+      "support_ids": [
+        "Rooftop_PV03_319699_1191368",
+        "Rooftop_PV03_322774_1197991",
+        "Rooftop_PV03_325236_1203479"
+      ],
+      "support_sites": [
+        "PV03_Rooftop_SITE_002",
+        "PV03_Rooftop_SITE_032",
+        "PV03_Rooftop_SITE_036"
+      ]
+    },
+    {
+      "k": 3,
+      "episode": 4,
+      "support_ids": [
+        "Rooftop_PV03_314630_1199334",
+        "Rooftop_PV03_319699_1191368",
+        "Rooftop_PV03_324007_1206086"
+      ],
+      "support_sites": [
+        "PV03_Rooftop_SITE_010",
+        "PV03_Rooftop_SITE_002",
+        "PV03_Rooftop_SITE_030"
+      ]
+    },
+    {
+      "k": 5,
+      "episode": 0,
+      "support_ids": [
+        "Rooftop_PV03_314630_1199334",
+        "Rooftop_PV03_322136_1197732",
+        "Rooftop_PV03_322774_1197991",
+        "Rooftop_PV03_325236_1203479",
+        "Rooftop_PV03_348003_1191117"
+      ],
+      "support_sites": [
+        "PV03_Rooftop_SITE_010",
+        "PV03_Rooftop_SITE_022",
+        "PV03_Rooftop_SITE_032",
+        "PV03_Rooftop_SITE_036",
+        "PV03_Rooftop_SITE_026"
+      ]
+    },
+    {
+      "k": 5,
+      "episode": 1,
+      "support_ids": [
+        "Rooftop_PV03_319699_1191368",
+        "Rooftop_PV03_322136_1197732",
+        "Rooftop_PV03_324007_1206086",
+        "Rooftop_PV03_325236_1203479",
+        "Rooftop_PV03_348003_1191117"
+      ],
+      "support_sites": [
+        "PV03_Rooftop_SITE_002",
+        "PV03_Rooftop_SITE_022",
+        "PV03_Rooftop_SITE_030",
+        "PV03_Rooftop_SITE_036",
+        "PV03_Rooftop_SITE_026"
+      ]
+    },
+    {
+      "k": 5,
+      "episode": 2,
+      "support_ids": [
+        "Rooftop_PV03_314630_1199334",
+        "Rooftop_PV03_319699_1191368",
+        "Rooftop_PV03_324007_1206086",
+        "Rooftop_PV03_325236_1203479",
+        "Rooftop_PV03_348003_1191117"
+      ],
+      "support_sites": [
+        "PV03_Rooftop_SITE_010",
+        "PV03_Rooftop_SITE_002",
+        "PV03_Rooftop_SITE_030",
+        "PV03_Rooftop_SITE_036",
+        "PV03_Rooftop_SITE_026"
+      ]
+    },
+    {
+      "k": 5,
+      "episode": 3,
+      "support_ids": [
+        "Rooftop_PV03_314630_1199334",
+        "Rooftop_PV03_318918_1204137",
+        "Rooftop_PV03_324007_1206086",
+        "Rooftop_PV03_325236_1203479",
+        "Rooftop_PV03_348003_1191117"
+      ],
+      "support_sites": [
+        "PV03_Rooftop_SITE_010",
+        "PV03_Rooftop_SITE_008",
+        "PV03_Rooftop_SITE_030",
+        "PV03_Rooftop_SITE_036",
+        "PV03_Rooftop_SITE_026"
+      ]
+    },
+    {
+      "k": 5,
+      "episode": 4,
+      "support_ids": [
+        "Rooftop_PV03_314630_1199334",
+        "Rooftop_PV03_318918_1204137",
+        "Rooftop_PV03_319699_1191368",
+        "Rooftop_PV03_324007_1206086",
+        "Rooftop_PV03_325236_1203479"
+      ],
+      "support_sites": [
+        "PV03_Rooftop_SITE_010",
+        "PV03_Rooftop_SITE_008",
+        "PV03_Rooftop_SITE_002",
+        "PV03_Rooftop_SITE_030",
+        "PV03_Rooftop_SITE_036"
+      ]
+    }
+  ]
+}
